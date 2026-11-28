@@ -1,7 +1,7 @@
 # Development Log
 
-> **Project:** AI-Powered Financial Close & Reconciliation Investigation  
-> **Program:** IBM AI Builders Challenge — AI for Business  
+> **Product:** Spot — The AI-powered accounting companion
+> **Program:** IBM AI Builders Challenge — AI for Business
 > **Architecture reference:** [docs/ARCHITECTURE.md](./ARCHITECTURE.md)
 
 ---
@@ -23,9 +23,10 @@ Entries are recorded newest-first within each section.
 
 | Phase | Description | Status | Completed |
 |---|---|---|---|
+| Pre-Phase | AI Provider Evaluation | Not started | — |
 | Phase 1 | Working Data Pipeline | Not started | — |
 | Phase 2 | Full Reconciliation Engine | Not started | — |
-| Phase 3 | AI Investigation Layer | Not started | — |
+| Phase 3 | Spot AI Investigation Layer | Not started | — |
 | Phase 4 | Human-in-the-Loop + Audit Trail | Not started | — |
 | Phase 5 | Demo Polish | Not started | — |
 
@@ -53,23 +54,97 @@ Template — copy and fill in when a milestone is reached:
 
 ## Technical Decisions
 
-### [2026-11-23] Architecture approved — no implementation changes
+### [2026-11-28] Product identity, UX, and AI strategy amendments — Spot v1
 
-**Decision:** The architecture and technology stack proposed in the initial planning session were approved without modification.
+**Decision:** Significant product and architectural amendments approved. Full updated architecture written to `docs/ARCHITECTURE.md`. Key changes from the 2026-11-23 baseline are recorded below.
+
+**Product identity:**
+- Product is now officially named **Spot — The AI-powered accounting companion**
+- Tagline: *Spot it. Book it. Close it.*
+- Core philosophy: *Spot does the searching. You make the call.*
+- Repository (`recon-ai`) retains its name; all application-facing content uses "Spot"
+- Product language guidelines added to `AGENTS.md`
+
+**Data independence:**
+- Explicit data-independence clause added: no employer data, schemas, APIs, or processes may be incorporated
+- All prototype data must be synthetic, generated, public, or independently created
+
+**AI model strategy (amended):**
+- IBM Granite / watsonx.ai is now the **target AI engine from development onward**, not a last-minute competition swap
+- OpenAI GPT-4o-mini remains available as a fallback only if IBM Granite is inaccessible during development
+- A Pre-Phase AI Provider Evaluation step is added before Phase 3 to confirm Granite API access
+- LiteLLM provider abstraction preserved; model selection remains a single environment variable
+
+**WebSocket streaming (removed from V1):**
+- WebSocket/token streaming explicitly deferred from V1
+- V1 uses HTTP POST to `/exceptions/{id}/investigate` with a "Spot is following the evidence..." loading state
+- Streaming may be added after core product is stable if trivially implementable
+
+**Mock AI behavior (amended):**
+- `MockAIClient` retained, but `InvestigationResult.is_mock` field added
+- Mock results must set `is_mock = True`; UI must display a `MockDataBanner` when mock data is active
+- Mock results must never be presented as live AI output
+
+**Frontend navigation (amended):**
+- "Exception Queue" → **Spotlight** (branded product feature name)
+- Pages: Dashboard | Spotlight | Resolutions | Audit Trail | Data | Settings
+- New pages added: Resolutions, Data, Settings
+- New components: `EvidenceTrail`, `SpotFinding`, `MathValidationStatus`, `MockDataBanner`
+
+**Evidence Trail (new first-class feature):**
+- The Evidence Trail is a named Spot product feature — an ordered visual sequence of related records across financial sources
+- Reinforces brand identity, improves AI explainability, aids non-accounting judges
+- Stored as `evidence_trail` JSON on `InvestigationResult` (renamed from `evidence_items`)
+
+**ExceptionStatus enum (amended):**
+- Old: `NEW | INVESTIGATING | AWAITING_REVIEW | RESOLVED`
+- New: `NEW | INVESTIGATED | READY_FOR_REVIEW | REQUIRES_REVIEW | ESCALATED | RESOLVED`
+
+**Other model additions:**
+- `InvestigationResult.is_mock` — boolean, identifies mock-generated results
+- `InvestigationResult.prompt_version` — records prompt version for audit traceability
+- `InvestigationResult.evidence_trail` — renamed from `evidence_items`, ordered list
+
+**Dashboard numbers:**
+- All dashboard metrics must be derived from actual seed data, not hard-coded in UI
+
+**Ground truth / future evaluation:**
+- Seed data generator must record `expected_exception_type`, `expected_root_cause`, `expected_resolution` per scenario
+- Enables future accuracy evaluation without a benchmarking framework in V1
+
+**Decisions preserved unchanged:**
+- Python 3.12 + FastAPI + SQLModel + SQLite backend
+- React 18 + Vite + TypeScript + shadcn/ui + Tailwind CSS frontend
+- TanStack Query for state management
+- Reconciliation engine as a pure function with no I/O
+- AI has no write path to financial data
+- Post-LLM math validator required before persisting any `InvestigationResult`
+- Auto-escalation for `confidence < 0.5` or `materiality = HIGH`
+- Append-only audit log
+- No authentication, Docker, or multi-tenancy in V1
+- Five demo exception scenarios unchanged
+
+**Rationale:** See `docs/ARCHITECTURE.md` (updated 2026-11-28) for full detail.
+
+---
+
+### [2026-11-23] Initial architecture approved
+
+**Decision:** The architecture and technology stack proposed in the initial planning session were approved.
 
 **Key decisions captured:**
 - Python 3.12 + FastAPI + SQLModel + SQLite for the backend
 - React 18 + Vite + TypeScript + shadcn/ui + Tailwind CSS for the frontend
-- LiteLLM as the AI provider abstraction layer (OpenAI GPT-4o-mini in development, watsonx Granite for competition)
+- LiteLLM as the AI provider abstraction layer
 - `MockAIClient` fixture fallback for offline demo reliability
-- Reconciliation engine implemented as a pure function with no I/O — data loaded before, results persisted after
+- Reconciliation engine implemented as a pure function with no I/O
 - AI layer is strictly a consumer of deterministic engine output; has no write path to financial data
 - Post-LLM math validator required before any `InvestigationResult` is persisted
 - Auto-escalation for `confidence < 0.5` or `materiality = HIGH`
 - Audit log is append-only; no in-place updates to resolution records
 - No authentication, Docker, or multi-tenancy in V1
 
-**Rationale:** See `docs/ARCHITECTURE.md` section 11 (risks and complexity to avoid) for the full rationale behind scope constraints.
+**Rationale:** See `docs/ARCHITECTURE.md` section 12 (risks and complexity to avoid) for the full rationale behind scope constraints.
 
 ---
 
@@ -113,27 +188,42 @@ Template:
 
 ## Next Steps
 
-> Updated: 2026-11-23
+> Updated: 2026-11-28
 
-1. **Begin Phase 1 — Working Data Pipeline**
+1. **Pre-Phase — Evaluate IBM Granite / watsonx.ai API access**
+   Before Phase 3 begins, determine whether participant credentials exist for IBM watsonx.ai / Granite. Document the outcome in this log. This does not block Phases 1 or 2.
+
+2. **Begin Phase 1 — Working Data Pipeline**
    - Scaffold backend project with `uv`: `pyproject.toml`, FastAPI app skeleton, SQLModel models, SQLite engine
-   - Scaffold frontend project with `pnpm` + Vite + React + Tailwind + shadcn/ui
+   - Scaffold frontend project with `pnpm` + Vite + React + Tailwind + shadcn/ui (with Spot branding)
    - Implement four CSV ingestion adapters (GL, Bank, AP, Processor)
    - Implement exact-match reconciliation pass
-   - Write seed data generator for all five demo exception scenarios
-   - Wire up `GET /exceptions` endpoint and basic Exception Queue UI
-   - Verify Phase 1 checkpoint: five seed scenarios ingest cleanly, exceptions visible in UI
+   - Write seed data generator for all five demo exception scenarios (include ground truth fields)
+   - Wire up `GET /exceptions` endpoint and basic Spotlight UI
+   - Verify Phase 1 checkpoint: five seed scenarios ingest cleanly, exceptions visible in Spotlight
 
-2. After Phase 1 checkpoint passes, proceed to Phase 2 (full reconciliation engine passes).
+3. After Phase 1 checkpoint passes, proceed to Phase 2 (full reconciliation engine passes).
+
+4. After Phase 2 checkpoint passes, complete AI Provider Evaluation (if not already done) before beginning Phase 3.
 
 ---
 
 ## Session Notes
 
+### [2026-11-28] Product identity and architecture amendments
+
+- Product named **Spot — The AI-powered accounting companion**.
+- Tagline confirmed: *Spot it. Book it. Close it.*
+- Extensive product and UX requirements reviewed.
+- `AGENTS.md` rewritten with full product context.
+- `docs/ARCHITECTURE.md` updated: product summary, data independence clause, Spotlight branding, Evidence Trail feature, non-streaming V1 AI interaction, IBM Granite as target AI, mock data visibility requirement, revised ExceptionStatus enum, Resolutions/Data/Settings pages, updated folder structure, demo journey, ground truth preservation.
+- `docs/DEVELOPMENT_LOG.md` updated with amendments.
+- No application implementation files created yet.
+- One unresolved item before Phase 3: confirm IBM watsonx.ai / Granite API access.
+
 ### [2026-11-23] Project kickoff
 
 - Requirements reviewed and architecture proposed in full.
 - Architecture document saved to `docs/ARCHITECTURE.md`.
-- This development log created.
-- No files outside `docs/` have been created yet.
-- Project is ready to begin Phase 1 implementation on next session.
+- Development log created.
+- No files outside `docs/` created.
