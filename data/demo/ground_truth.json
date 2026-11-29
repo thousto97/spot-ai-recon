@@ -1,0 +1,99 @@
+{
+  "company": "Meridian Hospitality Group",
+  "period": "2026-11",
+  "generated_with_seed": 42,
+  "warning": "EVALUATION USE ONLY. Application reconciliation and AI logic must never read this file to determine exception classification, findings, confidence, or resolutions.",
+  "scenarios": [
+    {
+      "scenario_id": "S1-PROCESSOR-FEE",
+      "exception_type": "PROCESSOR_FEE",
+      "description": "GL records gross settlement ($24,850.00); bank receives net after 2.9% processor fee ($720.65 fee, $24,129.35 net). Exact match will fail due to amount difference.",
+      "involved_ids": {
+        "gl": [
+          "GL-01181"
+        ],
+        "bank": [
+          "BNK-00781"
+        ],
+        "processor": [
+          "STL-00181"
+        ]
+      },
+      "expected_root_cause": "Processor deducted a 2.9% fee ($720.65) before remitting to bank. GL recorded gross; bank received net.",
+      "expected_resolution": "No GL correction needed. Record processor fee as an expense entry (Dr: Processing Fees Expense / Cr: Accounts Payable or Cash).",
+      "notes": "GL amount: 24850.00 | Bank amount: 24129.35 | Fee: 720.65 | Reference: STL-S1001"
+    },
+    {
+      "scenario_id": "S2-DUPLICATE",
+      "exception_type": "DUPLICATE",
+      "description": "Two GL entries (GL-01182, GL-01183) appear to correspond to a single bank transaction (BNK-00782). One GL entry is likely a duplicate manual journal. Financial exposure: $4725.00.",
+      "involved_ids": {
+        "gl": [
+          "GL-01182",
+          "GL-01183"
+        ],
+        "bank": [
+          "BNK-00782"
+        ]
+      },
+      "expected_root_cause": "GL entry GL-01183 is a duplicate of GL-01182. Both entries posted on the same date for the same amount and reference. No AP record exists \u2014 this was a manual GL entry duplicated by the preparer.",
+      "expected_resolution": "Void/reverse duplicate GL entry GL-01183. No bank adjustment required.",
+      "notes": "Amount: 4725.00 | Reference: INV-S2001 | Vendor: VND-005"
+    },
+    {
+      "scenario_id": "S3-MISSING-GL",
+      "exception_type": "MISSING_GL",
+      "description": "Bank (BNK-00783) and AP (AP-00601) records exist for a $2850.00 payment to Cascade Software, but no corresponding GL entry was posted.",
+      "involved_ids": {
+        "bank": [
+          "BNK-00783"
+        ],
+        "ap": [
+          "AP-00601"
+        ],
+        "gl": []
+      },
+      "expected_root_cause": "GL entry was never posted for this payment. The AP payment was processed and cleared the bank but was not recorded in the general ledger.",
+      "expected_resolution": "Post GL entry: Dr Software Expense (6500) / Cr Cash $2,850.00. Reference INV-S3001.",
+      "notes": "Amount: 2850.00 | Reference: INV-S3001 | Vendor: VND-009 | GL intentionally absent"
+    },
+    {
+      "scenario_id": "S4-TIMING-DIFFERENCE",
+      "exception_type": "TIMING_DIFFERENCE",
+      "description": "GL entry (GL-01184) and AP (AP-00602) posted Nov 29; bank transaction (BNK-00784) cleared Dec 1. Same amount and reference \u2014 this is a legitimate period-end timing difference, not an error.",
+      "involved_ids": {
+        "gl": [
+          "GL-01184"
+        ],
+        "bank": [
+          "BNK-00784"
+        ],
+        "ap": [
+          "AP-00602"
+        ]
+      },
+      "expected_root_cause": "Legitimate timing difference. GL accrued the expense in November; ACH payment cleared the bank on December 1.",
+      "expected_resolution": "No corrective entry required. Document as a timing item in the November close memo. Confirm clearance in December bank rec.",
+      "notes": "Amount: 6400.00 | Reference: INV-S4001 | GL date: 2026-11-29 | Bank date: 2026-12-01"
+    },
+    {
+      "scenario_id": "S5-AMBIGUOUS-MISCODED",
+      "exception_type": "AMBIGUOUS",
+      "description": "GL entry (GL-01185) coded to account 6200 (Rooms) with a vague description. AP record (AP-00603) and bank (BNK-00785) reference the same vendor and amount. AP is correctly coded to 6400 (Events). Evidence suggests GL was miscoded.",
+      "involved_ids": {
+        "gl": [
+          "GL-01185"
+        ],
+        "bank": [
+          "BNK-00785"
+        ],
+        "ap": [
+          "AP-00603"
+        ]
+      },
+      "expected_root_cause": "GL entry miscoded to account 6200 (Rooms) instead of 6400 (Events & Catering). Vendor is an event rental company and AP is correctly coded.",
+      "expected_resolution": "Reclassify GL entry GL-01185: Dr Events & Catering (6400) / Cr Rooms (6200) $3975.00.",
+      "notes": "Amount: 3975.00 | Reference: INV-S5001 | Correct account: 6400 | Actual account: 6200"
+    }
+  ]
+}

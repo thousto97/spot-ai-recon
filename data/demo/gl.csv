@@ -1,0 +1,1186 @@
+gl_id,date,account_code,description,debit,credit,reference,entity_id
+GL-00001,2026-11-01,6100,Food & Beverage - Irongate Electrical,6341.95,,INV-00001,VND-021
+GL-00002,2026-11-05,6200,Rooms - Peninsula Staffing,6299.53,,INV-00002,VND-008
+GL-00003,2026-11-03,6500,Corporate - Tidewater HVAC,5080.61,,INV-00003,VND-022
+GL-00004,2026-11-03,6100,Food & Beverage - Summit Food Distributors,1975.63,,INV-00004,VND-002
+GL-00005,2026-11-01,6500,Corporate - Redwood Consulting,4836.4,,INV-00005,VND-017
+GL-00006,2026-11-14,6500,Corporate - Foxcroft Office Supply,1990.68,,INV-00006,VND-023
+GL-00007,2026-11-01,6300,Spa & Wellness - Parkview Parking Mgmt,6486.04,,INV-00007,VND-019
+GL-00008,2026-11-11,6400,Events & Catering - Crestview Marketing,2470.23,,INV-00008,VND-006
+GL-00009,2026-11-04,6300,Spa & Wellness - Ridgeline Security,924.43,,INV-00009,VND-007
+GL-00010,2026-11-12,6300,Spa & Wellness - BlueStar Utilities,5191.11,,INV-00010,VND-004
+GL-00011,2026-11-24,6100,Food & Beverage - Willow Event Rentals,3986.2,,INV-00011,VND-026
+GL-00012,2026-11-03,6400,Events & Catering - BlueStar Utilities,4759.54,,INV-00012,VND-004
+GL-00013,2026-11-12,6500,Corporate - Sunrise Laundry,4970.89,,INV-00013,VND-027
+GL-00014,2026-11-02,6100,Food & Beverage - Foxcroft Office Supply,5671.55,,INV-00014,VND-023
+GL-00015,2026-11-03,6300,Spa & Wellness - Northfield Accounting,7291.9,,INV-00015,VND-025
+GL-00016,2026-11-13,6100,Food & Beverage - Golden Ratio Design,2471.08,,INV-00016,VND-028
+GL-00017,2026-11-06,6300,Spa & Wellness - Irongate Electrical,3241.01,,INV-00017,VND-021
+GL-00018,2026-11-23,6300,Spa & Wellness - Ridgeline Security,7971.07,,INV-00018,VND-007
+GL-00019,2026-11-20,6100,Food & Beverage - Irongate Electrical,5452.07,,INV-00019,VND-021
+GL-00020,2026-11-06,6200,Rooms - Stonegate Repairs,4009.87,,INV-00020,VND-018
+GL-00021,2026-11-08,6500,Corporate - Cascade Software,5866.53,,INV-00021,VND-009
+GL-00022,2026-11-08,6100,Food & Beverage - Sunrise Laundry,7012.05,,INV-00022,VND-027
+GL-00023,2026-11-13,6300,Spa & Wellness - Willow Event Rentals,2385.64,,INV-00023,VND-026
+GL-00024,2026-11-23,6500,Corporate - Ridgeline Security,2777.56,,INV-00024,VND-007
+GL-00025,2026-11-13,6400,Events & Catering - Irongate Electrical,7537.1,,INV-00025,VND-021
+GL-00026,2026-11-05,6400,Events & Catering - Irongate Electrical,2361.75,,INV-00026,VND-021
+GL-00027,2026-11-18,6500,Corporate - Peninsula Staffing,2343.89,,INV-00027,VND-008
+GL-00028,2026-11-19,6400,Events & Catering - Parkview Parking Mgmt,3484.99,,INV-00028,VND-019
+GL-00029,2026-11-17,6200,Rooms - Peninsula Staffing,4270.86,,INV-00029,VND-008
+GL-00030,2026-11-04,6100,Food & Beverage - Northfield Accounting,1426.23,,INV-00030,VND-025
+GL-00031,2026-11-20,6400,Events & Catering - Crestview Marketing,680.46,,INV-00031,VND-006
+GL-00032,2026-11-15,6500,Corporate - Brightline Printing,4568.1,,INV-00032,VND-013
+GL-00033,2026-11-22,6100,Food & Beverage - Stonegate Repairs,6168.03,,INV-00033,VND-018
+GL-00034,2026-11-25,6500,Corporate - Tidewater HVAC,2377.99,,INV-00034,VND-022
+GL-00035,2026-11-04,6300,Spa & Wellness - Irongate Electrical,2600.73,,INV-00035,VND-021
+GL-00036,2026-11-01,6400,Events & Catering - Crestview Marketing,8114.36,,INV-00036,VND-006
+GL-00037,2026-11-17,6300,Spa & Wellness - Stonebridge Legal,6512.38,,INV-00037,VND-029
+GL-00038,2026-11-21,6100,Food & Beverage - Redwood Consulting,2642.01,,INV-00038,VND-017
+GL-00039,2026-11-20,6500,Corporate - Irongate Electrical,1810.91,,INV-00039,VND-021
+GL-00040,2026-11-18,6200,Rooms - Orion Pest Control,8111.72,,INV-00040,VND-012
+GL-00041,2026-11-01,6500,Corporate - Eastport Travel Mgmt,5151.19,,INV-00041,VND-030
+GL-00042,2026-11-04,6100,Food & Beverage - Meridian IT Services,7907.97,,INV-00042,VND-016
+GL-00043,2026-11-08,6300,Spa & Wellness - Stonebridge Legal,633.68,,INV-00043,VND-029
+GL-00044,2026-11-03,6500,Corporate - Stonebridge Legal,865.21,,INV-00044,VND-029
+GL-00045,2026-11-25,6100,Food & Beverage - Meridian IT Services,4598.1,,INV-00045,VND-016
+GL-00046,2026-11-22,6200,Rooms - Harbor Maintenance Co.,4118.61,,INV-00046,VND-005
+GL-00047,2026-11-09,6200,Rooms - Stonegate Repairs,4556.08,,INV-00047,VND-018
+GL-00048,2026-11-07,6400,Events & Catering - Clearwater Beverages,7906.43,,INV-00048,VND-020
+GL-00049,2026-11-23,6200,Rooms - Northfield Accounting,2752.83,,INV-00049,VND-025
+GL-00050,2026-11-15,6300,Spa & Wellness - Tidewater HVAC,7661.78,,INV-00050,VND-022
+GL-00051,2026-11-08,6100,Food & Beverage - Coastal Waste Solutions,2026.22,,INV-00051,VND-015
+GL-00052,2026-11-19,6100,Food & Beverage - Metropolitan Audio Visual,4775.24,,INV-00052,VND-011
+GL-00053,2026-11-01,6200,Rooms - Parkview Parking Mgmt,742.79,,INV-00053,VND-019
+GL-00054,2026-11-08,6100,Food & Beverage - Irongate Electrical,712.79,,INV-00054,VND-021
+GL-00055,2026-11-03,6300,Spa & Wellness - Summit Food Distributors,4443.2,,INV-00055,VND-002
+GL-00056,2026-11-07,6400,Events & Catering - Cascade Software,4652.6,,INV-00056,VND-009
+GL-00057,2026-11-19,6500,Corporate - Bayshore Landscaping,4096.8,,INV-00057,VND-024
+GL-00058,2026-11-14,6400,Events & Catering - Willow Event Rentals,1739.92,,INV-00058,VND-026
+GL-00059,2026-11-12,6400,Events & Catering - BlueStar Utilities,3686.88,,INV-00059,VND-004
+GL-00060,2026-11-22,6100,Food & Beverage - Coastal Waste Solutions,5606.35,,INV-00060,VND-015
+GL-00061,2026-11-02,6100,Food & Beverage - Irongate Electrical,3511.89,,INV-00061,VND-021
+GL-00062,2026-11-08,6100,Food & Beverage - Metropolitan Audio Visual,1749.78,,INV-00062,VND-011
+GL-00063,2026-11-05,6400,Events & Catering - Stonegate Repairs,3672.71,,INV-00063,VND-018
+GL-00064,2026-11-08,6400,Events & Catering - Cascade Software,7451.96,,INV-00064,VND-009
+GL-00065,2026-11-18,6400,Events & Catering - Apex Cleaning Solutions,967.54,,INV-00065,VND-003
+GL-00066,2026-11-01,6500,Corporate - Irongate Electrical,8241.12,,INV-00066,VND-021
+GL-00067,2026-11-06,6200,Rooms - Eastport Travel Mgmt,3543.56,,INV-00067,VND-030
+GL-00068,2026-11-13,6200,Rooms - Meridian IT Services,7685.4,,INV-00068,VND-016
+GL-00069,2026-11-01,6400,Events & Catering - Crestview Marketing,8377.33,,INV-00069,VND-006
+GL-00070,2026-11-10,6400,Events & Catering - Cascade Software,3682.11,,INV-00070,VND-009
+GL-00071,2026-11-22,6500,Corporate - Bayshore Landscaping,6148.71,,INV-00071,VND-024
+GL-00072,2026-11-10,6200,Rooms - Harbor Maintenance Co.,1967.8,,INV-00072,VND-005
+GL-00073,2026-11-24,6500,Corporate - Summit Food Distributors,4677.33,,INV-00073,VND-002
+GL-00074,2026-11-02,6300,Spa & Wellness - Bayshore Landscaping,568.69,,INV-00074,VND-024
+GL-00075,2026-11-17,6500,Corporate - Meridian IT Services,1464.56,,INV-00075,VND-016
+GL-00076,2026-11-06,6100,Food & Beverage - Redwood Consulting,722.15,,INV-00076,VND-017
+GL-00077,2026-11-13,6200,Rooms - Apex Cleaning Solutions,1151.05,,INV-00077,VND-003
+GL-00078,2026-11-08,6500,Corporate - Stonebridge Legal,4983.97,,INV-00078,VND-029
+GL-00079,2026-11-03,6500,Corporate - Summit Food Distributors,3650.53,,INV-00079,VND-002
+GL-00080,2026-11-17,6500,Corporate - Parkview Parking Mgmt,2791.69,,INV-00080,VND-019
+GL-00081,2026-11-22,6200,Rooms - Cascade Software,6130.2,,INV-00081,VND-009
+GL-00082,2026-11-13,6300,Spa & Wellness - Peninsula Staffing,1242.83,,INV-00082,VND-008
+GL-00083,2026-11-15,6300,Spa & Wellness - Irongate Electrical,2790.08,,INV-00083,VND-021
+GL-00084,2026-11-01,6100,Food & Beverage - Northfield Accounting,3976.68,,INV-00084,VND-025
+GL-00085,2026-11-03,6100,Food & Beverage - Parkview Parking Mgmt,4639.25,,INV-00085,VND-019
+GL-00086,2026-11-05,6300,Spa & Wellness - Redwood Consulting,7942.72,,INV-00086,VND-017
+GL-00087,2026-11-08,6100,Food & Beverage - Stonebridge Legal,3235.55,,INV-00087,VND-029
+GL-00088,2026-11-18,6400,Events & Catering - Crestview Marketing,6024.56,,INV-00088,VND-006
+GL-00089,2026-11-01,6500,Corporate - Clearwater Beverages,5726.66,,INV-00089,VND-020
+GL-00090,2026-11-22,6300,Spa & Wellness - Stonegate Repairs,1014.95,,INV-00090,VND-018
+GL-00091,2026-11-09,6200,Rooms - Stonebridge Legal,1113.83,,INV-00091,VND-029
+GL-00092,2026-11-05,6500,Corporate - BlueStar Utilities,2424.11,,INV-00092,VND-004
+GL-00093,2026-11-23,6200,Rooms - Clearwater Beverages,3013.05,,INV-00093,VND-020
+GL-00094,2026-11-17,6300,Spa & Wellness - Tidewater HVAC,4229.24,,INV-00094,VND-022
+GL-00095,2026-11-03,6100,Food & Beverage - Stonebridge Legal,5446.28,,INV-00095,VND-029
+GL-00096,2026-11-02,6300,Spa & Wellness - Sunrise Laundry,179.61,,INV-00096,VND-027
+GL-00097,2026-11-21,6200,Rooms - Northfield Accounting,8331.31,,INV-00097,VND-025
+GL-00098,2026-11-18,6400,Events & Catering - Crestview Marketing,6042.32,,INV-00098,VND-006
+GL-00099,2026-11-04,6100,Food & Beverage - Stonegate Repairs,778.29,,INV-00099,VND-018
+GL-00100,2026-11-18,6200,Rooms - Stonebridge Legal,450.83,,INV-00100,VND-029
+GL-00101,2026-11-18,6500,Corporate - Orion Pest Control,1386.58,,INV-00101,VND-012
+GL-00102,2026-11-10,6100,Food & Beverage - Harbor Maintenance Co.,3194.84,,INV-00102,VND-005
+GL-00103,2026-11-12,6100,Food & Beverage - Eastport Travel Mgmt,1904.14,,INV-00103,VND-030
+GL-00104,2026-11-12,6100,Food & Beverage - Peninsula Staffing,6663.97,,INV-00104,VND-008
+GL-00105,2026-11-20,6400,Events & Catering - Stonebridge Legal,6408.14,,INV-00105,VND-029
+GL-00106,2026-11-06,6200,Rooms - Eastport Travel Mgmt,8301.32,,INV-00106,VND-030
+GL-00107,2026-11-14,6200,Rooms - Willow Event Rentals,356.97,,INV-00107,VND-026
+GL-00108,2026-11-14,6300,Spa & Wellness - Bayshore Landscaping,6848.66,,INV-00108,VND-024
+GL-00109,2026-11-09,6200,Rooms - Golden Ratio Design,1479.3,,INV-00109,VND-028
+GL-00110,2026-11-13,6100,Food & Beverage - Foxcroft Office Supply,7432.59,,INV-00110,VND-023
+GL-00111,2026-11-08,6400,Events & Catering - Golden Ratio Design,1816.43,,INV-00111,VND-028
+GL-00112,2026-11-12,6400,Events & Catering - Eastport Travel Mgmt,2698.34,,INV-00112,VND-030
+GL-00113,2026-11-08,6200,Rooms - Willow Event Rentals,347.6,,INV-00113,VND-026
+GL-00114,2026-11-11,6400,Events & Catering - Ridgeline Security,2476.34,,INV-00114,VND-007
+GL-00115,2026-11-12,6300,Spa & Wellness - Apex Cleaning Solutions,5506.37,,INV-00115,VND-003
+GL-00116,2026-11-11,6500,Corporate - Brightline Printing,7992.63,,INV-00116,VND-013
+GL-00117,2026-11-06,6300,Spa & Wellness - BlueStar Utilities,4997.92,,INV-00117,VND-004
+GL-00118,2026-11-04,6100,Food & Beverage - Cascade Software,5131.37,,INV-00118,VND-009
+GL-00119,2026-11-14,6300,Spa & Wellness - Orion Pest Control,5211.84,,INV-00119,VND-012
+GL-00120,2026-11-13,6100,Food & Beverage - Redwood Consulting,7660.86,,INV-00120,VND-017
+GL-00121,2026-11-02,6300,Spa & Wellness - Ridgeline Security,6068.36,,INV-00121,VND-007
+GL-00122,2026-11-18,6500,Corporate - Pacific Linen Supply,5885.26,,INV-00122,VND-001
+GL-00123,2026-11-12,6200,Rooms - Bayshore Landscaping,3751.33,,INV-00123,VND-024
+GL-00124,2026-11-20,6300,Spa & Wellness - Tidewater HVAC,2771.2,,INV-00124,VND-022
+GL-00125,2026-11-24,6100,Food & Beverage - Golden Ratio Design,7665.39,,INV-00125,VND-028
+GL-00126,2026-11-22,6300,Spa & Wellness - Redwood Consulting,3560.08,,INV-00126,VND-017
+GL-00127,2026-11-18,6300,Spa & Wellness - Brightline Printing,1212.85,,INV-00127,VND-013
+GL-00128,2026-11-22,6400,Events & Catering - Alpine Floral Design,6396.92,,INV-00128,VND-014
+GL-00129,2026-11-19,6500,Corporate - Crestview Marketing,2662.93,,INV-00129,VND-006
+GL-00130,2026-11-10,6100,Food & Beverage - Stonegate Repairs,2545.73,,INV-00130,VND-018
+GL-00131,2026-11-20,6500,Corporate - Alpine Floral Design,5616.79,,INV-00131,VND-014
+GL-00132,2026-11-15,6400,Events & Catering - Coastal Waste Solutions,5791.49,,INV-00132,VND-015
+GL-00133,2026-11-24,6400,Events & Catering - Redwood Consulting,1566.92,,INV-00133,VND-017
+GL-00134,2026-11-17,6300,Spa & Wellness - Apex Cleaning Solutions,5693.18,,INV-00134,VND-003
+GL-00135,2026-11-03,6300,Spa & Wellness - Clearwater Beverages,6983.84,,INV-00135,VND-020
+GL-00136,2026-11-22,6200,Rooms - Northfield Accounting,2742.0,,INV-00136,VND-025
+GL-00137,2026-11-05,6200,Rooms - Willow Event Rentals,353.95,,INV-00137,VND-026
+GL-00138,2026-11-20,6400,Events & Catering - Peninsula Staffing,7245.31,,INV-00138,VND-008
+GL-00139,2026-11-14,6400,Events & Catering - Apex Cleaning Solutions,7549.24,,INV-00139,VND-003
+GL-00140,2026-11-23,6200,Rooms - Parkview Parking Mgmt,5964.56,,INV-00140,VND-019
+GL-00141,2026-11-08,6400,Events & Catering - Meridian IT Services,1382.22,,INV-00141,VND-016
+GL-00142,2026-11-25,6100,Food & Beverage - Foxcroft Office Supply,7334.68,,INV-00142,VND-023
+GL-00143,2026-11-25,6100,Food & Beverage - Stonebridge Legal,3699.97,,INV-00143,VND-029
+GL-00144,2026-11-15,6500,Corporate - Crestview Marketing,569.32,,INV-00144,VND-006
+GL-00145,2026-11-15,6100,Food & Beverage - Peninsula Staffing,1263.38,,INV-00145,VND-008
+GL-00146,2026-11-18,6500,Corporate - Coastal Waste Solutions,5122.03,,INV-00146,VND-015
+GL-00147,2026-11-20,6400,Events & Catering - Northfield Accounting,6955.3,,INV-00147,VND-025
+GL-00148,2026-11-14,6500,Corporate - Stonebridge Legal,7085.25,,INV-00148,VND-029
+GL-00149,2026-11-06,6400,Events & Catering - Stonegate Repairs,6359.52,,INV-00149,VND-018
+GL-00150,2026-11-09,6400,Events & Catering - Meridian IT Services,6427.34,,INV-00150,VND-016
+GL-00151,2026-11-25,6300,Spa & Wellness - Sunrise Laundry,6643.58,,INV-00151,VND-027
+GL-00152,2026-11-09,6200,Rooms - Meridian IT Services,3822.94,,INV-00152,VND-016
+GL-00153,2026-11-08,6300,Spa & Wellness - Foxcroft Office Supply,2418.82,,INV-00153,VND-023
+GL-00154,2026-11-03,6500,Corporate - Metropolitan Audio Visual,1305.42,,INV-00154,VND-011
+GL-00155,2026-11-23,6400,Events & Catering - Peninsula Staffing,1425.92,,INV-00155,VND-008
+GL-00156,2026-11-14,6100,Food & Beverage - Ridgeline Security,3553.45,,INV-00156,VND-007
+GL-00157,2026-11-14,6400,Events & Catering - Stonegate Repairs,669.92,,INV-00157,VND-018
+GL-00158,2026-11-13,6400,Events & Catering - Sunrise Laundry,7705.4,,INV-00158,VND-027
+GL-00159,2026-11-25,6100,Food & Beverage - Parkview Parking Mgmt,4957.01,,INV-00159,VND-019
+GL-00160,2026-11-12,6100,Food & Beverage - Meridian IT Services,2643.42,,INV-00160,VND-016
+GL-00161,2026-11-18,6400,Events & Catering - Brightline Printing,6391.76,,INV-00161,VND-013
+GL-00162,2026-11-08,6500,Corporate - Stonegate Repairs,4226.72,,INV-00162,VND-018
+GL-00163,2026-11-16,6400,Events & Catering - Cascade Software,392.36,,INV-00163,VND-009
+GL-00164,2026-11-24,6400,Events & Catering - Metropolitan Audio Visual,1528.12,,INV-00164,VND-011
+GL-00165,2026-11-20,6200,Rooms - Coastal Waste Solutions,4609.93,,INV-00165,VND-015
+GL-00166,2026-11-19,6400,Events & Catering - Eastport Travel Mgmt,4862.67,,INV-00166,VND-030
+GL-00167,2026-11-21,6100,Food & Beverage - Pacific Linen Supply,3728.92,,INV-00167,VND-001
+GL-00168,2026-11-06,6400,Events & Catering - Golden Ratio Design,569.88,,INV-00168,VND-028
+GL-00169,2026-11-07,6300,Spa & Wellness - Brightline Printing,3946.74,,INV-00169,VND-013
+GL-00170,2026-11-09,6400,Events & Catering - Metropolitan Audio Visual,6429.28,,INV-00170,VND-011
+GL-00171,2026-11-09,6400,Events & Catering - Sunrise Laundry,7121.51,,INV-00171,VND-027
+GL-00172,2026-11-24,6100,Food & Beverage - Meridian IT Services,4654.15,,INV-00172,VND-016
+GL-00173,2026-11-21,6200,Rooms - Orion Pest Control,722.96,,INV-00173,VND-012
+GL-00174,2026-11-25,6100,Food & Beverage - Irongate Electrical,409.1,,INV-00174,VND-021
+GL-00175,2026-11-01,6200,Rooms - Peninsula Staffing,5338.15,,INV-00175,VND-008
+GL-00176,2026-11-16,6200,Rooms - Peninsula Staffing,5739.98,,INV-00176,VND-008
+GL-00177,2026-11-15,6200,Rooms - Parkview Parking Mgmt,5990.53,,INV-00177,VND-019
+GL-00178,2026-11-06,6300,Spa & Wellness - Northfield Accounting,5209.2,,INV-00178,VND-025
+GL-00179,2026-11-25,6100,Food & Beverage - Bayshore Landscaping,6991.16,,INV-00179,VND-024
+GL-00180,2026-11-19,6100,Food & Beverage - Vantage Insurance,364.41,,INV-00180,VND-010
+GL-00181,2026-11-22,6500,Corporate - Vantage Insurance,7732.02,,INV-00181,VND-010
+GL-00182,2026-11-23,6400,Events & Catering - Brightline Printing,1806.05,,INV-00182,VND-013
+GL-00183,2026-11-04,6200,Rooms - Parkview Parking Mgmt,5971.56,,INV-00183,VND-019
+GL-00184,2026-11-04,6500,Corporate - Vantage Insurance,6798.5,,INV-00184,VND-010
+GL-00185,2026-11-12,6100,Food & Beverage - Parkview Parking Mgmt,4598.42,,INV-00185,VND-019
+GL-00186,2026-11-03,6300,Spa & Wellness - Tidewater HVAC,4374.77,,INV-00186,VND-022
+GL-00187,2026-11-14,6100,Food & Beverage - Metropolitan Audio Visual,7016.46,,INV-00187,VND-011
+GL-00188,2026-11-12,6400,Events & Catering - BlueStar Utilities,5457.14,,INV-00188,VND-004
+GL-00189,2026-11-23,6400,Events & Catering - Sunrise Laundry,1427.48,,INV-00189,VND-027
+GL-00190,2026-11-21,6500,Corporate - Crestview Marketing,2405.19,,INV-00190,VND-006
+GL-00191,2026-11-25,6500,Corporate - Willow Event Rentals,4187.2,,INV-00191,VND-026
+GL-00192,2026-11-09,6500,Corporate - Alpine Floral Design,2841.24,,INV-00192,VND-014
+GL-00193,2026-11-09,6100,Food & Beverage - Peninsula Staffing,7511.62,,INV-00193,VND-008
+GL-00194,2026-11-19,6400,Events & Catering - Peninsula Staffing,5246.27,,INV-00194,VND-008
+GL-00195,2026-11-01,6300,Spa & Wellness - Brightline Printing,4277.46,,INV-00195,VND-013
+GL-00196,2026-11-16,6200,Rooms - Metropolitan Audio Visual,1921.2,,INV-00196,VND-011
+GL-00197,2026-11-11,6300,Spa & Wellness - Willow Event Rentals,2485.15,,INV-00197,VND-026
+GL-00198,2026-11-18,6300,Spa & Wellness - Clearwater Beverages,234.76,,INV-00198,VND-020
+GL-00199,2026-11-08,6100,Food & Beverage - Ridgeline Security,6162.62,,INV-00199,VND-007
+GL-00200,2026-11-25,6500,Corporate - Meridian IT Services,2156.7,,INV-00200,VND-016
+GL-00201,2026-11-15,6400,Events & Catering - Meridian IT Services,6770.99,,INV-00201,VND-016
+GL-00202,2026-11-08,6300,Spa & Wellness - Apex Cleaning Solutions,3526.75,,INV-00202,VND-003
+GL-00203,2026-11-22,6300,Spa & Wellness - Peninsula Staffing,5005.99,,INV-00203,VND-008
+GL-00204,2026-11-17,6500,Corporate - Meridian IT Services,3020.37,,INV-00204,VND-016
+GL-00205,2026-11-11,6500,Corporate - Bayshore Landscaping,3087.62,,INV-00205,VND-024
+GL-00206,2026-11-10,6300,Spa & Wellness - Coastal Waste Solutions,2249.22,,INV-00206,VND-015
+GL-00207,2026-11-11,6200,Rooms - BlueStar Utilities,1148.28,,INV-00207,VND-004
+GL-00208,2026-11-07,6200,Rooms - Stonegate Repairs,1956.81,,INV-00208,VND-018
+GL-00209,2026-11-24,6300,Spa & Wellness - Meridian IT Services,5073.05,,INV-00209,VND-016
+GL-00210,2026-11-20,6500,Corporate - Northfield Accounting,2513.04,,INV-00210,VND-025
+GL-00211,2026-11-10,6200,Rooms - BlueStar Utilities,2049.48,,INV-00211,VND-004
+GL-00212,2026-11-01,6300,Spa & Wellness - Crestview Marketing,6061.95,,INV-00212,VND-006
+GL-00213,2026-11-02,6300,Spa & Wellness - Harbor Maintenance Co.,8285.36,,INV-00213,VND-005
+GL-00214,2026-11-23,6300,Spa & Wellness - Stonegate Repairs,8033.15,,INV-00214,VND-018
+GL-00215,2026-11-04,6400,Events & Catering - Irongate Electrical,7437.21,,INV-00215,VND-021
+GL-00216,2026-11-16,6300,Spa & Wellness - Parkview Parking Mgmt,4147.26,,INV-00216,VND-019
+GL-00217,2026-11-02,6200,Rooms - Metropolitan Audio Visual,2258.19,,INV-00217,VND-011
+GL-00218,2026-11-04,6400,Events & Catering - Golden Ratio Design,7014.67,,INV-00218,VND-028
+GL-00219,2026-11-03,6400,Events & Catering - Brightline Printing,4968.13,,INV-00219,VND-013
+GL-00220,2026-11-05,6100,Food & Beverage - Tidewater HVAC,1395.8,,INV-00220,VND-022
+GL-00221,2026-11-03,6300,Spa & Wellness - Parkview Parking Mgmt,8449.22,,INV-00221,VND-019
+GL-00222,2026-11-25,6500,Corporate - BlueStar Utilities,3625.05,,INV-00222,VND-004
+GL-00223,2026-11-08,6500,Corporate - Clearwater Beverages,6627.04,,INV-00223,VND-020
+GL-00224,2026-11-15,6400,Events & Catering - Brightline Printing,2632.9,,INV-00224,VND-013
+GL-00225,2026-11-10,6400,Events & Catering - Parkview Parking Mgmt,4898.06,,INV-00225,VND-019
+GL-00226,2026-11-24,6500,Corporate - Summit Food Distributors,978.6,,INV-00226,VND-002
+GL-00227,2026-11-21,6200,Rooms - Northfield Accounting,1912.06,,INV-00227,VND-025
+GL-00228,2026-11-06,6100,Food & Beverage - Tidewater HVAC,2152.87,,INV-00228,VND-022
+GL-00229,2026-11-06,6100,Food & Beverage - Stonegate Repairs,172.34,,INV-00229,VND-018
+GL-00230,2026-11-16,6500,Corporate - Coastal Waste Solutions,2582.02,,INV-00230,VND-015
+GL-00231,2026-11-23,6300,Spa & Wellness - Peninsula Staffing,2510.7,,INV-00231,VND-008
+GL-00232,2026-11-03,6400,Events & Catering - Golden Ratio Design,5889.66,,INV-00232,VND-028
+GL-00233,2026-11-21,6300,Spa & Wellness - Eastport Travel Mgmt,5074.74,,INV-00233,VND-030
+GL-00234,2026-11-14,6200,Rooms - Willow Event Rentals,1108.38,,INV-00234,VND-026
+GL-00235,2026-11-09,6200,Rooms - Peninsula Staffing,7052.37,,INV-00235,VND-008
+GL-00236,2026-11-06,6100,Food & Beverage - Apex Cleaning Solutions,6768.45,,INV-00236,VND-003
+GL-00237,2026-11-10,6500,Corporate - Clearwater Beverages,3816.93,,INV-00237,VND-020
+GL-00238,2026-11-23,6300,Spa & Wellness - Coastal Waste Solutions,3510.95,,INV-00238,VND-015
+GL-00239,2026-11-18,6500,Corporate - Cascade Software,4273.19,,INV-00239,VND-009
+GL-00240,2026-11-02,6500,Corporate - Apex Cleaning Solutions,7576.68,,INV-00240,VND-003
+GL-00241,2026-11-20,6300,Spa & Wellness - Bayshore Landscaping,2240.57,,INV-00241,VND-024
+GL-00242,2026-11-22,6200,Rooms - Apex Cleaning Solutions,7130.25,,INV-00242,VND-003
+GL-00243,2026-11-01,6500,Corporate - Parkview Parking Mgmt,8496.43,,INV-00243,VND-019
+GL-00244,2026-11-19,6300,Spa & Wellness - Tidewater HVAC,485.93,,INV-00244,VND-022
+GL-00245,2026-11-16,6200,Rooms - Northfield Accounting,4483.35,,INV-00245,VND-025
+GL-00246,2026-11-06,6300,Spa & Wellness - Coastal Waste Solutions,8474.49,,INV-00246,VND-015
+GL-00247,2026-11-03,6400,Events & Catering - Alpine Floral Design,4074.59,,INV-00247,VND-014
+GL-00248,2026-11-11,6300,Spa & Wellness - Alpine Floral Design,5745.61,,INV-00248,VND-014
+GL-00249,2026-11-11,6200,Rooms - Golden Ratio Design,3587.24,,INV-00249,VND-028
+GL-00250,2026-11-22,6300,Spa & Wellness - Meridian IT Services,8042.37,,INV-00250,VND-016
+GL-00251,2026-11-02,6500,Corporate - Sunrise Laundry,3947.8,,INV-00251,VND-027
+GL-00252,2026-11-11,6300,Spa & Wellness - Metropolitan Audio Visual,1117.95,,INV-00252,VND-011
+GL-00253,2026-11-17,6400,Events & Catering - Northfield Accounting,7038.14,,INV-00253,VND-025
+GL-00254,2026-11-15,6500,Corporate - Pacific Linen Supply,3600.62,,INV-00254,VND-001
+GL-00255,2026-11-12,6500,Corporate - Ridgeline Security,5348.99,,INV-00255,VND-007
+GL-00256,2026-11-25,6400,Events & Catering - Meridian IT Services,580.96,,INV-00256,VND-016
+GL-00257,2026-11-05,6500,Corporate - Cascade Software,7896.07,,INV-00257,VND-009
+GL-00258,2026-11-04,6400,Events & Catering - Coastal Waste Solutions,391.06,,INV-00258,VND-015
+GL-00259,2026-11-08,6500,Corporate - Irongate Electrical,6076.69,,INV-00259,VND-021
+GL-00260,2026-11-01,6500,Corporate - Vantage Insurance,4761.3,,INV-00260,VND-010
+GL-00261,2026-11-04,6200,Rooms - Apex Cleaning Solutions,4003.09,,INV-00261,VND-003
+GL-00262,2026-11-16,6200,Rooms - BlueStar Utilities,7937.65,,INV-00262,VND-004
+GL-00263,2026-11-23,6500,Corporate - Vantage Insurance,2433.1,,INV-00263,VND-010
+GL-00264,2026-11-16,6400,Events & Catering - Sunrise Laundry,2185.15,,INV-00264,VND-027
+GL-00265,2026-11-13,6200,Rooms - Stonegate Repairs,1741.6,,INV-00265,VND-018
+GL-00266,2026-11-24,6500,Corporate - Clearwater Beverages,7492.37,,INV-00266,VND-020
+GL-00267,2026-11-09,6100,Food & Beverage - Golden Ratio Design,6601.84,,INV-00267,VND-028
+GL-00268,2026-11-11,6400,Events & Catering - Golden Ratio Design,7950.97,,INV-00268,VND-028
+GL-00269,2026-11-01,6300,Spa & Wellness - Redwood Consulting,2511.71,,INV-00269,VND-017
+GL-00270,2026-11-19,6500,Corporate - Vantage Insurance,8490.83,,INV-00270,VND-010
+GL-00271,2026-11-15,6200,Rooms - Meridian IT Services,4647.15,,INV-00271,VND-016
+GL-00272,2026-11-18,6300,Spa & Wellness - Orion Pest Control,6519.99,,INV-00272,VND-012
+GL-00273,2026-11-11,6400,Events & Catering - Brightline Printing,7411.17,,INV-00273,VND-013
+GL-00274,2026-11-19,6200,Rooms - Foxcroft Office Supply,3347.81,,INV-00274,VND-023
+GL-00275,2026-11-02,6400,Events & Catering - Golden Ratio Design,2806.77,,INV-00275,VND-028
+GL-00276,2026-11-13,6400,Events & Catering - Meridian IT Services,8403.26,,INV-00276,VND-016
+GL-00277,2026-11-16,6200,Rooms - Willow Event Rentals,8206.28,,INV-00277,VND-026
+GL-00278,2026-11-19,6500,Corporate - Harbor Maintenance Co.,2922.16,,INV-00278,VND-005
+GL-00279,2026-11-04,6400,Events & Catering - BlueStar Utilities,4541.69,,INV-00279,VND-004
+GL-00280,2026-11-24,6100,Food & Beverage - Coastal Waste Solutions,1353.7,,INV-00280,VND-015
+GL-00281,2026-11-03,6200,Rooms - Golden Ratio Design,4070.25,,INV-00281,VND-028
+GL-00282,2026-11-20,6300,Spa & Wellness - Cascade Software,5934.08,,INV-00282,VND-009
+GL-00283,2026-11-11,6100,Food & Beverage - Irongate Electrical,7267.05,,INV-00283,VND-021
+GL-00284,2026-11-13,6500,Corporate - Golden Ratio Design,8117.07,,INV-00284,VND-028
+GL-00285,2026-11-18,6400,Events & Catering - Irongate Electrical,449.76,,INV-00285,VND-021
+GL-00286,2026-11-21,6200,Rooms - Apex Cleaning Solutions,5864.74,,INV-00286,VND-003
+GL-00287,2026-11-24,6200,Rooms - Vantage Insurance,904.67,,INV-00287,VND-010
+GL-00288,2026-11-15,6100,Food & Beverage - BlueStar Utilities,1539.15,,INV-00288,VND-004
+GL-00289,2026-11-02,6100,Food & Beverage - Vantage Insurance,2858.53,,INV-00289,VND-010
+GL-00290,2026-11-12,6300,Spa & Wellness - Summit Food Distributors,3279.92,,INV-00290,VND-002
+GL-00291,2026-11-17,6200,Rooms - Harbor Maintenance Co.,3590.63,,INV-00291,VND-005
+GL-00292,2026-11-06,6200,Rooms - Tidewater HVAC,1611.83,,INV-00292,VND-022
+GL-00293,2026-11-20,6400,Events & Catering - Clearwater Beverages,5854.17,,INV-00293,VND-020
+GL-00294,2026-11-05,6500,Corporate - Meridian IT Services,2088.77,,INV-00294,VND-016
+GL-00295,2026-11-15,6300,Spa & Wellness - Irongate Electrical,2281.98,,INV-00295,VND-021
+GL-00296,2026-11-10,6400,Events & Catering - Pacific Linen Supply,5808.05,,INV-00296,VND-001
+GL-00297,2026-11-15,6100,Food & Beverage - Crestview Marketing,8042.72,,INV-00297,VND-006
+GL-00298,2026-11-21,6300,Spa & Wellness - Parkview Parking Mgmt,8182.94,,INV-00298,VND-019
+GL-00299,2026-11-15,6300,Spa & Wellness - Foxcroft Office Supply,7208.29,,INV-00299,VND-023
+GL-00300,2026-11-16,6400,Events & Catering - Ridgeline Security,1040.55,,INV-00300,VND-007
+GL-00301,2026-11-12,6500,Corporate - Brightline Printing,4949.68,,INV-00301,VND-013
+GL-00302,2026-11-01,6300,Spa & Wellness - Foxcroft Office Supply,8315.84,,INV-00302,VND-023
+GL-00303,2026-11-09,6400,Events & Catering - Tidewater HVAC,217.62,,INV-00303,VND-022
+GL-00304,2026-11-20,6100,Food & Beverage - Golden Ratio Design,6372.19,,INV-00304,VND-028
+GL-00305,2026-11-25,6300,Spa & Wellness - Sunrise Laundry,6820.48,,INV-00305,VND-027
+GL-00306,2026-11-08,6300,Spa & Wellness - Clearwater Beverages,5465.76,,INV-00306,VND-020
+GL-00307,2026-11-22,6300,Spa & Wellness - Clearwater Beverages,6459.07,,INV-00307,VND-020
+GL-00308,2026-11-21,6200,Rooms - Northfield Accounting,961.32,,INV-00308,VND-025
+GL-00309,2026-11-10,6100,Food & Beverage - Irongate Electrical,6734.9,,INV-00309,VND-021
+GL-00310,2026-11-12,6500,Corporate - Summit Food Distributors,6265.2,,INV-00310,VND-002
+GL-00311,2026-11-11,6300,Spa & Wellness - Apex Cleaning Solutions,6391.47,,INV-00311,VND-003
+GL-00312,2026-11-05,6200,Rooms - Crestview Marketing,6717.38,,INV-00312,VND-006
+GL-00313,2026-11-17,6300,Spa & Wellness - Stonebridge Legal,4339.99,,INV-00313,VND-029
+GL-00314,2026-11-09,6200,Rooms - Cascade Software,7782.31,,INV-00314,VND-009
+GL-00315,2026-11-24,6300,Spa & Wellness - Meridian IT Services,7417.81,,INV-00315,VND-016
+GL-00316,2026-11-15,6100,Food & Beverage - Willow Event Rentals,8190.16,,INV-00316,VND-026
+GL-00317,2026-11-22,6200,Rooms - Harbor Maintenance Co.,6197.21,,INV-00317,VND-005
+GL-00318,2026-11-12,6500,Corporate - Brightline Printing,904.03,,INV-00318,VND-013
+GL-00319,2026-11-09,6100,Food & Beverage - Brightline Printing,4630.38,,INV-00319,VND-013
+GL-00320,2026-11-22,6300,Spa & Wellness - Coastal Waste Solutions,6404.25,,INV-00320,VND-015
+GL-00321,2026-11-13,6500,Corporate - Cascade Software,7017.18,,INV-00321,VND-009
+GL-00322,2026-11-22,6100,Food & Beverage - Orion Pest Control,2102.41,,INV-00322,VND-012
+GL-00323,2026-11-18,6500,Corporate - Pacific Linen Supply,2888.85,,INV-00323,VND-001
+GL-00324,2026-11-21,6200,Rooms - Clearwater Beverages,677.86,,INV-00324,VND-020
+GL-00325,2026-11-23,6400,Events & Catering - Sunrise Laundry,2673.29,,INV-00325,VND-027
+GL-00326,2026-11-05,6100,Food & Beverage - Alpine Floral Design,528.65,,INV-00326,VND-014
+GL-00327,2026-11-16,6300,Spa & Wellness - Summit Food Distributors,1119.61,,INV-00327,VND-002
+GL-00328,2026-11-05,6500,Corporate - Peninsula Staffing,3395.19,,INV-00328,VND-008
+GL-00329,2026-11-14,6500,Corporate - Orion Pest Control,5054.29,,INV-00329,VND-012
+GL-00330,2026-11-14,6200,Rooms - Bayshore Landscaping,5618.6,,INV-00330,VND-024
+GL-00331,2026-11-20,6400,Events & Catering - Sunrise Laundry,3557.77,,INV-00331,VND-027
+GL-00332,2026-11-23,6100,Food & Beverage - Cascade Software,3243.93,,INV-00332,VND-009
+GL-00333,2026-11-08,6400,Events & Catering - Coastal Waste Solutions,7293.01,,INV-00333,VND-015
+GL-00334,2026-11-18,6300,Spa & Wellness - BlueStar Utilities,7679.16,,INV-00334,VND-004
+GL-00335,2026-11-02,6300,Spa & Wellness - Irongate Electrical,3474.47,,INV-00335,VND-021
+GL-00336,2026-11-15,6100,Food & Beverage - Ridgeline Security,915.47,,INV-00336,VND-007
+GL-00337,2026-11-01,6500,Corporate - Ridgeline Security,572.33,,INV-00337,VND-007
+GL-00338,2026-11-05,6200,Rooms - Metropolitan Audio Visual,6721.27,,INV-00338,VND-011
+GL-00339,2026-11-25,6100,Food & Beverage - Ridgeline Security,4777.64,,INV-00339,VND-007
+GL-00340,2026-11-08,6200,Rooms - Parkview Parking Mgmt,2893.47,,INV-00340,VND-019
+GL-00341,2026-11-01,6500,Corporate - Harbor Maintenance Co.,2465.24,,INV-00341,VND-005
+GL-00342,2026-11-18,6200,Rooms - Harbor Maintenance Co.,2242.96,,INV-00342,VND-005
+GL-00343,2026-11-22,6100,Food & Beverage - Crestview Marketing,7384.84,,INV-00343,VND-006
+GL-00344,2026-11-12,6100,Food & Beverage - Harbor Maintenance Co.,6746.37,,INV-00344,VND-005
+GL-00345,2026-11-11,6500,Corporate - Peninsula Staffing,281.77,,INV-00345,VND-008
+GL-00346,2026-11-05,6100,Food & Beverage - Cascade Software,6343.35,,INV-00346,VND-009
+GL-00347,2026-11-24,6100,Food & Beverage - Redwood Consulting,680.71,,INV-00347,VND-017
+GL-00348,2026-11-17,6300,Spa & Wellness - Coastal Waste Solutions,5107.11,,INV-00348,VND-015
+GL-00349,2026-11-08,6500,Corporate - Coastal Waste Solutions,8044.22,,INV-00349,VND-015
+GL-00350,2026-11-10,6500,Corporate - Summit Food Distributors,3974.66,,INV-00350,VND-002
+GL-00351,2026-11-16,6100,Food & Beverage - Pacific Linen Supply,7224.94,,INV-00351,VND-001
+GL-00352,2026-11-16,6100,Food & Beverage - Alpine Floral Design,6098.55,,INV-00352,VND-014
+GL-00353,2026-11-03,6100,Food & Beverage - Coastal Waste Solutions,2839.63,,INV-00353,VND-015
+GL-00354,2026-11-05,6100,Food & Beverage - Harbor Maintenance Co.,2446.38,,INV-00354,VND-005
+GL-00355,2026-11-18,6500,Corporate - Irongate Electrical,6096.48,,INV-00355,VND-021
+GL-00356,2026-11-17,6500,Corporate - Brightline Printing,2612.4,,INV-00356,VND-013
+GL-00357,2026-11-14,6500,Corporate - Redwood Consulting,978.14,,INV-00357,VND-017
+GL-00358,2026-11-21,6100,Food & Beverage - Foxcroft Office Supply,5585.15,,INV-00358,VND-023
+GL-00359,2026-11-24,6500,Corporate - Northfield Accounting,7376.86,,INV-00359,VND-025
+GL-00360,2026-11-08,6400,Events & Catering - Alpine Floral Design,3605.34,,INV-00360,VND-014
+GL-00361,2026-11-13,6400,Events & Catering - Sunrise Laundry,3623.51,,INV-00361,VND-027
+GL-00362,2026-11-14,6300,Spa & Wellness - BlueStar Utilities,2759.57,,INV-00362,VND-004
+GL-00363,2026-11-05,6300,Spa & Wellness - Cascade Software,5884.96,,INV-00363,VND-009
+GL-00364,2026-11-03,6100,Food & Beverage - Meridian IT Services,7095.3,,INV-00364,VND-016
+GL-00365,2026-11-04,6400,Events & Catering - Apex Cleaning Solutions,6367.32,,INV-00365,VND-003
+GL-00366,2026-11-18,6200,Rooms - Orion Pest Control,650.84,,INV-00366,VND-012
+GL-00367,2026-11-11,6500,Corporate - Stonegate Repairs,5744.61,,INV-00367,VND-018
+GL-00368,2026-11-22,6300,Spa & Wellness - Alpine Floral Design,8008.43,,INV-00368,VND-014
+GL-00369,2026-11-10,6100,Food & Beverage - Alpine Floral Design,5163.42,,INV-00369,VND-014
+GL-00370,2026-11-19,6100,Food & Beverage - Orion Pest Control,4386.89,,INV-00370,VND-012
+GL-00371,2026-11-08,6400,Events & Catering - Harbor Maintenance Co.,7224.74,,INV-00371,VND-005
+GL-00372,2026-11-12,6500,Corporate - Orion Pest Control,1109.29,,INV-00372,VND-012
+GL-00373,2026-11-08,6500,Corporate - Cascade Software,6890.3,,INV-00373,VND-009
+GL-00374,2026-11-25,6500,Corporate - Golden Ratio Design,6983.86,,INV-00374,VND-028
+GL-00375,2026-11-01,6500,Corporate - Clearwater Beverages,5235.11,,INV-00375,VND-020
+GL-00376,2026-11-01,6300,Spa & Wellness - Tidewater HVAC,1656.47,,INV-00376,VND-022
+GL-00377,2026-11-11,6300,Spa & Wellness - Foxcroft Office Supply,3081.05,,INV-00377,VND-023
+GL-00378,2026-11-19,6200,Rooms - Crestview Marketing,5638.83,,INV-00378,VND-006
+GL-00379,2026-11-24,6200,Rooms - Apex Cleaning Solutions,5436.99,,INV-00379,VND-003
+GL-00380,2026-11-24,6100,Food & Beverage - Pacific Linen Supply,4579.53,,INV-00380,VND-001
+GL-00381,2026-11-15,6400,Events & Catering - Brightline Printing,2996.48,,INV-00381,VND-013
+GL-00382,2026-11-24,6300,Spa & Wellness - Orion Pest Control,2858.6,,INV-00382,VND-012
+GL-00383,2026-11-03,6500,Corporate - Parkview Parking Mgmt,7525.91,,INV-00383,VND-019
+GL-00384,2026-11-25,6200,Rooms - Harbor Maintenance Co.,5308.95,,INV-00384,VND-005
+GL-00385,2026-11-09,6100,Food & Beverage - Tidewater HVAC,3849.99,,INV-00385,VND-022
+GL-00386,2026-11-20,6400,Events & Catering - Alpine Floral Design,3841.07,,INV-00386,VND-014
+GL-00387,2026-11-25,6200,Rooms - Cascade Software,4428.09,,INV-00387,VND-009
+GL-00388,2026-11-04,6400,Events & Catering - Orion Pest Control,2515.11,,INV-00388,VND-012
+GL-00389,2026-11-16,6500,Corporate - Tidewater HVAC,4549.9,,INV-00389,VND-022
+GL-00390,2026-11-08,6100,Food & Beverage - Vantage Insurance,3450.45,,INV-00390,VND-010
+GL-00391,2026-11-01,6100,Food & Beverage - Clearwater Beverages,1856.93,,INV-00391,VND-020
+GL-00392,2026-11-25,6200,Rooms - Ridgeline Security,2283.59,,INV-00392,VND-007
+GL-00393,2026-11-01,6100,Food & Beverage - Metropolitan Audio Visual,4303.17,,INV-00393,VND-011
+GL-00394,2026-11-05,6200,Rooms - Alpine Floral Design,3324.73,,INV-00394,VND-014
+GL-00395,2026-11-17,6200,Rooms - Foxcroft Office Supply,4815.34,,INV-00395,VND-023
+GL-00396,2026-11-03,6300,Spa & Wellness - Tidewater HVAC,3465.54,,INV-00396,VND-022
+GL-00397,2026-11-14,6100,Food & Beverage - Bayshore Landscaping,306.49,,INV-00397,VND-024
+GL-00398,2026-11-11,6100,Food & Beverage - Eastport Travel Mgmt,4957.59,,INV-00398,VND-030
+GL-00399,2026-11-23,6400,Events & Catering - Parkview Parking Mgmt,5495.18,,INV-00399,VND-019
+GL-00400,2026-11-13,6100,Food & Beverage - Vantage Insurance,324.15,,INV-00400,VND-010
+GL-00401,2026-11-20,6200,Rooms - Metropolitan Audio Visual,3991.81,,INV-00401,VND-011
+GL-00402,2026-11-03,6300,Spa & Wellness - Foxcroft Office Supply,3796.54,,INV-00402,VND-023
+GL-00403,2026-11-14,6200,Rooms - BlueStar Utilities,5067.08,,INV-00403,VND-004
+GL-00404,2026-11-13,6100,Food & Beverage - Redwood Consulting,7418.88,,INV-00404,VND-017
+GL-00405,2026-11-08,6300,Spa & Wellness - Bayshore Landscaping,2931.12,,INV-00405,VND-024
+GL-00406,2026-11-17,6100,Food & Beverage - Crestview Marketing,5437.43,,INV-00406,VND-006
+GL-00407,2026-11-07,6500,Corporate - Redwood Consulting,7714.45,,INV-00407,VND-017
+GL-00408,2026-11-24,6300,Spa & Wellness - Orion Pest Control,8151.16,,INV-00408,VND-012
+GL-00409,2026-11-08,6200,Rooms - Irongate Electrical,1008.42,,INV-00409,VND-021
+GL-00410,2026-11-06,6200,Rooms - Cascade Software,5180.03,,INV-00410,VND-009
+GL-00411,2026-11-06,6100,Food & Beverage - Northfield Accounting,8093.29,,INV-00411,VND-025
+GL-00412,2026-11-15,6400,Events & Catering - Irongate Electrical,6449.62,,INV-00412,VND-021
+GL-00413,2026-11-15,6500,Corporate - Northfield Accounting,5837.46,,INV-00413,VND-025
+GL-00414,2026-11-21,6500,Corporate - Stonebridge Legal,5454.74,,INV-00414,VND-029
+GL-00415,2026-11-21,6300,Spa & Wellness - Clearwater Beverages,2789.76,,INV-00415,VND-020
+GL-00416,2026-11-16,6100,Food & Beverage - Coastal Waste Solutions,3842.44,,INV-00416,VND-015
+GL-00417,2026-11-19,6300,Spa & Wellness - Vantage Insurance,619.04,,INV-00417,VND-010
+GL-00418,2026-11-10,6100,Food & Beverage - Redwood Consulting,4005.55,,INV-00418,VND-017
+GL-00419,2026-11-12,6100,Food & Beverage - Summit Food Distributors,7094.67,,INV-00419,VND-002
+GL-00420,2026-11-20,6100,Food & Beverage - Apex Cleaning Solutions,5110.57,,INV-00420,VND-003
+GL-00421,2026-11-19,6400,Events & Catering - Brightline Printing,4778.54,,INV-00421,VND-013
+GL-00422,2026-11-15,6100,Food & Beverage - Willow Event Rentals,7740.57,,INV-00422,VND-026
+GL-00423,2026-11-11,6200,Rooms - Parkview Parking Mgmt,5201.8,,INV-00423,VND-019
+GL-00424,2026-11-02,6200,Rooms - Redwood Consulting,3911.87,,INV-00424,VND-017
+GL-00425,2026-11-23,6300,Spa & Wellness - Willow Event Rentals,854.15,,INV-00425,VND-026
+GL-00426,2026-11-02,6200,Rooms - Irongate Electrical,2218.66,,INV-00426,VND-021
+GL-00427,2026-11-17,6400,Events & Catering - Coastal Waste Solutions,4514.95,,INV-00427,VND-015
+GL-00428,2026-11-12,6300,Spa & Wellness - Crestview Marketing,7814.77,,INV-00428,VND-006
+GL-00429,2026-11-25,6400,Events & Catering - Brightline Printing,2975.37,,INV-00429,VND-013
+GL-00430,2026-11-21,6100,Food & Beverage - Clearwater Beverages,5555.0,,INV-00430,VND-020
+GL-00431,2026-11-04,6300,Spa & Wellness - Apex Cleaning Solutions,4808.99,,INV-00431,VND-003
+GL-00432,2026-11-09,6300,Spa & Wellness - Brightline Printing,6193.18,,INV-00432,VND-013
+GL-00433,2026-11-05,6500,Corporate - Tidewater HVAC,2933.57,,INV-00433,VND-022
+GL-00434,2026-11-12,6200,Rooms - Parkview Parking Mgmt,2740.44,,INV-00434,VND-019
+GL-00435,2026-11-05,6400,Events & Catering - Irongate Electrical,5118.59,,INV-00435,VND-021
+GL-00436,2026-11-18,6300,Spa & Wellness - Apex Cleaning Solutions,3295.27,,INV-00436,VND-003
+GL-00437,2026-11-05,6300,Spa & Wellness - Willow Event Rentals,5745.47,,INV-00437,VND-026
+GL-00438,2026-11-03,6500,Corporate - Sunrise Laundry,5544.31,,INV-00438,VND-027
+GL-00439,2026-11-12,6500,Corporate - Alpine Floral Design,302.22,,INV-00439,VND-014
+GL-00440,2026-11-07,6200,Rooms - Vantage Insurance,3003.47,,INV-00440,VND-010
+GL-00441,2026-11-07,6400,Events & Catering - Northfield Accounting,2041.63,,INV-00441,VND-025
+GL-00442,2026-11-03,6200,Rooms - Harbor Maintenance Co.,2619.86,,INV-00442,VND-005
+GL-00443,2026-11-17,6100,Food & Beverage - Willow Event Rentals,6586.8,,INV-00443,VND-026
+GL-00444,2026-11-02,6500,Corporate - Sunrise Laundry,5677.11,,INV-00444,VND-027
+GL-00445,2026-11-05,6500,Corporate - Stonebridge Legal,5137.01,,INV-00445,VND-029
+GL-00446,2026-11-06,6200,Rooms - Harbor Maintenance Co.,7091.73,,INV-00446,VND-005
+GL-00447,2026-11-06,6500,Corporate - Northfield Accounting,6171.88,,INV-00447,VND-025
+GL-00448,2026-11-12,6400,Events & Catering - Summit Food Distributors,5797.63,,INV-00448,VND-002
+GL-00449,2026-11-20,6400,Events & Catering - Peninsula Staffing,2529.15,,INV-00449,VND-008
+GL-00450,2026-11-08,6400,Events & Catering - Bayshore Landscaping,4608.99,,INV-00450,VND-024
+GL-00451,2026-11-07,6400,Events & Catering - Vantage Insurance,3221.47,,INV-00451,VND-010
+GL-00452,2026-11-15,6400,Events & Catering - Parkview Parking Mgmt,6574.81,,INV-00452,VND-019
+GL-00453,2026-11-17,6400,Events & Catering - Northfield Accounting,4554.29,,INV-00453,VND-025
+GL-00454,2026-11-20,6200,Rooms - Crestview Marketing,1305.63,,INV-00454,VND-006
+GL-00455,2026-11-21,6100,Food & Beverage - Cascade Software,4162.93,,INV-00455,VND-009
+GL-00456,2026-11-04,6500,Corporate - Orion Pest Control,6090.2,,INV-00456,VND-012
+GL-00457,2026-11-10,6100,Food & Beverage - Redwood Consulting,850.36,,INV-00457,VND-017
+GL-00458,2026-11-15,6300,Spa & Wellness - Crestview Marketing,7709.31,,INV-00458,VND-006
+GL-00459,2026-11-03,6400,Events & Catering - Harbor Maintenance Co.,8052.55,,INV-00459,VND-005
+GL-00460,2026-11-12,6400,Events & Catering - Peninsula Staffing,7919.44,,INV-00460,VND-008
+GL-00461,2026-11-13,6100,Food & Beverage - Alpine Floral Design,4341.76,,INV-00461,VND-014
+GL-00462,2026-11-03,6400,Events & Catering - Peninsula Staffing,3280.52,,INV-00462,VND-008
+GL-00463,2026-11-04,6300,Spa & Wellness - Pacific Linen Supply,7157.12,,INV-00463,VND-001
+GL-00464,2026-11-05,6300,Spa & Wellness - Irongate Electrical,1298.96,,INV-00464,VND-021
+GL-00465,2026-11-23,6400,Events & Catering - Vantage Insurance,7089.77,,INV-00465,VND-010
+GL-00466,2026-11-15,6400,Events & Catering - Northfield Accounting,5288.16,,INV-00466,VND-025
+GL-00467,2026-11-01,6100,Food & Beverage - Stonebridge Legal,2286.96,,INV-00467,VND-029
+GL-00468,2026-11-18,6200,Rooms - Sunrise Laundry,8000.89,,INV-00468,VND-027
+GL-00469,2026-11-14,6500,Corporate - Clearwater Beverages,1078.41,,INV-00469,VND-020
+GL-00470,2026-11-10,6200,Rooms - Vantage Insurance,1167.43,,INV-00470,VND-010
+GL-00471,2026-11-21,6400,Events & Catering - Peninsula Staffing,6779.06,,INV-00471,VND-008
+GL-00472,2026-11-04,6100,Food & Beverage - Coastal Waste Solutions,7136.34,,INV-00472,VND-015
+GL-00473,2026-11-18,6500,Corporate - Meridian IT Services,287.24,,INV-00473,VND-016
+GL-00474,2026-11-08,6500,Corporate - Redwood Consulting,6149.85,,INV-00474,VND-017
+GL-00475,2026-11-01,6400,Events & Catering - Vantage Insurance,5283.66,,INV-00475,VND-010
+GL-00476,2026-11-14,6500,Corporate - Peninsula Staffing,1714.07,,INV-00476,VND-008
+GL-00477,2026-11-17,6100,Food & Beverage - Tidewater HVAC,8288.36,,INV-00477,VND-022
+GL-00478,2026-11-18,6500,Corporate - Apex Cleaning Solutions,4386.19,,INV-00478,VND-003
+GL-00479,2026-11-01,6500,Corporate - Redwood Consulting,3410.29,,INV-00479,VND-017
+GL-00480,2026-11-21,6100,Food & Beverage - Meridian IT Services,3380.46,,INV-00480,VND-016
+GL-00481,2026-11-24,6300,Spa & Wellness - Orion Pest Control,285.62,,INV-00481,VND-012
+GL-00482,2026-11-12,6100,Food & Beverage - Willow Event Rentals,2163.4,,INV-00482,VND-026
+GL-00483,2026-11-25,6100,Food & Beverage - Tidewater HVAC,5008.89,,INV-00483,VND-022
+GL-00484,2026-11-05,6300,Spa & Wellness - Northfield Accounting,520.2,,INV-00484,VND-025
+GL-00485,2026-11-21,6300,Spa & Wellness - Stonegate Repairs,1611.99,,INV-00485,VND-018
+GL-00486,2026-11-23,6400,Events & Catering - Northfield Accounting,4145.74,,INV-00486,VND-025
+GL-00487,2026-11-03,6200,Rooms - Crestview Marketing,6128.98,,INV-00487,VND-006
+GL-00488,2026-11-10,6100,Food & Beverage - Coastal Waste Solutions,1833.28,,INV-00488,VND-015
+GL-00489,2026-11-02,6200,Rooms - Willow Event Rentals,2785.23,,INV-00489,VND-026
+GL-00490,2026-11-13,6500,Corporate - Vantage Insurance,8409.17,,INV-00490,VND-010
+GL-00491,2026-11-09,6400,Events & Catering - Stonegate Repairs,455.78,,INV-00491,VND-018
+GL-00492,2026-11-10,6200,Rooms - Irongate Electrical,3130.73,,INV-00492,VND-021
+GL-00493,2026-11-21,6100,Food & Beverage - Northfield Accounting,2921.57,,INV-00493,VND-025
+GL-00494,2026-11-14,6300,Spa & Wellness - BlueStar Utilities,7577.21,,INV-00494,VND-004
+GL-00495,2026-11-13,6400,Events & Catering - Bayshore Landscaping,2980.96,,INV-00495,VND-024
+GL-00496,2026-11-23,6400,Events & Catering - Crestview Marketing,4304.32,,INV-00496,VND-006
+GL-00497,2026-11-09,6500,Corporate - Eastport Travel Mgmt,6839.59,,INV-00497,VND-030
+GL-00498,2026-11-03,6400,Events & Catering - Bayshore Landscaping,3745.57,,INV-00498,VND-024
+GL-00499,2026-11-18,6200,Rooms - Sunrise Laundry,2602.95,,INV-00499,VND-027
+GL-00500,2026-11-11,6100,Food & Beverage - BlueStar Utilities,5668.68,,INV-00500,VND-004
+GL-00501,2026-11-20,6400,Events & Catering - Vantage Insurance,6142.49,,INV-00501,VND-010
+GL-00502,2026-11-12,6400,Events & Catering - Crestview Marketing,3883.53,,INV-00502,VND-006
+GL-00503,2026-11-20,6300,Spa & Wellness - Bayshore Landscaping,8484.56,,INV-00503,VND-024
+GL-00504,2026-11-03,6100,Food & Beverage - Cascade Software,5754.39,,INV-00504,VND-009
+GL-00505,2026-11-17,6300,Spa & Wellness - Brightline Printing,6839.15,,INV-00505,VND-013
+GL-00506,2026-11-01,6200,Rooms - Tidewater HVAC,1342.21,,INV-00506,VND-022
+GL-00507,2026-11-02,6400,Events & Catering - Clearwater Beverages,1204.02,,INV-00507,VND-020
+GL-00508,2026-11-12,6300,Spa & Wellness - Peninsula Staffing,3346.83,,INV-00508,VND-008
+GL-00509,2026-11-20,6100,Food & Beverage - Parkview Parking Mgmt,1431.21,,INV-00509,VND-019
+GL-00510,2026-11-12,6300,Spa & Wellness - Coastal Waste Solutions,3856.89,,INV-00510,VND-015
+GL-00511,2026-11-05,6500,Corporate - Apex Cleaning Solutions,4570.99,,INV-00511,VND-003
+GL-00512,2026-11-21,6300,Spa & Wellness - Brightline Printing,2477.06,,INV-00512,VND-013
+GL-00513,2026-11-24,6100,Food & Beverage - BlueStar Utilities,1703.5,,INV-00513,VND-004
+GL-00514,2026-11-18,6400,Events & Catering - Redwood Consulting,1133.3,,INV-00514,VND-017
+GL-00515,2026-11-23,6300,Spa & Wellness - Northfield Accounting,3876.38,,INV-00515,VND-025
+GL-00516,2026-11-23,6300,Spa & Wellness - Clearwater Beverages,7802.6,,INV-00516,VND-020
+GL-00517,2026-11-04,6200,Rooms - Meridian IT Services,1283.33,,INV-00517,VND-016
+GL-00518,2026-11-06,6400,Events & Catering - Apex Cleaning Solutions,7653.97,,INV-00518,VND-003
+GL-00519,2026-11-22,6100,Food & Beverage - Coastal Waste Solutions,8229.14,,INV-00519,VND-015
+GL-00520,2026-11-23,6300,Spa & Wellness - Metropolitan Audio Visual,692.24,,INV-00520,VND-011
+GL-00521,2026-11-10,6300,Spa & Wellness - Stonegate Repairs,7258.87,,INV-00521,VND-018
+GL-00522,2026-11-12,6200,Rooms - Foxcroft Office Supply,4398.11,,INV-00522,VND-023
+GL-00523,2026-11-05,6200,Rooms - BlueStar Utilities,2126.75,,INV-00523,VND-004
+GL-00524,2026-11-12,6100,Food & Beverage - Meridian IT Services,4776.08,,INV-00524,VND-016
+GL-00525,2026-11-18,6400,Events & Catering - Orion Pest Control,1233.59,,INV-00525,VND-012
+GL-00526,2026-11-03,6100,Food & Beverage - Stonebridge Legal,2732.58,,INV-00526,VND-029
+GL-00527,2026-11-17,6400,Events & Catering - Foxcroft Office Supply,3580.14,,INV-00527,VND-023
+GL-00528,2026-11-03,6500,Corporate - Alpine Floral Design,1196.48,,INV-00528,VND-014
+GL-00529,2026-11-15,6100,Food & Beverage - Metropolitan Audio Visual,4039.71,,INV-00529,VND-011
+GL-00530,2026-11-05,6300,Spa & Wellness - Redwood Consulting,7480.97,,INV-00530,VND-017
+GL-00531,2026-11-21,6500,Corporate - Northfield Accounting,5058.01,,INV-00531,VND-025
+GL-00532,2026-11-14,6200,Rooms - Northfield Accounting,4348.91,,INV-00532,VND-025
+GL-00533,2026-11-04,6100,Food & Beverage - Golden Ratio Design,4476.15,,INV-00533,VND-028
+GL-00534,2026-11-06,6200,Rooms - Vantage Insurance,2844.22,,INV-00534,VND-010
+GL-00535,2026-11-12,6200,Rooms - Foxcroft Office Supply,8061.48,,INV-00535,VND-023
+GL-00536,2026-11-03,6300,Spa & Wellness - Redwood Consulting,2242.55,,INV-00536,VND-017
+GL-00537,2026-11-09,6500,Corporate - Irongate Electrical,1195.17,,INV-00537,VND-021
+GL-00538,2026-11-18,6500,Corporate - Vantage Insurance,930.13,,INV-00538,VND-010
+GL-00539,2026-11-19,6200,Rooms - Irongate Electrical,8012.42,,INV-00539,VND-021
+GL-00540,2026-11-22,6200,Rooms - Harbor Maintenance Co.,5364.4,,INV-00540,VND-005
+GL-00541,2026-11-11,6500,Corporate - Stonebridge Legal,7185.13,,INV-00541,VND-029
+GL-00542,2026-11-01,6100,Food & Beverage - Parkview Parking Mgmt,828.21,,INV-00542,VND-019
+GL-00543,2026-11-09,6500,Corporate - Irongate Electrical,5586.94,,INV-00543,VND-021
+GL-00544,2026-11-14,6500,Corporate - Northfield Accounting,5311.21,,INV-00544,VND-025
+GL-00545,2026-11-21,6400,Events & Catering - Pacific Linen Supply,4705.57,,INV-00545,VND-001
+GL-00546,2026-11-16,6300,Spa & Wellness - Irongate Electrical,2194.73,,INV-00546,VND-021
+GL-00547,2026-11-10,6400,Events & Catering - Willow Event Rentals,3937.09,,INV-00547,VND-026
+GL-00548,2026-11-06,6100,Food & Beverage - Foxcroft Office Supply,3820.71,,INV-00548,VND-023
+GL-00549,2026-11-07,6400,Events & Catering - Meridian IT Services,2990.61,,INV-00549,VND-016
+GL-00550,2026-11-23,6300,Spa & Wellness - Harbor Maintenance Co.,2816.29,,INV-00550,VND-005
+GL-00551,2026-11-13,6300,Spa & Wellness - Golden Ratio Design,1241.9,,INV-00551,VND-028
+GL-00552,2026-11-18,6500,Corporate - Orion Pest Control,1036.64,,INV-00552,VND-012
+GL-00553,2026-11-04,6400,Events & Catering - Peninsula Staffing,2383.39,,INV-00553,VND-008
+GL-00554,2026-11-04,6200,Rooms - Peninsula Staffing,572.55,,INV-00554,VND-008
+GL-00555,2026-11-14,6500,Corporate - Brightline Printing,2223.06,,INV-00555,VND-013
+GL-00556,2026-11-11,6200,Rooms - Golden Ratio Design,7946.83,,INV-00556,VND-028
+GL-00557,2026-11-07,6300,Spa & Wellness - Bayshore Landscaping,6522.06,,INV-00557,VND-024
+GL-00558,2026-11-15,6500,Corporate - Meridian IT Services,4314.64,,INV-00558,VND-016
+GL-00559,2026-11-01,6400,Events & Catering - Vantage Insurance,901.91,,INV-00559,VND-010
+GL-00560,2026-11-15,6500,Corporate - Brightline Printing,8221.83,,INV-00560,VND-013
+GL-00561,2026-11-12,6500,Corporate - Ridgeline Security,556.3,,INV-00561,VND-007
+GL-00562,2026-11-20,6400,Events & Catering - Vantage Insurance,7517.53,,INV-00562,VND-010
+GL-00563,2026-11-10,6400,Events & Catering - Irongate Electrical,4631.37,,INV-00563,VND-021
+GL-00564,2026-11-14,6100,Food & Beverage - Golden Ratio Design,1268.36,,INV-00564,VND-028
+GL-00565,2026-11-25,6300,Spa & Wellness - Cascade Software,3517.17,,INV-00565,VND-009
+GL-00566,2026-11-02,6400,Events & Catering - Summit Food Distributors,4911.85,,INV-00566,VND-002
+GL-00567,2026-11-18,6300,Spa & Wellness - Ridgeline Security,2559.82,,INV-00567,VND-007
+GL-00568,2026-11-15,6500,Corporate - Brightline Printing,6532.77,,INV-00568,VND-013
+GL-00569,2026-11-22,6500,Corporate - Cascade Software,5252.21,,INV-00569,VND-009
+GL-00570,2026-11-13,6100,Food & Beverage - Harbor Maintenance Co.,3266.21,,INV-00570,VND-005
+GL-00571,2026-11-12,6500,Corporate - Metropolitan Audio Visual,6453.96,,INV-00571,VND-011
+GL-00572,2026-11-17,6500,Corporate - Ridgeline Security,3501.58,,INV-00572,VND-007
+GL-00573,2026-11-02,6100,Food & Beverage - Summit Food Distributors,1294.25,,INV-00573,VND-002
+GL-00574,2026-11-17,6400,Events & Catering - Metropolitan Audio Visual,3965.85,,INV-00574,VND-011
+GL-00575,2026-11-05,6500,Corporate - Clearwater Beverages,2888.51,,INV-00575,VND-020
+GL-00576,2026-11-06,6300,Spa & Wellness - Clearwater Beverages,3431.17,,INV-00576,VND-020
+GL-00577,2026-11-19,6300,Spa & Wellness - Clearwater Beverages,2958.72,,INV-00577,VND-020
+GL-00578,2026-11-18,6500,Corporate - Sunrise Laundry,4240.22,,INV-00578,VND-027
+GL-00579,2026-11-16,6300,Spa & Wellness - Parkview Parking Mgmt,6961.5,,INV-00579,VND-019
+GL-00580,2026-11-22,6300,Spa & Wellness - Orion Pest Control,1065.2,,INV-00580,VND-012
+GL-00581,2026-11-10,6500,Corporate - Alpine Floral Design,6802.9,,INV-00581,VND-014
+GL-00582,2026-11-20,6100,Food & Beverage - Bayshore Landscaping,4112.83,,INV-00582,VND-024
+GL-00583,2026-11-19,6500,Corporate - Irongate Electrical,2049.99,,INV-00583,VND-021
+GL-00584,2026-11-16,6500,Corporate - Summit Food Distributors,1573.78,,INV-00584,VND-002
+GL-00585,2026-11-25,6500,Corporate - Irongate Electrical,7173.75,,INV-00585,VND-021
+GL-00586,2026-11-02,6200,Rooms - Harbor Maintenance Co.,4930.96,,INV-00586,VND-005
+GL-00587,2026-11-07,6100,Food & Beverage - Foxcroft Office Supply,308.13,,INV-00587,VND-023
+GL-00588,2026-11-05,6400,Events & Catering - Metropolitan Audio Visual,3598.22,,INV-00588,VND-011
+GL-00589,2026-11-17,6400,Events & Catering - Ridgeline Security,6621.02,,INV-00589,VND-007
+GL-00590,2026-11-24,6400,Events & Catering - Eastport Travel Mgmt,6223.81,,INV-00590,VND-030
+GL-00591,2026-11-17,6200,Rooms - Foxcroft Office Supply,1881.3,,INV-00591,VND-023
+GL-00592,2026-11-17,6400,Events & Catering - Metropolitan Audio Visual,3296.49,,INV-00592,VND-011
+GL-00593,2026-11-18,6400,Events & Catering - Crestview Marketing,3008.43,,INV-00593,VND-006
+GL-00594,2026-11-20,6300,Spa & Wellness - Orion Pest Control,4192.9,,INV-00594,VND-012
+GL-00595,2026-11-18,6300,Spa & Wellness - Peninsula Staffing,2642.47,,INV-00595,VND-008
+GL-00596,2026-11-23,6300,Spa & Wellness - Vantage Insurance,1880.77,,INV-00596,VND-010
+GL-00597,2026-11-11,6400,Events & Catering - Foxcroft Office Supply,4156.36,,INV-00597,VND-023
+GL-00598,2026-11-10,6300,Spa & Wellness - Stonegate Repairs,1167.65,,INV-00598,VND-018
+GL-00599,2026-11-13,6500,Corporate - Tidewater HVAC,7629.6,,INV-00599,VND-022
+GL-00600,2026-11-25,6300,Spa & Wellness - Brightline Printing,6868.54,,INV-00600,VND-013
+GL-00601,2026-11-02,4100,Card Revenue - Online Booking Portal,,4884.35,STL-00001,MCH-003
+GL-00602,2026-11-12,4100,Card Revenue - POS Terminal - Restaurant,,13920.94,STL-00002,MCH-001
+GL-00603,2026-11-24,4100,Card Revenue - Online Booking Portal,,7602.93,STL-00003,MCH-003
+GL-00604,2026-11-27,4100,Card Revenue - POS Terminal - Bar,,8447.81,STL-00004,MCH-002
+GL-00605,2026-11-23,4100,Card Revenue - Events Deposit Portal,,4657.02,STL-00005,MCH-005
+GL-00606,2026-11-20,4100,Card Revenue - POS Terminal - Restaurant,,11320.65,STL-00006,MCH-001
+GL-00607,2026-11-08,4100,Card Revenue - POS Terminal - Bar,,1520.87,STL-00007,MCH-002
+GL-00608,2026-11-08,4100,Card Revenue - Events Deposit Portal,,9858.81,STL-00008,MCH-005
+GL-00609,2026-11-04,4100,Card Revenue - POS Terminal - Restaurant,,6668.88,STL-00009,MCH-001
+GL-00610,2026-11-04,4100,Card Revenue - Spa Booking System,,10472.93,STL-00010,MCH-004
+GL-00611,2026-11-01,4100,Card Revenue - POS Terminal - Bar,,14496.17,STL-00011,MCH-002
+GL-00612,2026-11-14,4100,Card Revenue - POS Terminal - Bar,,10071.08,STL-00012,MCH-002
+GL-00613,2026-11-16,4100,Card Revenue - Spa Booking System,,10037.65,STL-00013,MCH-004
+GL-00614,2026-11-11,4100,Card Revenue - Online Booking Portal,,4852.9,STL-00014,MCH-003
+GL-00615,2026-11-25,4100,Card Revenue - POS Terminal - Restaurant,,2070.34,STL-00015,MCH-001
+GL-00616,2026-11-08,4100,Card Revenue - Events Deposit Portal,,8399.16,STL-00016,MCH-005
+GL-00617,2026-11-06,4100,Card Revenue - POS Terminal - Restaurant,,6733.97,STL-00017,MCH-001
+GL-00618,2026-11-02,4100,Card Revenue - POS Terminal - Bar,,14959.84,STL-00018,MCH-002
+GL-00619,2026-11-26,4100,Card Revenue - Spa Booking System,,7834.45,STL-00019,MCH-004
+GL-00620,2026-11-02,4100,Card Revenue - Online Booking Portal,,931.59,STL-00020,MCH-003
+GL-00621,2026-11-20,4100,Card Revenue - Events Deposit Portal,,2323.67,STL-00021,MCH-005
+GL-00622,2026-11-10,4100,Card Revenue - Online Booking Portal,,7251.76,STL-00022,MCH-003
+GL-00623,2026-11-17,4100,Card Revenue - Events Deposit Portal,,7813.56,STL-00023,MCH-005
+GL-00624,2026-11-17,4100,Card Revenue - POS Terminal - Bar,,7445.89,STL-00024,MCH-002
+GL-00625,2026-11-26,4100,Card Revenue - POS Terminal - Bar,,2399.58,STL-00025,MCH-002
+GL-00626,2026-11-24,4100,Card Revenue - POS Terminal - Bar,,7316.59,STL-00026,MCH-002
+GL-00627,2026-11-23,4100,Card Revenue - Online Booking Portal,,3444.03,STL-00027,MCH-003
+GL-00628,2026-11-26,4100,Card Revenue - Online Booking Portal,,4989.34,STL-00028,MCH-003
+GL-00629,2026-11-06,4100,Card Revenue - POS Terminal - Bar,,9475.55,STL-00029,MCH-002
+GL-00630,2026-11-27,4100,Card Revenue - Spa Booking System,,6873.39,STL-00030,MCH-004
+GL-00631,2026-11-03,4100,Card Revenue - Online Booking Portal,,6491.83,STL-00031,MCH-003
+GL-00632,2026-11-06,4100,Card Revenue - POS Terminal - Restaurant,,14739.93,STL-00032,MCH-001
+GL-00633,2026-11-11,4100,Card Revenue - Spa Booking System,,14088.72,STL-00033,MCH-004
+GL-00634,2026-11-09,4100,Card Revenue - POS Terminal - Restaurant,,6246.76,STL-00034,MCH-001
+GL-00635,2026-11-25,4100,Card Revenue - Spa Booking System,,4591.32,STL-00035,MCH-004
+GL-00636,2026-11-10,4100,Card Revenue - Online Booking Portal,,9070.94,STL-00036,MCH-003
+GL-00637,2026-11-01,4100,Card Revenue - Events Deposit Portal,,4514.05,STL-00037,MCH-005
+GL-00638,2026-11-23,4100,Card Revenue - Online Booking Portal,,4155.5,STL-00038,MCH-003
+GL-00639,2026-11-15,4100,Card Revenue - POS Terminal - Restaurant,,5156.65,STL-00039,MCH-001
+GL-00640,2026-11-22,4100,Card Revenue - Spa Booking System,,7935.79,STL-00040,MCH-004
+GL-00641,2026-11-23,4100,Card Revenue - Online Booking Portal,,2467.3,STL-00041,MCH-003
+GL-00642,2026-11-12,4100,Card Revenue - Online Booking Portal,,9527.68,STL-00042,MCH-003
+GL-00643,2026-11-05,4100,Card Revenue - POS Terminal - Bar,,7590.18,STL-00043,MCH-002
+GL-00644,2026-11-24,4100,Card Revenue - Spa Booking System,,14841.5,STL-00044,MCH-004
+GL-00645,2026-11-14,4100,Card Revenue - Online Booking Portal,,10767.56,STL-00045,MCH-003
+GL-00646,2026-11-25,4100,Card Revenue - Spa Booking System,,8432.75,STL-00046,MCH-004
+GL-00647,2026-11-25,4100,Card Revenue - POS Terminal - Bar,,4314.01,STL-00047,MCH-002
+GL-00648,2026-11-26,4100,Card Revenue - Events Deposit Portal,,1962.56,STL-00048,MCH-005
+GL-00649,2026-11-17,4100,Card Revenue - Spa Booking System,,10793.48,STL-00049,MCH-004
+GL-00650,2026-11-19,4100,Card Revenue - POS Terminal - Restaurant,,2393.36,STL-00050,MCH-001
+GL-00651,2026-11-17,4100,Card Revenue - Events Deposit Portal,,3670.63,STL-00051,MCH-005
+GL-00652,2026-11-05,4100,Card Revenue - Events Deposit Portal,,3136.43,STL-00052,MCH-005
+GL-00653,2026-11-15,4100,Card Revenue - Events Deposit Portal,,2450.61,STL-00053,MCH-005
+GL-00654,2026-11-23,4100,Card Revenue - POS Terminal - Bar,,9080.7,STL-00054,MCH-002
+GL-00655,2026-11-17,4100,Card Revenue - POS Terminal - Restaurant,,7125.85,STL-00055,MCH-001
+GL-00656,2026-11-15,4100,Card Revenue - POS Terminal - Restaurant,,2673.61,STL-00056,MCH-001
+GL-00657,2026-11-15,4100,Card Revenue - Spa Booking System,,8807.54,STL-00057,MCH-004
+GL-00658,2026-11-15,4100,Card Revenue - Events Deposit Portal,,10353.3,STL-00058,MCH-005
+GL-00659,2026-11-24,4100,Card Revenue - Online Booking Portal,,1109.14,STL-00059,MCH-003
+GL-00660,2026-11-27,4100,Card Revenue - Online Booking Portal,,842.82,STL-00060,MCH-003
+GL-00661,2026-11-19,4100,Card Revenue - POS Terminal - Bar,,1837.02,STL-00061,MCH-002
+GL-00662,2026-11-12,4100,Card Revenue - Spa Booking System,,10745.47,STL-00062,MCH-004
+GL-00663,2026-11-02,4100,Card Revenue - Events Deposit Portal,,14071.08,STL-00063,MCH-005
+GL-00664,2026-11-16,4100,Card Revenue - POS Terminal - Restaurant,,1250.64,STL-00064,MCH-001
+GL-00665,2026-11-06,4100,Card Revenue - Spa Booking System,,11719.4,STL-00065,MCH-004
+GL-00666,2026-11-12,4100,Card Revenue - Spa Booking System,,14898.56,STL-00066,MCH-004
+GL-00667,2026-11-15,4100,Card Revenue - Spa Booking System,,13148.61,STL-00067,MCH-004
+GL-00668,2026-11-13,4100,Card Revenue - Spa Booking System,,1939.55,STL-00068,MCH-004
+GL-00669,2026-11-05,4100,Card Revenue - Events Deposit Portal,,10080.18,STL-00069,MCH-005
+GL-00670,2026-11-04,4100,Card Revenue - Online Booking Portal,,3334.33,STL-00070,MCH-003
+GL-00671,2026-11-13,4100,Card Revenue - Events Deposit Portal,,8309.56,STL-00071,MCH-005
+GL-00672,2026-11-27,4100,Card Revenue - POS Terminal - Bar,,849.32,STL-00072,MCH-002
+GL-00673,2026-11-10,4100,Card Revenue - POS Terminal - Restaurant,,7374.66,STL-00073,MCH-001
+GL-00674,2026-11-14,4100,Card Revenue - Events Deposit Portal,,8353.46,STL-00074,MCH-005
+GL-00675,2026-11-08,4100,Card Revenue - POS Terminal - Bar,,7340.88,STL-00075,MCH-002
+GL-00676,2026-11-09,4100,Card Revenue - POS Terminal - Bar,,3476.42,STL-00076,MCH-002
+GL-00677,2026-11-02,4100,Card Revenue - POS Terminal - Restaurant,,12294.59,STL-00077,MCH-001
+GL-00678,2026-11-20,4100,Card Revenue - Spa Booking System,,11677.96,STL-00078,MCH-004
+GL-00679,2026-11-08,4100,Card Revenue - POS Terminal - Restaurant,,3726.36,STL-00079,MCH-001
+GL-00680,2026-11-20,4100,Card Revenue - POS Terminal - Restaurant,,1276.78,STL-00080,MCH-001
+GL-00681,2026-11-22,4100,Card Revenue - Events Deposit Portal,,10786.66,STL-00081,MCH-005
+GL-00682,2026-11-08,4100,Card Revenue - POS Terminal - Restaurant,,11315.68,STL-00082,MCH-001
+GL-00683,2026-11-15,4100,Card Revenue - Spa Booking System,,4127.62,STL-00083,MCH-004
+GL-00684,2026-11-25,4100,Card Revenue - POS Terminal - Bar,,13064.97,STL-00084,MCH-002
+GL-00685,2026-11-05,4100,Card Revenue - POS Terminal - Restaurant,,7955.32,STL-00085,MCH-001
+GL-00686,2026-11-08,4100,Card Revenue - Online Booking Portal,,12384.16,STL-00086,MCH-003
+GL-00687,2026-11-11,4100,Card Revenue - Events Deposit Portal,,9000.14,STL-00087,MCH-005
+GL-00688,2026-11-08,4100,Card Revenue - Online Booking Portal,,5085.05,STL-00088,MCH-003
+GL-00689,2026-11-22,4100,Card Revenue - POS Terminal - Bar,,8201.76,STL-00089,MCH-002
+GL-00690,2026-11-10,4100,Card Revenue - Spa Booking System,,4707.19,STL-00090,MCH-004
+GL-00691,2026-11-19,4100,Card Revenue - Events Deposit Portal,,13291.94,STL-00091,MCH-005
+GL-00692,2026-11-21,4100,Card Revenue - POS Terminal - Bar,,10438.25,STL-00092,MCH-002
+GL-00693,2026-11-16,4100,Card Revenue - Events Deposit Portal,,1465.75,STL-00093,MCH-005
+GL-00694,2026-11-21,4100,Card Revenue - Online Booking Portal,,10333.06,STL-00094,MCH-003
+GL-00695,2026-11-11,4100,Card Revenue - Events Deposit Portal,,10687.58,STL-00095,MCH-005
+GL-00696,2026-11-05,4100,Card Revenue - Spa Booking System,,5058.42,STL-00096,MCH-004
+GL-00697,2026-11-25,4100,Card Revenue - POS Terminal - Bar,,8438.58,STL-00097,MCH-002
+GL-00698,2026-11-08,4100,Card Revenue - POS Terminal - Bar,,5070.46,STL-00098,MCH-002
+GL-00699,2026-11-26,4100,Card Revenue - POS Terminal - Bar,,7374.96,STL-00099,MCH-002
+GL-00700,2026-11-18,4100,Card Revenue - POS Terminal - Restaurant,,6660.02,STL-00100,MCH-001
+GL-00701,2026-11-18,4100,Card Revenue - Spa Booking System,,8325.88,STL-00101,MCH-004
+GL-00702,2026-11-08,4100,Card Revenue - Spa Booking System,,4420.94,STL-00102,MCH-004
+GL-00703,2026-11-21,4100,Card Revenue - Online Booking Portal,,1922.8,STL-00103,MCH-003
+GL-00704,2026-11-12,4100,Card Revenue - Spa Booking System,,2112.99,STL-00104,MCH-004
+GL-00705,2026-11-02,4100,Card Revenue - POS Terminal - Bar,,4612.15,STL-00105,MCH-002
+GL-00706,2026-11-20,4100,Card Revenue - Events Deposit Portal,,1361.58,STL-00106,MCH-005
+GL-00707,2026-11-07,4100,Card Revenue - POS Terminal - Restaurant,,12226.04,STL-00107,MCH-001
+GL-00708,2026-11-24,4100,Card Revenue - Events Deposit Portal,,10334.6,STL-00108,MCH-005
+GL-00709,2026-11-16,4100,Card Revenue - POS Terminal - Bar,,3766.23,STL-00109,MCH-002
+GL-00710,2026-11-10,4100,Card Revenue - Online Booking Portal,,14389.68,STL-00110,MCH-003
+GL-00711,2026-11-07,4100,Card Revenue - POS Terminal - Restaurant,,14107.67,STL-00111,MCH-001
+GL-00712,2026-11-24,4100,Card Revenue - POS Terminal - Restaurant,,14993.92,STL-00112,MCH-001
+GL-00713,2026-11-08,4100,Card Revenue - Spa Booking System,,10677.89,STL-00113,MCH-004
+GL-00714,2026-11-13,4100,Card Revenue - POS Terminal - Bar,,13794.8,STL-00114,MCH-002
+GL-00715,2026-11-11,4100,Card Revenue - Events Deposit Portal,,11812.3,STL-00115,MCH-005
+GL-00716,2026-11-15,4100,Card Revenue - Spa Booking System,,8377.83,STL-00116,MCH-004
+GL-00717,2026-11-10,4100,Card Revenue - Online Booking Portal,,4514.18,STL-00117,MCH-003
+GL-00718,2026-11-16,4100,Card Revenue - Events Deposit Portal,,7417.26,STL-00118,MCH-005
+GL-00719,2026-11-25,4100,Card Revenue - Spa Booking System,,12724.18,STL-00119,MCH-004
+GL-00720,2026-11-12,4100,Card Revenue - POS Terminal - Bar,,5243.49,STL-00120,MCH-002
+GL-00721,2026-11-19,4100,Card Revenue - POS Terminal - Restaurant,,13070.0,STL-00121,MCH-001
+GL-00722,2026-11-01,4100,Card Revenue - POS Terminal - Bar,,4502.99,STL-00122,MCH-002
+GL-00723,2026-11-19,4100,Card Revenue - Events Deposit Portal,,11024.17,STL-00123,MCH-005
+GL-00724,2026-11-05,4100,Card Revenue - Online Booking Portal,,3585.92,STL-00124,MCH-003
+GL-00725,2026-11-13,4100,Card Revenue - POS Terminal - Bar,,8891.01,STL-00125,MCH-002
+GL-00726,2026-11-16,4100,Card Revenue - POS Terminal - Bar,,8619.12,STL-00126,MCH-002
+GL-00727,2026-11-09,4100,Card Revenue - Online Booking Portal,,11639.72,STL-00127,MCH-003
+GL-00728,2026-11-24,4100,Card Revenue - Spa Booking System,,9912.06,STL-00128,MCH-004
+GL-00729,2026-11-15,4100,Card Revenue - Spa Booking System,,3188.92,STL-00129,MCH-004
+GL-00730,2026-11-06,4100,Card Revenue - Online Booking Portal,,2787.41,STL-00130,MCH-003
+GL-00731,2026-11-16,4100,Card Revenue - Events Deposit Portal,,3413.48,STL-00131,MCH-005
+GL-00732,2026-11-21,4100,Card Revenue - Events Deposit Portal,,14392.76,STL-00132,MCH-005
+GL-00733,2026-11-02,4100,Card Revenue - Events Deposit Portal,,12714.77,STL-00133,MCH-005
+GL-00734,2026-11-27,4100,Card Revenue - POS Terminal - Restaurant,,10288.66,STL-00134,MCH-001
+GL-00735,2026-11-14,4100,Card Revenue - POS Terminal - Restaurant,,2752.38,STL-00135,MCH-001
+GL-00736,2026-11-03,4100,Card Revenue - POS Terminal - Bar,,10841.81,STL-00136,MCH-002
+GL-00737,2026-11-07,4100,Card Revenue - POS Terminal - Restaurant,,7981.41,STL-00137,MCH-001
+GL-00738,2026-11-02,4100,Card Revenue - Online Booking Portal,,9573.26,STL-00138,MCH-003
+GL-00739,2026-11-16,4100,Card Revenue - Events Deposit Portal,,10161.84,STL-00139,MCH-005
+GL-00740,2026-11-01,4100,Card Revenue - POS Terminal - Restaurant,,8357.42,STL-00140,MCH-001
+GL-00741,2026-11-01,4100,Card Revenue - Spa Booking System,,1037.51,STL-00141,MCH-004
+GL-00742,2026-11-18,4100,Card Revenue - Online Booking Portal,,14680.21,STL-00142,MCH-003
+GL-00743,2026-11-17,4100,Card Revenue - POS Terminal - Restaurant,,12346.83,STL-00143,MCH-001
+GL-00744,2026-11-26,4100,Card Revenue - Spa Booking System,,14143.91,STL-00144,MCH-004
+GL-00745,2026-11-04,4100,Card Revenue - POS Terminal - Bar,,13836.29,STL-00145,MCH-002
+GL-00746,2026-11-05,4100,Card Revenue - Events Deposit Portal,,4221.76,STL-00146,MCH-005
+GL-00747,2026-11-17,4100,Card Revenue - Events Deposit Portal,,4384.34,STL-00147,MCH-005
+GL-00748,2026-11-09,4100,Card Revenue - Online Booking Portal,,12088.1,STL-00148,MCH-003
+GL-00749,2026-11-12,4100,Card Revenue - POS Terminal - Restaurant,,14422.03,STL-00149,MCH-001
+GL-00750,2026-11-19,4100,Card Revenue - Spa Booking System,,4253.55,STL-00150,MCH-004
+GL-00751,2026-11-10,4100,Card Revenue - POS Terminal - Bar,,10513.39,STL-00151,MCH-002
+GL-00752,2026-11-21,4100,Card Revenue - POS Terminal - Restaurant,,14881.78,STL-00152,MCH-001
+GL-00753,2026-11-03,4100,Card Revenue - POS Terminal - Restaurant,,6554.95,STL-00153,MCH-001
+GL-00754,2026-11-18,4100,Card Revenue - Spa Booking System,,7559.27,STL-00154,MCH-004
+GL-00755,2026-11-23,4100,Card Revenue - POS Terminal - Restaurant,,3233.65,STL-00155,MCH-001
+GL-00756,2026-11-14,4100,Card Revenue - Spa Booking System,,9957.68,STL-00156,MCH-004
+GL-00757,2026-11-19,4100,Card Revenue - Online Booking Portal,,14678.07,STL-00157,MCH-003
+GL-00758,2026-11-17,4100,Card Revenue - POS Terminal - Restaurant,,13851.96,STL-00158,MCH-001
+GL-00759,2026-11-07,4100,Card Revenue - POS Terminal - Bar,,13598.08,STL-00159,MCH-002
+GL-00760,2026-11-16,4100,Card Revenue - Events Deposit Portal,,4649.55,STL-00160,MCH-005
+GL-00761,2026-11-22,4100,Card Revenue - POS Terminal - Restaurant,,13943.3,STL-00161,MCH-001
+GL-00762,2026-11-19,4100,Card Revenue - Events Deposit Portal,,10145.15,STL-00162,MCH-005
+GL-00763,2026-11-11,4100,Card Revenue - POS Terminal - Bar,,1022.34,STL-00163,MCH-002
+GL-00764,2026-11-19,4100,Card Revenue - POS Terminal - Bar,,2847.52,STL-00164,MCH-002
+GL-00765,2026-11-03,4100,Card Revenue - Spa Booking System,,5049.73,STL-00165,MCH-004
+GL-00766,2026-11-08,4100,Card Revenue - Events Deposit Portal,,8847.08,STL-00166,MCH-005
+GL-00767,2026-11-22,4100,Card Revenue - Spa Booking System,,13530.67,STL-00167,MCH-004
+GL-00768,2026-11-13,4100,Card Revenue - Online Booking Portal,,11529.65,STL-00168,MCH-003
+GL-00769,2026-11-26,4100,Card Revenue - POS Terminal - Bar,,14836.39,STL-00169,MCH-002
+GL-00770,2026-11-17,4100,Card Revenue - POS Terminal - Restaurant,,11385.48,STL-00170,MCH-001
+GL-00771,2026-11-02,4100,Card Revenue - Online Booking Portal,,2187.14,STL-00171,MCH-003
+GL-00772,2026-11-27,4100,Card Revenue - POS Terminal - Bar,,1879.46,STL-00172,MCH-002
+GL-00773,2026-11-25,4100,Card Revenue - Events Deposit Portal,,9516.89,STL-00173,MCH-005
+GL-00774,2026-11-13,4100,Card Revenue - Events Deposit Portal,,14558.67,STL-00174,MCH-005
+GL-00775,2026-11-01,4100,Card Revenue - Online Booking Portal,,9804.55,STL-00175,MCH-003
+GL-00776,2026-11-16,4100,Card Revenue - Spa Booking System,,4039.57,STL-00176,MCH-004
+GL-00777,2026-11-13,4100,Card Revenue - Events Deposit Portal,,6932.24,STL-00177,MCH-005
+GL-00778,2026-11-22,4100,Card Revenue - Events Deposit Portal,,6197.03,STL-00178,MCH-005
+GL-00779,2026-11-10,4100,Card Revenue - Events Deposit Portal,,12132.38,STL-00179,MCH-005
+GL-00780,2026-11-03,4100,Card Revenue - POS Terminal - Restaurant,,4605.2,STL-00180,MCH-001
+GL-00781,2026-11-23,6400,Events & Catering - Accrual,1578.59,1578.59,JE-00001,
+GL-00782,2026-11-03,6100,Food & Beverage - Allocation,,,JE-00002,
+GL-00783,2026-11-05,6100,Food & Beverage - Reclassification,,,JE-00003,
+GL-00784,2026-11-04,6400,Events & Catering - Allocation,101.21,,JE-00004,
+GL-00785,2026-11-28,6300,Spa & Wellness - Allocation,,,JE-00005,
+GL-00786,2026-11-29,6500,Corporate - Accrual,1985.82,1985.82,JE-00006,
+GL-00787,2026-11-06,6400,Events & Catering - Allocation,,320.74,JE-00007,
+GL-00788,2026-11-14,6200,Rooms - Allocation,,588.13,JE-00008,
+GL-00789,2026-11-08,6300,Spa & Wellness - Reclassification,1455.75,1455.75,JE-00009,
+GL-00790,2026-11-05,6100,Food & Beverage - Reclassification,,,JE-00010,
+GL-00791,2026-11-15,6300,Spa & Wellness - Accrual,,,JE-00011,
+GL-00792,2026-11-16,6200,Rooms - Reclassification,662.66,662.66,JE-00012,
+GL-00793,2026-11-19,6400,Events & Catering - Allocation,,,JE-00013,
+GL-00794,2026-11-12,6400,Events & Catering - Accrual,272.08,,JE-00014,
+GL-00795,2026-11-01,6500,Corporate - Reclassification,1908.36,1908.36,JE-00015,
+GL-00796,2026-11-27,6300,Spa & Wellness - Reclassification,1401.03,1401.03,JE-00016,
+GL-00797,2026-11-08,6300,Spa & Wellness - Accrual,542.73,,JE-00017,
+GL-00798,2026-11-15,6100,Food & Beverage - Reclassification,1981.87,,JE-00018,
+GL-00799,2026-11-18,6400,Events & Catering - Allocation,121.69,,JE-00019,
+GL-00800,2026-11-21,6500,Corporate - Depreciation,1833.08,,JE-00020,
+GL-00801,2026-11-06,6300,Spa & Wellness - Depreciation,1311.65,,JE-00021,
+GL-00802,2026-11-25,6400,Events & Catering - Reclassification,,696.61,JE-00022,
+GL-00803,2026-11-17,6200,Rooms - Accrual,,1506.36,JE-00023,
+GL-00804,2026-11-23,6500,Corporate - Allocation,1025.91,1025.91,JE-00024,
+GL-00805,2026-11-14,6300,Spa & Wellness - Depreciation,,,JE-00025,
+GL-00806,2026-11-12,6200,Rooms - Reclassification,658.19,,JE-00026,
+GL-00807,2026-11-16,6300,Spa & Wellness - Reclassification,,240.36,JE-00027,
+GL-00808,2026-11-01,6100,Food & Beverage - Depreciation,1705.9,1705.9,JE-00028,
+GL-00809,2026-11-17,6200,Rooms - Accrual,,390.18,JE-00029,
+GL-00810,2026-11-08,6400,Events & Catering - Accrual,,,JE-00030,
+GL-00811,2026-11-01,6400,Events & Catering - Accrual,,1487.91,JE-00031,
+GL-00812,2026-11-23,6100,Food & Beverage - Allocation,468.85,,JE-00032,
+GL-00813,2026-11-19,6100,Food & Beverage - Accrual,,248.42,JE-00033,
+GL-00814,2026-11-09,6100,Food & Beverage - Reclassification,1357.87,,JE-00034,
+GL-00815,2026-11-13,6500,Corporate - Depreciation,,,JE-00035,
+GL-00816,2026-11-06,6500,Corporate - Allocation,1636.79,,JE-00036,
+GL-00817,2026-11-11,6200,Rooms - Allocation,,279.83,JE-00037,
+GL-00818,2026-11-17,6200,Rooms - Accrual,807.5,807.5,JE-00038,
+GL-00819,2026-11-21,6400,Events & Catering - Accrual,1097.89,1097.89,JE-00039,
+GL-00820,2026-11-06,6200,Rooms - Reclassification,663.43,,JE-00040,
+GL-00821,2026-11-16,6100,Food & Beverage - Reclassification,316.24,,JE-00041,
+GL-00822,2026-11-14,6400,Events & Catering - Reclassification,1385.16,1385.16,JE-00042,
+GL-00823,2026-11-03,6200,Rooms - Accrual,,1152.53,JE-00043,
+GL-00824,2026-11-10,6500,Corporate - Reclassification,378.01,,JE-00044,
+GL-00825,2026-11-18,6400,Events & Catering - Depreciation,,,JE-00045,
+GL-00826,2026-11-18,6300,Spa & Wellness - Depreciation,1654.09,1654.09,JE-00046,
+GL-00827,2026-11-14,6200,Rooms - Accrual,,,JE-00047,
+GL-00828,2026-11-09,6400,Events & Catering - Depreciation,,,JE-00048,
+GL-00829,2026-11-07,6200,Rooms - Allocation,1630.87,,JE-00049,
+GL-00830,2026-11-06,6400,Events & Catering - Accrual,1251.49,,JE-00050,
+GL-00831,2026-11-12,6500,Corporate - Accrual,,,JE-00051,
+GL-00832,2026-11-19,6300,Spa & Wellness - Depreciation,,,JE-00052,
+GL-00833,2026-11-30,6400,Events & Catering - Allocation,165.61,165.61,JE-00053,
+GL-00834,2026-11-08,6200,Rooms - Allocation,335.17,,JE-00054,
+GL-00835,2026-11-16,6400,Events & Catering - Allocation,327.23,327.23,JE-00055,
+GL-00836,2026-11-21,6100,Food & Beverage - Depreciation,,,JE-00056,
+GL-00837,2026-11-15,6300,Spa & Wellness - Allocation,1903.0,,JE-00057,
+GL-00838,2026-11-24,6100,Food & Beverage - Allocation,1945.69,,JE-00058,
+GL-00839,2026-11-07,6400,Events & Catering - Accrual,,1937.85,JE-00059,
+GL-00840,2026-11-11,6300,Spa & Wellness - Accrual,1117.26,1117.26,JE-00060,
+GL-00841,2026-11-29,6300,Spa & Wellness - Depreciation,,,JE-00061,
+GL-00842,2026-11-01,6400,Events & Catering - Accrual,,292.26,JE-00062,
+GL-00843,2026-11-07,6400,Events & Catering - Accrual,1991.6,1991.6,JE-00063,
+GL-00844,2026-11-03,6300,Spa & Wellness - Allocation,,,JE-00064,
+GL-00845,2026-11-02,6200,Rooms - Allocation,822.87,,JE-00065,
+GL-00846,2026-11-21,6400,Events & Catering - Depreciation,,227.84,JE-00066,
+GL-00847,2026-11-19,6200,Rooms - Reclassification,,,JE-00067,
+GL-00848,2026-11-28,6100,Food & Beverage - Accrual,,873.51,JE-00068,
+GL-00849,2026-11-24,6100,Food & Beverage - Depreciation,,,JE-00069,
+GL-00850,2026-11-13,6200,Rooms - Accrual,1558.25,,JE-00070,
+GL-00851,2026-11-17,6100,Food & Beverage - Accrual,,,JE-00071,
+GL-00852,2026-11-30,6200,Rooms - Reclassification,852.83,852.83,JE-00072,
+GL-00853,2026-11-05,6100,Food & Beverage - Reclassification,,1517.27,JE-00073,
+GL-00854,2026-11-08,6200,Rooms - Depreciation,,,JE-00074,
+GL-00855,2026-11-10,6500,Corporate - Depreciation,1568.99,,JE-00075,
+GL-00856,2026-11-07,6300,Spa & Wellness - Accrual,1059.61,1059.61,JE-00076,
+GL-00857,2026-11-26,6100,Food & Beverage - Accrual,,1800.93,JE-00077,
+GL-00858,2026-11-21,6400,Events & Catering - Depreciation,1208.16,,JE-00078,
+GL-00859,2026-11-13,6200,Rooms - Reclassification,,,JE-00079,
+GL-00860,2026-11-25,6400,Events & Catering - Depreciation,,192.33,JE-00080,
+GL-00861,2026-11-26,6100,Food & Beverage - Allocation,826.05,,JE-00081,
+GL-00862,2026-11-14,6400,Events & Catering - Depreciation,1418.53,,JE-00082,
+GL-00863,2026-11-09,6200,Rooms - Depreciation,213.01,213.01,JE-00083,
+GL-00864,2026-11-18,6200,Rooms - Depreciation,,687.16,JE-00084,
+GL-00865,2026-11-02,6200,Rooms - Reclassification,,,JE-00085,
+GL-00866,2026-11-10,6100,Food & Beverage - Accrual,,,JE-00086,
+GL-00867,2026-11-06,6100,Food & Beverage - Allocation,1018.01,,JE-00087,
+GL-00868,2026-11-06,6300,Spa & Wellness - Allocation,775.15,775.15,JE-00088,
+GL-00869,2026-11-11,6100,Food & Beverage - Allocation,1623.86,1623.86,JE-00089,
+GL-00870,2026-11-21,6500,Corporate - Reclassification,200.29,200.29,JE-00090,
+GL-00871,2026-11-06,6500,Corporate - Allocation,766.99,,JE-00091,
+GL-00872,2026-11-08,6100,Food & Beverage - Depreciation,,,JE-00092,
+GL-00873,2026-11-02,6200,Rooms - Reclassification,969.94,969.94,JE-00093,
+GL-00874,2026-11-18,6100,Food & Beverage - Reclassification,,1616.08,JE-00094,
+GL-00875,2026-11-09,6300,Spa & Wellness - Allocation,,,JE-00095,
+GL-00876,2026-11-06,6100,Food & Beverage - Depreciation,485.21,485.21,JE-00096,
+GL-00877,2026-11-28,6400,Events & Catering - Allocation,,,JE-00097,
+GL-00878,2026-11-12,6100,Food & Beverage - Allocation,441.31,441.31,JE-00098,
+GL-00879,2026-11-19,6300,Spa & Wellness - Accrual,1945.12,,JE-00099,
+GL-00880,2026-11-05,6200,Rooms - Reclassification,,,JE-00100,
+GL-00881,2026-11-11,6100,Food & Beverage - Reclassification,52.85,,JE-00101,
+GL-00882,2026-11-07,6100,Food & Beverage - Accrual,,,JE-00102,
+GL-00883,2026-11-23,6200,Rooms - Depreciation,595.66,,JE-00103,
+GL-00884,2026-11-14,6500,Corporate - Allocation,,,JE-00104,
+GL-00885,2026-11-04,6500,Corporate - Reclassification,,,JE-00105,
+GL-00886,2026-11-22,6400,Events & Catering - Accrual,,,JE-00106,
+GL-00887,2026-11-23,6400,Events & Catering - Allocation,,1672.2,JE-00107,
+GL-00888,2026-11-07,6100,Food & Beverage - Depreciation,,315.42,JE-00108,
+GL-00889,2026-11-11,6400,Events & Catering - Allocation,842.7,842.7,JE-00109,
+GL-00890,2026-11-15,6300,Spa & Wellness - Depreciation,,,JE-00110,
+GL-00891,2026-11-27,6300,Spa & Wellness - Depreciation,,,JE-00111,
+GL-00892,2026-11-03,6200,Rooms - Allocation,,1436.76,JE-00112,
+GL-00893,2026-11-09,6300,Spa & Wellness - Accrual,,1649.17,JE-00113,
+GL-00894,2026-11-18,6400,Events & Catering - Accrual,,1508.75,JE-00114,
+GL-00895,2026-11-04,6200,Rooms - Accrual,,,JE-00115,
+GL-00896,2026-11-22,6300,Spa & Wellness - Depreciation,1279.08,1279.08,JE-00116,
+GL-00897,2026-11-01,6100,Food & Beverage - Accrual,1994.46,1994.46,JE-00117,
+GL-00898,2026-11-03,6200,Rooms - Allocation,,,JE-00118,
+GL-00899,2026-11-06,6100,Food & Beverage - Reclassification,1852.06,1852.06,JE-00119,
+GL-00900,2026-11-13,6100,Food & Beverage - Accrual,,,JE-00120,
+GL-00901,2026-11-09,6300,Spa & Wellness - Accrual,,,JE-00121,
+GL-00902,2026-11-21,6200,Rooms - Reclassification,625.46,625.46,JE-00122,
+GL-00903,2026-11-09,6100,Food & Beverage - Reclassification,,,JE-00123,
+GL-00904,2026-11-08,6500,Corporate - Depreciation,1279.97,,JE-00124,
+GL-00905,2026-11-16,6300,Spa & Wellness - Reclassification,,,JE-00125,
+GL-00906,2026-11-13,6300,Spa & Wellness - Depreciation,,577.35,JE-00126,
+GL-00907,2026-11-02,6300,Spa & Wellness - Reclassification,1626.88,,JE-00127,
+GL-00908,2026-11-06,6200,Rooms - Accrual,,,JE-00128,
+GL-00909,2026-11-25,6100,Food & Beverage - Accrual,1992.96,,JE-00129,
+GL-00910,2026-11-12,6400,Events & Catering - Accrual,,,JE-00130,
+GL-00911,2026-11-30,6300,Spa & Wellness - Allocation,1203.55,,JE-00131,
+GL-00912,2026-11-07,6500,Corporate - Reclassification,1681.56,1681.56,JE-00132,
+GL-00913,2026-11-03,6100,Food & Beverage - Accrual,,159.53,JE-00133,
+GL-00914,2026-11-30,6300,Spa & Wellness - Accrual,,1247.56,JE-00134,
+GL-00915,2026-11-02,6300,Spa & Wellness - Accrual,92.73,,JE-00135,
+GL-00916,2026-11-03,6300,Spa & Wellness - Reclassification,778.5,778.5,JE-00136,
+GL-00917,2026-11-05,6300,Spa & Wellness - Reclassification,1952.93,,JE-00137,
+GL-00918,2026-11-06,6300,Spa & Wellness - Allocation,,,JE-00138,
+GL-00919,2026-11-13,6200,Rooms - Allocation,,,JE-00139,
+GL-00920,2026-11-13,6500,Corporate - Depreciation,,1708.98,JE-00140,
+GL-00921,2026-11-08,6500,Corporate - Depreciation,1297.31,1297.31,JE-00141,
+GL-00922,2026-11-08,6100,Food & Beverage - Allocation,,,JE-00142,
+GL-00923,2026-11-27,6100,Food & Beverage - Allocation,,1432.48,JE-00143,
+GL-00924,2026-11-23,6200,Rooms - Allocation,182.2,,JE-00144,
+GL-00925,2026-11-13,6100,Food & Beverage - Reclassification,904.53,,JE-00145,
+GL-00926,2026-11-29,6400,Events & Catering - Reclassification,,788.49,JE-00146,
+GL-00927,2026-11-21,6500,Corporate - Accrual,,1528.57,JE-00147,
+GL-00928,2026-11-10,6100,Food & Beverage - Allocation,89.15,89.15,JE-00148,
+GL-00929,2026-11-29,6200,Rooms - Depreciation,782.14,,JE-00149,
+GL-00930,2026-11-11,6100,Food & Beverage - Reclassification,1208.36,1208.36,JE-00150,
+GL-00931,2026-11-20,6200,Rooms - Accrual,,1785.02,JE-00151,
+GL-00932,2026-11-14,6200,Rooms - Allocation,1409.53,1409.53,JE-00152,
+GL-00933,2026-11-02,6100,Food & Beverage - Reclassification,,816.16,JE-00153,
+GL-00934,2026-11-03,6400,Events & Catering - Reclassification,,624.37,JE-00154,
+GL-00935,2026-11-21,6200,Rooms - Depreciation,,619.03,JE-00155,
+GL-00936,2026-11-16,6400,Events & Catering - Allocation,,,JE-00156,
+GL-00937,2026-11-12,6200,Rooms - Allocation,,1776.71,JE-00157,
+GL-00938,2026-11-15,6400,Events & Catering - Allocation,563.63,563.63,JE-00158,
+GL-00939,2026-11-03,6100,Food & Beverage - Reclassification,1352.88,,JE-00159,
+GL-00940,2026-11-02,6500,Corporate - Reclassification,1689.55,,JE-00160,
+GL-00941,2026-11-19,6400,Events & Catering - Reclassification,,1769.23,JE-00161,
+GL-00942,2026-11-17,6100,Food & Beverage - Accrual,,,JE-00162,
+GL-00943,2026-11-06,6200,Rooms - Accrual,,1945.72,JE-00163,
+GL-00944,2026-11-07,6400,Events & Catering - Accrual,1994.67,1994.67,JE-00164,
+GL-00945,2026-11-03,6100,Food & Beverage - Reclassification,806.79,,JE-00165,
+GL-00946,2026-11-15,6500,Corporate - Depreciation,1838.47,,JE-00166,
+GL-00947,2026-11-26,6500,Corporate - Reclassification,,,JE-00167,
+GL-00948,2026-11-25,6500,Corporate - Depreciation,1931.42,,JE-00168,
+GL-00949,2026-11-26,6100,Food & Beverage - Allocation,607.88,607.88,JE-00169,
+GL-00950,2026-11-19,6400,Events & Catering - Depreciation,,1237.48,JE-00170,
+GL-00951,2026-11-20,6500,Corporate - Reclassification,,,JE-00171,
+GL-00952,2026-11-23,6300,Spa & Wellness - Reclassification,513.28,,JE-00172,
+GL-00953,2026-11-11,6100,Food & Beverage - Allocation,,,JE-00173,
+GL-00954,2026-11-28,6100,Food & Beverage - Allocation,494.52,494.52,JE-00174,
+GL-00955,2026-11-09,6300,Spa & Wellness - Depreciation,,1471.16,JE-00175,
+GL-00956,2026-11-24,6400,Events & Catering - Allocation,994.7,,JE-00176,
+GL-00957,2026-11-03,6200,Rooms - Reclassification,,,JE-00177,
+GL-00958,2026-11-01,6500,Corporate - Accrual,388.79,388.79,JE-00178,
+GL-00959,2026-11-02,6400,Events & Catering - Accrual,,,JE-00179,
+GL-00960,2026-11-13,6500,Corporate - Depreciation,1289.05,1289.05,JE-00180,
+GL-00961,2026-11-20,6400,Events & Catering - Reclassification,919.9,919.9,JE-00181,
+GL-00962,2026-11-27,6200,Rooms - Depreciation,,1794.26,JE-00182,
+GL-00963,2026-11-28,6200,Rooms - Accrual,1165.9,,JE-00183,
+GL-00964,2026-11-09,6200,Rooms - Depreciation,1320.6,,JE-00184,
+GL-00965,2026-11-16,6100,Food & Beverage - Accrual,1827.46,1827.46,JE-00185,
+GL-00966,2026-11-20,6300,Spa & Wellness - Allocation,1619.92,,JE-00186,
+GL-00967,2026-11-14,6300,Spa & Wellness - Allocation,,1796.19,JE-00187,
+GL-00968,2026-11-22,6300,Spa & Wellness - Reclassification,1065.24,1065.24,JE-00188,
+GL-00969,2026-11-18,6300,Spa & Wellness - Allocation,,1312.32,JE-00189,
+GL-00970,2026-11-11,6100,Food & Beverage - Allocation,1977.3,1977.3,JE-00190,
+GL-00971,2026-11-07,6300,Spa & Wellness - Accrual,342.36,,JE-00191,
+GL-00972,2026-11-13,6500,Corporate - Accrual,1338.03,,JE-00192,
+GL-00973,2026-11-09,6300,Spa & Wellness - Reclassification,,1818.48,JE-00193,
+GL-00974,2026-11-27,6500,Corporate - Accrual,420.33,,JE-00194,
+GL-00975,2026-11-30,6400,Events & Catering - Allocation,1884.3,,JE-00195,
+GL-00976,2026-11-06,6500,Corporate - Reclassification,,622.88,JE-00196,
+GL-00977,2026-11-25,6500,Corporate - Allocation,1829.62,1829.62,JE-00197,
+GL-00978,2026-11-24,6200,Rooms - Reclassification,1749.29,1749.29,JE-00198,
+GL-00979,2026-11-19,6300,Spa & Wellness - Depreciation,,,JE-00199,
+GL-00980,2026-11-19,6500,Corporate - Depreciation,,1891.39,JE-00200,
+GL-00981,2026-11-28,6100,Food & Beverage - Allocation,,,JE-00201,
+GL-00982,2026-11-05,6200,Rooms - Allocation,,,JE-00202,
+GL-00983,2026-11-05,6400,Events & Catering - Accrual,666.95,666.95,JE-00203,
+GL-00984,2026-11-11,6200,Rooms - Depreciation,,1287.27,JE-00204,
+GL-00985,2026-11-19,6200,Rooms - Reclassification,1540.74,,JE-00205,
+GL-00986,2026-11-20,6200,Rooms - Reclassification,,,JE-00206,
+GL-00987,2026-11-01,6400,Events & Catering - Accrual,123.56,,JE-00207,
+GL-00988,2026-11-25,6300,Spa & Wellness - Accrual,,1674.8,JE-00208,
+GL-00989,2026-11-08,6200,Rooms - Allocation,,1402.37,JE-00209,
+GL-00990,2026-11-19,6500,Corporate - Depreciation,646.92,646.92,JE-00210,
+GL-00991,2026-11-15,6300,Spa & Wellness - Allocation,,,JE-00211,
+GL-00992,2026-11-11,6200,Rooms - Reclassification,,1992.47,JE-00212,
+GL-00993,2026-11-01,6400,Events & Catering - Accrual,,495.42,JE-00213,
+GL-00994,2026-11-06,6500,Corporate - Depreciation,,,JE-00214,
+GL-00995,2026-11-20,6500,Corporate - Depreciation,144.74,,JE-00215,
+GL-00996,2026-11-02,6100,Food & Beverage - Reclassification,,1395.01,JE-00216,
+GL-00997,2026-11-16,6300,Spa & Wellness - Accrual,1418.64,,JE-00217,
+GL-00998,2026-11-14,6300,Spa & Wellness - Allocation,1340.25,,JE-00218,
+GL-00999,2026-11-27,6400,Events & Catering - Depreciation,,,JE-00219,
+GL-01000,2026-11-07,6400,Events & Catering - Allocation,1237.55,,JE-00220,
+GL-01001,2026-11-23,6300,Spa & Wellness - Accrual,,849.02,JE-00221,
+GL-01002,2026-11-23,6200,Rooms - Allocation,,1869.59,JE-00222,
+GL-01003,2026-11-30,6100,Food & Beverage - Reclassification,,265.34,JE-00223,
+GL-01004,2026-11-03,6500,Corporate - Depreciation,1460.95,,JE-00224,
+GL-01005,2026-11-10,6400,Events & Catering - Depreciation,,565.04,JE-00225,
+GL-01006,2026-11-28,6100,Food & Beverage - Allocation,,616.61,JE-00226,
+GL-01007,2026-11-01,6100,Food & Beverage - Accrual,,,JE-00227,
+GL-01008,2026-11-09,6500,Corporate - Depreciation,,1763.03,JE-00228,
+GL-01009,2026-11-13,6100,Food & Beverage - Reclassification,,830.49,JE-00229,
+GL-01010,2026-11-26,6400,Events & Catering - Accrual,,,JE-00230,
+GL-01011,2026-11-28,6100,Food & Beverage - Reclassification,360.82,360.82,JE-00231,
+GL-01012,2026-11-22,6500,Corporate - Reclassification,904.42,,JE-00232,
+GL-01013,2026-11-16,6200,Rooms - Depreciation,1844.78,1844.78,JE-00233,
+GL-01014,2026-11-09,6100,Food & Beverage - Depreciation,1327.2,,JE-00234,
+GL-01015,2026-11-24,6500,Corporate - Allocation,1151.77,,JE-00235,
+GL-01016,2026-11-04,6500,Corporate - Accrual,,,JE-00236,
+GL-01017,2026-11-05,6400,Events & Catering - Depreciation,,,JE-00237,
+GL-01018,2026-11-28,6500,Corporate - Reclassification,965.11,965.11,JE-00238,
+GL-01019,2026-11-11,6400,Events & Catering - Allocation,,519.74,JE-00239,
+GL-01020,2026-11-13,6400,Events & Catering - Depreciation,,,JE-00240,
+GL-01021,2026-11-03,6400,Events & Catering - Reclassification,,,JE-00241,
+GL-01022,2026-11-04,6100,Food & Beverage - Depreciation,836.71,836.71,JE-00242,
+GL-01023,2026-11-26,6100,Food & Beverage - Allocation,1228.2,,JE-00243,
+GL-01024,2026-11-11,6400,Events & Catering - Depreciation,758.52,,JE-00244,
+GL-01025,2026-11-18,6300,Spa & Wellness - Reclassification,1546.46,1546.46,JE-00245,
+GL-01026,2026-11-04,6400,Events & Catering - Accrual,,240.0,JE-00246,
+GL-01027,2026-11-18,6300,Spa & Wellness - Depreciation,,1067.87,JE-00247,
+GL-01028,2026-11-27,6200,Rooms - Reclassification,,,JE-00248,
+GL-01029,2026-11-04,6200,Rooms - Reclassification,,,JE-00249,
+GL-01030,2026-11-23,6200,Rooms - Reclassification,,,JE-00250,
+GL-01031,2026-11-04,6500,Corporate - Reclassification,,,JE-00251,
+GL-01032,2026-11-05,6500,Corporate - Depreciation,1929.52,1929.52,JE-00252,
+GL-01033,2026-11-27,6400,Events & Catering - Accrual,1190.99,1190.99,JE-00253,
+GL-01034,2026-11-04,6200,Rooms - Allocation,805.44,805.44,JE-00254,
+GL-01035,2026-11-30,6500,Corporate - Accrual,,,JE-00255,
+GL-01036,2026-11-15,6300,Spa & Wellness - Accrual,,,JE-00256,
+GL-01037,2026-11-10,6500,Corporate - Allocation,1694.0,,JE-00257,
+GL-01038,2026-11-07,6200,Rooms - Allocation,458.94,,JE-00258,
+GL-01039,2026-11-23,6200,Rooms - Accrual,1317.67,,JE-00259,
+GL-01040,2026-11-23,6300,Spa & Wellness - Allocation,275.04,,JE-00260,
+GL-01041,2026-11-22,6400,Events & Catering - Allocation,1508.34,1508.34,JE-00261,
+GL-01042,2026-11-17,6100,Food & Beverage - Reclassification,,,JE-00262,
+GL-01043,2026-11-09,6200,Rooms - Accrual,1512.86,,JE-00263,
+GL-01044,2026-11-27,6200,Rooms - Allocation,,,JE-00264,
+GL-01045,2026-11-27,6300,Spa & Wellness - Accrual,932.56,,JE-00265,
+GL-01046,2026-11-17,6200,Rooms - Allocation,1579.4,1579.4,JE-00266,
+GL-01047,2026-11-13,6400,Events & Catering - Allocation,862.3,862.3,JE-00267,
+GL-01048,2026-11-07,6300,Spa & Wellness - Reclassification,1260.1,,JE-00268,
+GL-01049,2026-11-25,6300,Spa & Wellness - Accrual,1197.35,,JE-00269,
+GL-01050,2026-11-15,6300,Spa & Wellness - Depreciation,,395.98,JE-00270,
+GL-01051,2026-11-04,6500,Corporate - Reclassification,,785.54,JE-00271,
+GL-01052,2026-11-19,6200,Rooms - Depreciation,,,JE-00272,
+GL-01053,2026-11-02,6200,Rooms - Allocation,349.72,,JE-00273,
+GL-01054,2026-11-27,6500,Corporate - Reclassification,1340.69,,JE-00274,
+GL-01055,2026-11-26,6100,Food & Beverage - Accrual,1429.98,,JE-00275,
+GL-01056,2026-11-06,6500,Corporate - Reclassification,,861.07,JE-00276,
+GL-01057,2026-11-22,6200,Rooms - Allocation,,,JE-00277,
+GL-01058,2026-11-17,6500,Corporate - Depreciation,,975.97,JE-00278,
+GL-01059,2026-11-29,6200,Rooms - Accrual,1302.42,,JE-00279,
+GL-01060,2026-11-13,6300,Spa & Wellness - Depreciation,,,JE-00280,
+GL-01061,2026-11-01,6300,Spa & Wellness - Allocation,1827.11,,JE-00281,
+GL-01062,2026-11-02,6400,Events & Catering - Accrual,,628.05,JE-00282,
+GL-01063,2026-11-06,6100,Food & Beverage - Depreciation,1944.68,1944.68,JE-00283,
+GL-01064,2026-11-28,6200,Rooms - Depreciation,,,JE-00284,
+GL-01065,2026-11-21,6400,Events & Catering - Depreciation,1642.67,1642.67,JE-00285,
+GL-01066,2026-11-23,6400,Events & Catering - Depreciation,,696.84,JE-00286,
+GL-01067,2026-11-18,6300,Spa & Wellness - Accrual,187.36,187.36,JE-00287,
+GL-01068,2026-11-21,6400,Events & Catering - Allocation,,,JE-00288,
+GL-01069,2026-11-01,6500,Corporate - Depreciation,1300.77,,JE-00289,
+GL-01070,2026-11-12,6100,Food & Beverage - Depreciation,,,JE-00290,
+GL-01071,2026-11-03,6500,Corporate - Reclassification,,,JE-00291,
+GL-01072,2026-11-16,6100,Food & Beverage - Accrual,,354.83,JE-00292,
+GL-01073,2026-11-10,6500,Corporate - Accrual,,,JE-00293,
+GL-01074,2026-11-01,6300,Spa & Wellness - Accrual,,1129.37,JE-00294,
+GL-01075,2026-11-13,6500,Corporate - Depreciation,,,JE-00295,
+GL-01076,2026-11-07,6300,Spa & Wellness - Accrual,,854.68,JE-00296,
+GL-01077,2026-11-07,6300,Spa & Wellness - Depreciation,273.51,,JE-00297,
+GL-01078,2026-11-15,6500,Corporate - Depreciation,,1307.12,JE-00298,
+GL-01079,2026-11-07,6100,Food & Beverage - Reclassification,1464.9,1464.9,JE-00299,
+GL-01080,2026-11-04,6200,Rooms - Depreciation,606.02,606.02,JE-00300,
+GL-01081,2026-11-11,6400,Events & Catering - Allocation,1251.87,1251.87,JE-00301,
+GL-01082,2026-11-12,6500,Corporate - Reclassification,,1625.01,JE-00302,
+GL-01083,2026-11-23,6200,Rooms - Reclassification,,1492.64,JE-00303,
+GL-01084,2026-11-29,6300,Spa & Wellness - Reclassification,,985.91,JE-00304,
+GL-01085,2026-11-04,6500,Corporate - Depreciation,392.75,,JE-00305,
+GL-01086,2026-11-29,6200,Rooms - Allocation,1100.31,,JE-00306,
+GL-01087,2026-11-29,6100,Food & Beverage - Depreciation,86.33,,JE-00307,
+GL-01088,2026-11-07,6500,Corporate - Allocation,1817.29,,JE-00308,
+GL-01089,2026-11-21,6400,Events & Catering - Allocation,,,JE-00309,
+GL-01090,2026-11-24,6500,Corporate - Accrual,,,JE-00310,
+GL-01091,2026-11-12,6400,Events & Catering - Accrual,1029.23,,JE-00311,
+GL-01092,2026-11-22,6500,Corporate - Accrual,,373.39,JE-00312,
+GL-01093,2026-11-22,6500,Corporate - Accrual,1750.78,1750.78,JE-00313,
+GL-01094,2026-11-02,6300,Spa & Wellness - Reclassification,,476.7,JE-00314,
+GL-01095,2026-11-02,6200,Rooms - Allocation,,,JE-00315,
+GL-01096,2026-11-02,6100,Food & Beverage - Allocation,,,JE-00316,
+GL-01097,2026-11-27,6300,Spa & Wellness - Accrual,,1496.72,JE-00317,
+GL-01098,2026-11-21,6500,Corporate - Depreciation,1801.54,1801.54,JE-00318,
+GL-01099,2026-11-17,6200,Rooms - Allocation,,841.39,JE-00319,
+GL-01100,2026-11-01,6500,Corporate - Accrual,,1028.58,JE-00320,
+GL-01101,2026-11-21,6500,Corporate - Accrual,,597.58,JE-00321,
+GL-01102,2026-11-22,6100,Food & Beverage - Allocation,499.18,499.18,JE-00322,
+GL-01103,2026-11-16,6400,Events & Catering - Accrual,460.87,460.87,JE-00323,
+GL-01104,2026-11-02,6200,Rooms - Accrual,,,JE-00324,
+GL-01105,2026-11-05,6500,Corporate - Allocation,159.03,,JE-00325,
+GL-01106,2026-11-20,6400,Events & Catering - Depreciation,1940.03,,JE-00326,
+GL-01107,2026-11-03,6300,Spa & Wellness - Reclassification,472.36,472.36,JE-00327,
+GL-01108,2026-11-20,6400,Events & Catering - Accrual,328.29,,JE-00328,
+GL-01109,2026-11-24,6200,Rooms - Reclassification,1386.9,1386.9,JE-00329,
+GL-01110,2026-11-13,6400,Events & Catering - Depreciation,,,JE-00330,
+GL-01111,2026-11-22,6500,Corporate - Accrual,868.6,868.6,JE-00331,
+GL-01112,2026-11-20,6500,Corporate - Depreciation,,,JE-00332,
+GL-01113,2026-11-18,6500,Corporate - Reclassification,1663.67,1663.67,JE-00333,
+GL-01114,2026-11-23,6100,Food & Beverage - Accrual,1083.14,1083.14,JE-00334,
+GL-01115,2026-11-12,6400,Events & Catering - Depreciation,,1198.64,JE-00335,
+GL-01116,2026-11-30,6200,Rooms - Allocation,1725.15,,JE-00336,
+GL-01117,2026-11-07,6300,Spa & Wellness - Depreciation,60.67,60.67,JE-00337,
+GL-01118,2026-11-13,6100,Food & Beverage - Allocation,,1326.36,JE-00338,
+GL-01119,2026-11-21,6400,Events & Catering - Allocation,1191.47,1191.47,JE-00339,
+GL-01120,2026-11-20,6300,Spa & Wellness - Reclassification,587.34,587.34,JE-00340,
+GL-01121,2026-11-16,6500,Corporate - Reclassification,,398.5,JE-00341,
+GL-01122,2026-11-25,6300,Spa & Wellness - Accrual,1425.71,,JE-00342,
+GL-01123,2026-11-15,6200,Rooms - Accrual,,,JE-00343,
+GL-01124,2026-11-26,6300,Spa & Wellness - Depreciation,,,JE-00344,
+GL-01125,2026-11-26,6100,Food & Beverage - Accrual,,,JE-00345,
+GL-01126,2026-11-03,6100,Food & Beverage - Allocation,,563.03,JE-00346,
+GL-01127,2026-11-30,6400,Events & Catering - Allocation,1969.67,,JE-00347,
+GL-01128,2026-11-21,6200,Rooms - Depreciation,,,JE-00348,
+GL-01129,2026-11-10,6500,Corporate - Accrual,429.76,,JE-00349,
+GL-01130,2026-11-08,6300,Spa & Wellness - Accrual,,1327.29,JE-00350,
+GL-01131,2026-11-12,6400,Events & Catering - Reclassification,1355.84,,JE-00351,
+GL-01132,2026-11-30,6100,Food & Beverage - Allocation,225.82,,JE-00352,
+GL-01133,2026-11-12,6500,Corporate - Allocation,,,JE-00353,
+GL-01134,2026-11-30,6400,Events & Catering - Depreciation,,837.72,JE-00354,
+GL-01135,2026-11-18,6100,Food & Beverage - Allocation,,191.15,JE-00355,
+GL-01136,2026-11-09,6500,Corporate - Allocation,1758.42,,JE-00356,
+GL-01137,2026-11-16,6500,Corporate - Allocation,1551.44,1551.44,JE-00357,
+GL-01138,2026-11-29,6400,Events & Catering - Depreciation,,1194.31,JE-00358,
+GL-01139,2026-11-21,6400,Events & Catering - Accrual,1587.88,1587.88,JE-00359,
+GL-01140,2026-11-14,6300,Spa & Wellness - Depreciation,1913.12,1913.12,JE-00360,
+GL-01141,2026-11-03,6300,Spa & Wellness - Allocation,,,JE-00361,
+GL-01142,2026-11-11,6400,Events & Catering - Allocation,,,JE-00362,
+GL-01143,2026-11-16,6200,Rooms - Accrual,1487.37,,JE-00363,
+GL-01144,2026-11-08,6200,Rooms - Accrual,445.39,445.39,JE-00364,
+GL-01145,2026-11-04,6100,Food & Beverage - Reclassification,1844.37,,JE-00365,
+GL-01146,2026-11-02,6500,Corporate - Allocation,1703.62,1703.62,JE-00366,
+GL-01147,2026-11-28,6500,Corporate - Accrual,585.73,,JE-00367,
+GL-01148,2026-11-13,6300,Spa & Wellness - Accrual,,,JE-00368,
+GL-01149,2026-11-18,6400,Events & Catering - Allocation,,,JE-00369,
+GL-01150,2026-11-15,6200,Rooms - Reclassification,,1954.19,JE-00370,
+GL-01151,2026-11-13,6200,Rooms - Allocation,,,JE-00371,
+GL-01152,2026-11-18,6200,Rooms - Allocation,,,JE-00372,
+GL-01153,2026-11-06,6300,Spa & Wellness - Accrual,,,JE-00373,
+GL-01154,2026-11-28,6300,Spa & Wellness - Reclassification,,831.16,JE-00374,
+GL-01155,2026-11-22,6500,Corporate - Depreciation,495.71,,JE-00375,
+GL-01156,2026-11-14,6500,Corporate - Accrual,,,JE-00376,
+GL-01157,2026-11-16,6200,Rooms - Accrual,,1621.05,JE-00377,
+GL-01158,2026-11-18,6500,Corporate - Reclassification,,,JE-00378,
+GL-01159,2026-11-02,6500,Corporate - Accrual,,,JE-00379,
+GL-01160,2026-11-27,6400,Events & Catering - Reclassification,1278.23,1278.23,JE-00380,
+GL-01161,2026-11-18,6300,Spa & Wellness - Allocation,,1137.11,JE-00381,
+GL-01162,2026-11-28,6300,Spa & Wellness - Accrual,1375.19,,JE-00382,
+GL-01163,2026-11-06,6500,Corporate - Allocation,,,JE-00383,
+GL-01164,2026-11-25,6400,Events & Catering - Depreciation,,1486.23,JE-00384,
+GL-01165,2026-11-28,6200,Rooms - Allocation,,,JE-00385,
+GL-01166,2026-11-28,6400,Events & Catering - Depreciation,,1818.79,JE-00386,
+GL-01167,2026-11-21,6300,Spa & Wellness - Allocation,618.14,618.14,JE-00387,
+GL-01168,2026-11-25,6400,Events & Catering - Allocation,1732.47,,JE-00388,
+GL-01169,2026-11-14,6400,Events & Catering - Depreciation,,376.27,JE-00389,
+GL-01170,2026-11-24,6300,Spa & Wellness - Depreciation,,1416.36,JE-00390,
+GL-01171,2026-11-03,6100,Food & Beverage - Reclassification,1876.75,1876.75,JE-00391,
+GL-01172,2026-11-17,6400,Events & Catering - Depreciation,,,JE-00392,
+GL-01173,2026-11-21,6100,Food & Beverage - Reclassification,,1866.6,JE-00393,
+GL-01174,2026-11-15,6300,Spa & Wellness - Accrual,1271.64,1271.64,JE-00394,
+GL-01175,2026-11-22,6100,Food & Beverage - Allocation,745.84,745.84,JE-00395,
+GL-01176,2026-11-30,6500,Corporate - Reclassification,,,JE-00396,
+GL-01177,2026-11-06,6500,Corporate - Reclassification,1202.12,,JE-00397,
+GL-01178,2026-11-14,6500,Corporate - Allocation,1070.75,1070.75,JE-00398,
+GL-01179,2026-11-26,6200,Rooms - Allocation,,224.63,JE-00399,
+GL-01180,2026-11-01,6300,Spa & Wellness - Accrual,,50.18,JE-00400,
+GL-01181,2026-11-14,4100,Card Revenue - Restaurant Nov 14,,24850.00,STL-S1001,MCH-001
+GL-01182,2026-11-07,6100,F&B - Harbor Maintenance Co. Monthly Contract,4725.00,,INV-S2001,VND-005
+GL-01183,2026-11-07,6100,Harbor Maintenance Contract Nov,4725.00,,INV-S2001,VND-005
+GL-01184,2026-11-29,6100,F&B - Summit Food Distributors Nov Final,6400.00,,INV-S4001,VND-002
+GL-01185,2026-11-11,6200,Rooms Dept - Misc Vendor Nov,3975.00,,INV-S5001,VND-026
