@@ -21,8 +21,12 @@ class RunStatus(str, Enum):
 
 class MatchType(str, Enum):
     EXACT = "EXACT"
-    TOLERANCE = "TOLERANCE"
+    DATE_TOLERANCE = "DATE_TOLERANCE"
+    AMOUNT_TOLERANCE = "AMOUNT_TOLERANCE"
+    PROCESSOR_FEE = "PROCESSOR_FEE"
     ONE_TO_MANY = "ONE_TO_MANY"
+    # Legacy alias kept for backward compatibility
+    TOLERANCE = "TOLERANCE"
 
 
 class ExceptionType(str, Enum):

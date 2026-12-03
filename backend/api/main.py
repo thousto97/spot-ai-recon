@@ -9,7 +9,7 @@ from typing import AsyncGenerator
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from backend.api.routes import data, exceptions, reconciliation
+from backend.api.routes import analytics, data, exceptions, reconciliation
 from backend.config import settings
 from backend.db import create_db_and_tables
 
@@ -38,6 +38,7 @@ app.add_middleware(
 
 app.include_router(reconciliation.router, prefix=settings.api_prefix)
 app.include_router(exceptions.router, prefix=settings.api_prefix)
+app.include_router(analytics.router, prefix=settings.api_prefix)
 app.include_router(data.router, prefix=settings.api_prefix)
 
 

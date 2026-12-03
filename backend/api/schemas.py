@@ -1,14 +1,17 @@
 """
-Pydantic response schemas for Phase 1 API.
+Pydantic response schemas for Phase 2 API.
 
-These are separate from SQLModel table models so the API contract
-is explicit and stable regardless of internal model changes.
+Extends Phase 1 schemas with:
+  - related_transaction_ids and deterministic_facts on exceptions
+  - EvidenceBundleSchema for GET /exceptions/{id}/evidence
+  - ExceptionAnalyticsSchema for GET /analytics/exceptions
+  - Full filtering/sorting query params (documented here, applied in routes)
 """
 from __future__ import annotations
 
 from datetime import date, datetime
 from decimal import Decimal
-from typing import Optional
+from typing import Any, Optional
 
 from pydantic import BaseModel, NaiveDatetime
 
@@ -16,10 +19,15 @@ from backend.models.enums import (
     ExceptionStatus,
     ExceptionType,
     Materiality,
+    MatchType,
     RunStatus,
     SourceSystem,
 )
 
+
+# ---------------------------------------------------------------------------
+# Runs
+# ---------------------------------------------------------------------------
 
 class RunSummarySchema(BaseModel):
     id: str
@@ -33,6 +41,10 @@ class RunSummarySchema(BaseModel):
     completed_at: Optional[NaiveDatetime]
 
 
+# ---------------------------------------------------------------------------
+# Ingestion
+# ---------------------------------------------------------------------------
+
 class IngestionSourceSchema(BaseModel):
     source: SourceSystem
     filename: str
@@ -41,6 +53,10 @@ class IngestionSourceSchema(BaseModel):
     rejected_rows: int
     ingested_at: NaiveDatetime
 
+
+# ---------------------------------------------------------------------------
+# Transactions
+# ---------------------------------------------------------------------------
 
 class TransactionSchema(BaseModel):
     id: str
@@ -53,6 +69,10 @@ class TransactionSchema(BaseModel):
     entity_id: Optional[str]
 
 
+# ---------------------------------------------------------------------------
+# Exceptions (Spotlight)
+# ---------------------------------------------------------------------------
+
 class ExceptionListItemSchema(BaseModel):
     id: str
     run_id: str
@@ -61,11 +81,12 @@ class ExceptionListItemSchema(BaseModel):
     materiality: Materiality
     total_exposure: Decimal
     primary_transaction_id: Optional[str]
-    # Denormalized fields from the primary transaction for list display
+    # Denormalized fields from primary transaction for list display
     source: Optional[SourceSystem]
     transaction_date: Optional[date]
     description: Optional[str]
     reference: Optional[str]
+    entity_id: Optional[str]
     created_at: NaiveDatetime
 
 
@@ -78,4 +99,71 @@ class ExceptionDetailSchema(BaseModel):
     total_exposure: Decimal
     primary_transaction_id: Optional[str]
     created_at: NaiveDatetime
-    transactions: list[TransactionSchema]
+    # Phase 2 additions
+    related_transaction_ids: list[str]
+    deterministic_facts: dict[str, Any]
+    transactions: list[TransactionSchema]            # primary cluster
+    related_transactions: list[TransactionSchema]    # supporting evidence
+
+
+# ---------------------------------------------------------------------------
+# Evidence Bundle  — GET /exceptions/{id}/evidence
+# ---------------------------------------------------------------------------
+
+class ArithmeticFact(BaseModel):
+    label: str
+    value: str
+    note: Optional[str] = None
+
+
+class EvidenceBundleSchema(BaseModel):
+    """
+    Deterministic evidence bundle for one exception.
+    Contains all structured information needed for Phase 3 AI investigation.
+    No AI output is included here.
+    """
+    exception_id: str
+    exception_type: ExceptionType
+    materiality: Materiality
+    total_exposure: Decimal
+    status: ExceptionStatus
+
+    # Transactions
+    primary_transactions: list[TransactionSchema]
+    related_transactions: list[TransactionSchema]
+
+    # Context
+    source_systems: list[SourceSystem]
+    references: list[str]
+    entities: list[str]
+    date_range: Optional[dict[str, str]]  # {earliest, latest}
+
+    # Deterministic relationships
+    classification_method: str
+    deterministic_facts: dict[str, Any]
+    arithmetic_facts: list[ArithmeticFact]
+
+    # Period
+    period: Optional[str]
+
+
+# ---------------------------------------------------------------------------
+# Analytics — GET /analytics/exceptions
+# ---------------------------------------------------------------------------
+
+class ExceptionTypeBreakdown(BaseModel):
+    exception_type: ExceptionType
+    label: str
+    count: int
+    total_exposure: Decimal
+
+
+class ExceptionAnalyticsSchema(BaseModel):
+    """Summary analytics for the Dashboard exception chart."""
+    run_id: str
+    period: str
+    total_exceptions: int
+    total_exposure: Decimal
+    high_materiality_count: int
+    by_type: list[ExceptionTypeBreakdown]
+    by_materiality: dict[str, int]  # LOW/MEDIUM/HIGH → count

@@ -21,6 +21,15 @@ export type ExceptionStatus =
   | 'RESOLVED'
 export type Materiality = 'LOW' | 'MEDIUM' | 'HIGH'
 
+// Spotlight sort options
+export type ExceptionSort =
+  | 'exposure_desc'
+  | 'exposure_asc'
+  | 'date_desc'
+  | 'date_asc'
+  | 'materiality_desc'
+  | 'type'
+
 export interface RunSummary {
   id: string
   period: string
@@ -65,6 +74,7 @@ export interface ExceptionListItem {
   transaction_date: string | null
   description: string | null
   reference: string | null
+  entity_id: string | null
   created_at: string
 }
 
@@ -77,5 +87,62 @@ export interface ExceptionDetail {
   total_exposure: string
   primary_transaction_id: string | null
   created_at: string
+  related_transaction_ids: string[]
+  deterministic_facts: Record<string, unknown>
   transactions: Transaction[]
+  related_transactions: Transaction[]
+}
+
+export interface ArithmeticFact {
+  label: string
+  value: string
+  note: string | null
+}
+
+export interface EvidenceBundle {
+  exception_id: string
+  exception_type: ExceptionType
+  materiality: Materiality
+  total_exposure: string
+  status: ExceptionStatus
+  primary_transactions: Transaction[]
+  related_transactions: Transaction[]
+  source_systems: SourceSystem[]
+  references: string[]
+  entities: string[]
+  date_range: { earliest: string; latest: string } | null
+  classification_method: string
+  deterministic_facts: Record<string, unknown>
+  arithmetic_facts: ArithmeticFact[]
+  period: string | null
+}
+
+export interface ExceptionTypeBreakdown {
+  exception_type: ExceptionType
+  label: string
+  count: number
+  total_exposure: string
+}
+
+export interface ExceptionAnalytics {
+  run_id: string
+  period: string
+  total_exceptions: number
+  total_exposure: string
+  high_materiality_count: number
+  by_type: ExceptionTypeBreakdown[]
+  by_materiality: { LOW: number; MEDIUM: number; HIGH: number }
+}
+
+export interface ExceptionFilters {
+  type?: ExceptionType
+  status?: ExceptionStatus
+  materiality?: Materiality
+  source?: SourceSystem
+  search?: string
+  start_date?: string
+  end_date?: string
+  min_exposure?: string
+  max_exposure?: string
+  sort?: ExceptionSort
 }

@@ -664,17 +664,19 @@ The seed data generator records expected exception type, expected root cause, an
 
 ## 11. Phased Implementation Roadmap
 
-### Pre-Phase — AI Provider Evaluation (before Phase 3)
+### Pre-Phase — AI Provider Evaluation (before Phase 3)  ✅ COMPLETE
 
-Before Phase 3 begins, confirm:
-- [ ] IBM watsonx.ai / Granite API access available to participant
-- [ ] Granite model supports JSON-mode structured output
-- [ ] Token limits and pricing acceptable for prototype
-- [ ] LiteLLM supports the specific Granite endpoint version
+Confirmed before Phase 3 begins:
+- [x] IBM watsonx.ai / Granite API access available to participant
+- [x] Granite model supports JSON-mode structured output — tested in Prompt Lab
+- [x] Token limits and pricing acceptable for prototype
+- [x] LiteLLM supports the specific Granite endpoint version
 
-If Granite is not accessible, document the reason in `DEVELOPMENT_LOG.md` and proceed with OpenAI GPT-4o-mini as the development model, with the LiteLLM abstraction layer preserving a clean swap path.
+**Result:** IBM Granite `ibm/granite-4-h-small` verified as intended V1 model.
+Provider: IBM watsonx.ai Runtime · Plan: Lite · Region: Dallas/us-south.
+OpenAI GPT-4o-mini remains optional future fallback only.
 
-### Phase 1 — Working Data Pipeline (Days 1–3)
+### Phase 1 — Working Data Pipeline (Days 1–3)  ✅ COMPLETE
 - Scaffold backend: FastAPI + SQLModel + SQLite + uv project
 - Scaffold frontend: Vite + React + Tailwind + shadcn/ui with Spot brand
 - Implement ingestion for all four CSV sources
@@ -683,19 +685,31 @@ If Granite is not accessible, document the reason in `DEVELOPMENT_LOG.md` and pr
 - GET `/runs/{id}` and GET `/exceptions` returning real data
 - Basic Spotlight UI (read-only)
 
-**Checkpoint:** All five seed scenarios ingest cleanly; exact matches fire correctly; exceptions visible in Spotlight.
+**Checkpoint met:** All five seed scenarios ingest cleanly; exact matches fire correctly; exceptions visible in Spotlight. 50 tests passing.
 
-### Phase 2 — Full Reconciliation Engine (Days 4–6)
-- Implement remaining reconciliation passes (tolerance, one-to-many, duplicate, missing-side, timing, residual)
-- Implement materiality classification
-- Dashboard UI with live stats (Recharts) derived from actual seed data
-- Spotlight filtering by type, risk, status
+### Phase 2 — Full Reconciliation Engine (Days 4–6)  ✅ COMPLETE (accepted)
+- 9-pass deterministic pipeline: exact → date tolerance → amount tolerance → processor fee → one-to-many → duplicate → missing GL → timing → residual
+- All five planted scenarios correctly handled with no AI involvement:
+  - **Scenario 1 (PROCESSOR_FEE):** GL+Bank+Processor matched as a PROCESSOR_FEE reconciled match — not an exception. Successfully resolved; does not appear in Spotlight.
+  - **Scenario 2 (DUPLICATE):** GL2 classified as DUPLICATE exception with GL1+Bank as related evidence.
+  - **Scenario 3 (MISSING_GL):** Bank+AP classified as MISSING_GL exception.
+  - **Scenario 4 (TIMING_DIFFERENCE):** Bank(Dec 1) classified as TIMING_DIFFERENCE via Pattern B.
+  - **Scenario 5 (AMBIGUOUS):** AP classified as AMBIGUOUS via Case B — account code mismatch (AP: 6400 Events, GL: 6200 Rooms) signals potential miscoding.
+- **Corrected AMBIGUOUS/UNCLASSIFIED semantics:** AMBIGUOUS fires only when meaningful conflicting cross-source evidence exists. Routine unmatched records remain UNCLASSIFIED.
+  - Case A: unmatched transaction shares reference with other currently-unmatched records from a different source
+  - Case B: unmatched AP shares reference with consumed GL but account codes differ (potential miscoding)
+- `related_transaction_ids` + `deterministic_facts` on exception model
+- `GET /exceptions/{id}/evidence` — deterministic evidence bundle
+- `GET /analytics/exceptions` — exception type/materiality breakdown
+- Full filtering + sorting on `GET /exceptions` (type, source, materiality, status, search, dates, exposure)
+- Dashboard: exception-type bar chart with Count/Exposure toggle + per-bar labels + clickthrough to filtered Spotlight
+- Spotlight: full filter set + sort + URL state (`/spotlight?type=DUPLICATE&materiality=HIGH`)
+- ExceptionDetail: deterministic evidence panel (classification method, arithmetic facts, related evidence); creation timestamp fixed to `formatDateTime`
 
-**Checkpoint:** All five demo exceptions correctly classified by the deterministic engine with no AI involvement.
+**Checkpoint met:** All five scenarios correctly classified; 105 tests passing (82 unit + 23 integration); match rate 66.1%. AMBIGUOUS count = 1 (Scenario 5 only); UNCLASSIFIED = 892.
 
 ### Phase 3 — Spot AI Investigation Layer (Days 7–10)
-- Confirm and configure AI provider (IBM Granite preferred; GPT-4o-mini fallback)
-- LiteLLM client + MockAIClient fallback
+- IBM Granite (`ibm/granite-4-h-small`) via watsonx.ai as V1 model — LiteLLM client + MockAIClient fallback
 - Evidence builder + Evidence Trail construction
 - Investigation prompt v1
 - Post-LLM math validator

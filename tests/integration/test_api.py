@@ -1,7 +1,11 @@
 """
-Integration tests for the Phase 1 REST API.
+Integration tests for the Phase 2 REST API.
 
 Uses FastAPI TestClient — no real server or network required.
+Covers Phase 1 endpoints (preserved) and new Phase 2 endpoints:
+  - GET /exceptions with filtering/sorting
+  - GET /exceptions/{id}/evidence
+  - GET /analytics/exceptions
 """
 from __future__ import annotations
 
@@ -117,6 +121,122 @@ def test_exception_detail_includes_transactions(test_client) -> None:
     detail = r2.json()
     assert "transactions" in detail
     assert len(detail["transactions"]) >= 1
+
+
+def test_exception_detail_has_phase2_fields(test_client) -> None:
+    """Phase 2: exception detail should include related_transaction_ids and deterministic_facts."""
+    r = test_client.get("/api/v1/exceptions")
+    exc_id = r.json()[0]["id"]
+    r2 = test_client.get(f"/api/v1/exceptions/{exc_id}")
+    detail = r2.json()
+    assert "related_transaction_ids" in detail
+    assert "deterministic_facts" in detail
+    assert "related_transactions" in detail
+    assert isinstance(detail["related_transaction_ids"], list)
+    assert isinstance(detail["deterministic_facts"], dict)
+
+
+def test_exception_detail_preliminary_type_is_not_unclassified_for_all(test_client) -> None:
+    """Phase 2: at least some exceptions should have non-UNCLASSIFIED types."""
+    r = test_client.get("/api/v1/exceptions")
+    types = {e["preliminary_type"] for e in r.json()}
+    non_unclassified = types - {"UNCLASSIFIED"}
+    assert len(non_unclassified) > 0, "Phase 2 should classify some exceptions beyond UNCLASSIFIED"
+
+
+def test_exceptions_filter_by_type(test_client) -> None:
+    """Filtering by exception type should return only that type."""
+    # Get all exceptions to find which types exist
+    all_exc = test_client.get("/api/v1/exceptions").json()
+    types_present = {e["preliminary_type"] for e in all_exc} - {"UNCLASSIFIED"}
+    if not types_present:
+        return  # Skip if no classified types
+
+    test_type = next(iter(types_present))
+    r = test_client.get(f"/api/v1/exceptions?type={test_type}")
+    assert r.status_code == 200
+    for exc in r.json():
+        assert exc["preliminary_type"] == test_type
+
+
+def test_exceptions_filter_by_materiality(test_client) -> None:
+    """Filtering by materiality should return only that materiality."""
+    r = test_client.get("/api/v1/exceptions?materiality=HIGH")
+    assert r.status_code == 200
+    for exc in r.json():
+        assert exc["materiality"] == "HIGH"
+
+
+def test_exceptions_sort_exposure_desc(test_client) -> None:
+    """sort=exposure_desc should return exceptions ordered high→low by exposure."""
+    r = test_client.get("/api/v1/exceptions?sort=exposure_desc")
+    assert r.status_code == 200
+    items = r.json()
+    if len(items) >= 2:
+        for i in range(len(items) - 1):
+            assert float(items[i]["total_exposure"]) >= float(items[i + 1]["total_exposure"]), (
+                "Items not sorted exposure_desc"
+            )
+
+
+def test_exceptions_filter_by_min_exposure(test_client) -> None:
+    """min_exposure filter should exclude low-value exceptions."""
+    r = test_client.get("/api/v1/exceptions?min_exposure=10000")
+    assert r.status_code == 200
+    for exc in r.json():
+        assert float(exc["total_exposure"]) >= 10000.0
+
+
+def test_evidence_endpoint_returns_bundle(test_client) -> None:
+    """GET /exceptions/{id}/evidence should return a structured evidence bundle."""
+    all_exc = test_client.get("/api/v1/exceptions").json()
+    exc_id = all_exc[0]["id"]
+
+    r = test_client.get(f"/api/v1/exceptions/{exc_id}/evidence")
+    assert r.status_code == 200
+    bundle = r.json()
+
+    for field in ("exception_id", "exception_type", "materiality", "total_exposure",
+                  "primary_transactions", "related_transactions", "source_systems",
+                  "references", "classification_method", "deterministic_facts",
+                  "arithmetic_facts"):
+        assert field in bundle, f"Missing field in evidence bundle: {field}"
+
+
+def test_evidence_endpoint_missing_exception_returns_404(test_client) -> None:
+    r = test_client.get("/api/v1/exceptions/nonexistent/evidence")
+    assert r.status_code == 404
+
+
+def test_analytics_endpoint_returns_summary(test_client) -> None:
+    """GET /analytics/exceptions should return breakdown by type and materiality."""
+    r = test_client.get("/api/v1/analytics/exceptions")
+    assert r.status_code == 200
+    data = r.json()
+    for field in ("run_id", "period", "total_exceptions", "total_exposure",
+                  "high_materiality_count", "by_type", "by_materiality"):
+        assert field in data, f"Missing field in analytics: {field}"
+    assert isinstance(data["by_type"], list)
+    assert isinstance(data["by_materiality"], dict)
+    assert data["total_exceptions"] > 0
+
+
+def test_analytics_by_type_covers_classified_scenarios(test_client) -> None:
+    """Phase 2 analytics should include classified exception types."""
+    r = test_client.get("/api/v1/analytics/exceptions")
+    type_names = {item["exception_type"] for item in r.json()["by_type"]}
+    # At least some classified types should appear
+    classified_types = {"PROCESSOR_FEE", "DUPLICATE", "MISSING_GL", "TIMING_DIFFERENCE", "AMBIGUOUS"}
+    assert len(type_names & classified_types) > 0, (
+        f"No classified exception types in analytics. Got: {type_names}"
+    )
+
+
+def test_analytics_total_matches_exception_list(test_client) -> None:
+    """analytics total_exceptions should match the exception list length."""
+    analytics = test_client.get("/api/v1/analytics/exceptions").json()
+    all_exc = test_client.get("/api/v1/exceptions").json()
+    assert analytics["total_exceptions"] == len(all_exc)
 
 
 def test_data_sources_endpoint_returns_four_sources(test_client) -> None:

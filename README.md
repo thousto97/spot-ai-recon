@@ -40,7 +40,7 @@ Seed data is generated deterministically (random seed 42) and stored in `data/de
 | Phase | Description | Status |
 |---|---|---|
 | Phase 1 | Working Data Pipeline | ✅ Complete |
-| Phase 2 | Full Reconciliation Engine | Not started |
+| Phase 2 | Full Reconciliation Engine | ✅ Complete |
 | Phase 3 | Spot AI Investigation Layer | Not started |
 | Phase 4 | Human-in-the-Loop + Audit Trail | Not started |
 | Phase 5 | Demo Polish | Not started |
@@ -86,10 +86,12 @@ The API is now available at `http://localhost:8000`.
 | Method | Path | Description |
 |---|---|---|
 | `GET` | `/health` | Health check |
-| `POST` | `/api/v1/runs?period=2026-11` | Ingest data and run reconciliation |
-| `GET` | `/api/v1/runs/latest` | Get the latest run summary |
-| `GET` | `/api/v1/exceptions` | List all unresolved exceptions |
-| `GET` | `/api/v1/exceptions/{id}` | Exception detail with transactions |
+| `POST` | `/api/v1/runs` | Ingest data and run full reconciliation |
+| `GET` | `/api/v1/runs/latest` | Latest run summary |
+| `GET` | `/api/v1/exceptions` | Exception list — full filtering/sorting support |
+| `GET` | `/api/v1/exceptions/{id}` | Exception detail with related evidence |
+| `GET` | `/api/v1/exceptions/{id}/evidence` | Deterministic evidence bundle for AI investigation |
+| `GET` | `/api/v1/analytics/exceptions` | Exception type/materiality breakdown |
 | `GET` | `/api/v1/data/sources` | Source system ingestion summary |
 
 **Interactive docs:** `http://localhost:8000/docs`
@@ -119,17 +121,19 @@ The frontend will be available at `http://localhost:5173`. It connects to the ba
 ## Running Tests
 
 ```bash
-py -m uv run pytest tests/ -v
+py -m uv run python -m pytest tests/ -q
 ```
 
-Expected: **50 passed** across unit and integration tests.
+Expected: **100 passed, 0 failed** across unit and integration tests.
 
 **Test coverage:**
 - `tests/unit/test_seed_data.py` — 7 tests: seed generation correctness and determinism
 - `tests/unit/test_ingestion.py` — 10 tests: all four CSV ingestion adapters
 - `tests/unit/test_materiality.py` — 10 tests: materiality threshold classification
 - `tests/unit/test_reconciliation_passes.py` — 11 tests: exact-match engine + planted scenario verification
-- `tests/integration/test_api.py` — 12 tests: full API round-trip via FastAPI TestClient
+- `tests/unit/test_phase2_passes.py` — 24 tests: individual pass unit tests (tolerance, fee, duplicate, missing, timing, residual)
+- `tests/unit/test_phase2_scenarios.py` — 15 tests: all five scenario acceptance tests + false-positive guards
+- `tests/integration/test_api.py` — 23 tests: full API round-trip including Phase 2 filtering, evidence bundle, analytics
 
 ---
 
@@ -146,16 +150,20 @@ recon-ai/
 │   ├── BRAND.md                     ← Brand guidelines and Tailwind config
 │   └── DEVELOPMENT_LOG.md           ← Decision log
 ├── backend/
-│   ├── config.py                    ← Settings via pydantic-settings
+│   ├── config.py                    ← Settings (amount_tolerance=0.01, date_tolerance_days=3)
 │   ├── db.py                        ← SQLite engine and session factory
 │   ├── models/                      ← SQLModel table models and enums
 │   ├── core/
 │   │   ├── ingestion/               ← Base ingester + GL, Bank, AP, Processor adapters
-│   │   └── reconciliation/          ← Pure reconciliation engine + exact-match pass
+│   │   └── reconciliation/
+│   │       ├── result.py            ← Shared ReconciliationResult container
+│   │       ├── engine.py            ← 9-pass reconciliation pipeline
+│   │       ├── materiality.py       ← Materiality classifier
+│   │       └── passes/              ← One file per pass (exact → residual)
 │   ├── api/
 │   │   ├── main.py                  ← FastAPI app with lifespan
-│   │   ├── schemas.py               ← Pydantic response schemas
-│   │   ├── routes/                  ← Route handlers (runs, exceptions, data)
+│   │   ├── schemas.py               ← Pydantic response schemas (Phase 2)
+│   │   ├── routes/                  ← runs, exceptions, analytics, data
 │   │   └── services/                ← Reconciliation service (coordinates I/O)
 │   └── seed/
 │       └── generate_seed_data.py    ← Deterministic Meridian Hospitality Group seed
@@ -163,11 +171,12 @@ recon-ai/
 │   ├── src/
 │   │   ├── pages/                   ← Dashboard, Spotlight, ExceptionDetail, Data, ...
 │   │   ├── components/              ← AppShell, SpotLogo, MaterialityBadge, ...
+│   │   ├── types/api.ts             ← TypeScript API types (mirrors schemas.py)
 │   │   └── api/queries.ts           ← TanStack Query hooks
 │   └── tailwind.config.js           ← Spot brand colors (navy/cream/blue/slate)
 └── tests/
-    ├── unit/                        ← Unit tests for core modules
-    └── integration/                 ← API integration tests
+    ├── unit/                        ← 77 unit tests
+    └── integration/                 ← 23 API integration tests
 ```
 
 ---
@@ -186,7 +195,7 @@ recon-ai/
 - All decisions create an append-only audit trail
 - Spot never auto-posts journal entries
 
-**AI model target:** IBM Granite via watsonx.ai. Fallback: OpenAI GPT-4o-mini. Provider abstraction via LiteLLM.
+**AI model (Phase 3):** IBM Granite `ibm/granite-4-h-small` via watsonx.ai — verified and ready. Fallback: OpenAI GPT-4o-mini (optional only). Provider abstraction via LiteLLM.
 
 For the full architecture, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 

@@ -23,9 +23,9 @@ Entries are recorded newest-first within each section.
 
 | Phase | Description | Status | Completed |
 |---|---|---|---|
-| Pre-Phase | AI Provider Evaluation | Not started | — |
+| Pre-Phase | AI Provider Evaluation | ✅ Complete | 2026-12-03 |
 | Phase 1 | Working Data Pipeline | ✅ Complete | 2026-11-23 |
-| Phase 2 | Full Reconciliation Engine | Not started | — |
+| Phase 2 | Full Reconciliation Engine | ✅ Complete | 2026-12-03 |
 | Phase 3 | Spot AI Investigation Layer | Not started | — |
 | Phase 4 | Human-in-the-Loop + Audit Trail | Not started | — |
 | Phase 5 | Demo Polish | Not started | — |
@@ -33,6 +33,76 @@ Entries are recorded newest-first within each section.
 ---
 
 ## Milestones
+
+### [2026-12-03] Phase 2 acceptance corrections — AMBIGUOUS semantics, date fix, chart labels
+
+**Triggered by:** Manual human acceptance testing.
+
+**Corrections made:**
+
+1. **AMBIGUOUS/UNCLASSIFIED semantics** — `residual.py` previously classified any transaction with any shared reference as AMBIGUOUS. This produced ~600 AMBIGUOUS exceptions instead of 1.
+   - New rule: AMBIGUOUS fires only under two conditions:
+     - **Case A:** Unmatched transaction shares reference with other currently-unmatched transactions from a *different* source system.
+     - **Case B:** Unmatched AP record shares reference with a consumed GL record but account codes differ (potential miscoding — Scenario 5's canonical case).
+   - Routine residual records with no cross-source conflicting evidence remain UNCLASSIFIED.
+   - Result: AMBIGUOUS = 1 (Scenario 5 only), UNCLASSIFIED = 892.
+
+2. **Exception Detail created date — "Invalid Date"** — `formatDate()` appends `T00:00:00` to its argument. When passed a full ISO datetime string (`created_at`), the resulting string is invalid. Fixed by using `formatDateTime()` for `created_at` in `ExceptionDetail.tsx`.
+
+3. **Dashboard chart readability** — Added `<LabelList>` to Recharts `<Bar>` with per-bar value labels (count or `$Xk` in exposure mode). Chart height increased to 220px with top margin. Small categories (Duplicate: 1, Missing GL: 1, Timing Difference: 1, Ambiguous: 1) are now labeled and visible.
+
+4. **Scenario 1 outcome documented** — Scenario 1 (PROCESSOR_FEE) is correctly reconciled as a PROCESSOR_FEE match (not an exception). It does not appear in Spotlight. This is correct behavior. The five scenarios do not all need to be unresolved exceptions; "correctly handled" includes successfully reconciled cases.
+
+**New tests added:**
+- `test_unmatched_ap_with_no_cross_source_peer_is_unclassified` — routine unmatched AP must not be AMBIGUOUS
+- `test_unmatched_ap_same_account_code_as_gl_is_not_ambiguous` — same account code means no conflict
+- `test_ambiguous_case_b_ap_account_mismatch` — Case B mechanism verified with minimal fixture
+- `test_scenario5_ambiguous_case_b_facts` — S5 deterministic_facts confirm Case B, account codes 6400 vs 6200
+- `test_bulk_seed_ambiguous_count_is_small` — guard against regression to mass AMBIGUOUS misclassification
+
+**Test count after corrections:** 105 passed, 0 failed (82 unit + 23 integration)
+
+---
+
+### [2026-12-03] Phase 2 checkpoint — Full Reconciliation Engine
+
+**What was completed:**
+- 9-pass deterministic reconciliation pipeline replacing single exact-match pass:
+  `exact` → `date_tolerance` → `amount_tolerance` → `processor_fee` → `one_to_many` → `duplicate` → `missing_side` → `timing` → `residual`
+- Each pass lives in `backend/core/reconciliation/passes/` — one file per pass
+- `ReconciliationResult` shared container moved to `result.py` (re-exported from `exact.py` for backward compat)
+- All five planted exception scenarios correctly classified with no AI involvement:
+  - S1 PROCESSOR_FEE: GL+Bank+Processor matched as a PROCESSOR_FEE match (not an exception)
+  - S2 DUPLICATE: GL2 classified as DUPLICATE with GL1+Bank as related evidence
+  - S3 MISSING_GL: Bank+AP classified as MISSING_GL
+  - S4 TIMING_DIFFERENCE: Bank(Dec 1) classified via Pattern B (GL matched Nov 29; Bank cleared Dec 1)
+  - S5 AMBIGUOUS: AP classified as AMBIGUOUS (GL matched to Bank via exact match; AP shares ref)
+- Exception model extended: `related_transaction_ids` (JSON array), `deterministic_facts` (JSON object)
+- New API endpoints: `GET /exceptions/{id}/evidence` (deterministic evidence bundle), `GET /analytics/exceptions`
+- Full filtering + sorting on `GET /exceptions`: type, source, materiality, status, search, dates, exposure range
+- Dashboard rewritten with Recharts exception-type bar chart; Count/Exposure toggle; clickthrough to filtered Spotlight
+- Spotlight rewritten with full filter set, sort, URL state (`/spotlight?type=DUPLICATE&materiality=HIGH`)
+- ExceptionDetail rewritten: deterministic evidence panel (classification method, arithmetic facts, context grid, related evidence) with Phase 3 AI placeholder
+- 100 automated tests: 77 unit + 23 integration, 0 failures
+
+**Checkpoint criteria met:**
+- [x] All five planted scenarios correctly classified by exception type
+- [x] No ground truth file read by application logic
+- [x] Evidence bundle endpoint returns structured arithmetic facts per exception
+- [x] Analytics endpoint returns exception breakdown by type and materiality
+- [x] Exceptions filterable by all required dimensions (type, materiality, source, status, search, date, exposure)
+- [x] Dashboard exception chart working with Count/Exposure toggle and Spotlight clickthrough
+- [x] ExceptionDetail shows deterministic evidence — no false AI claims
+- [x] 100 tests passing with 0 failures or teardown errors
+
+**Notes:**
+- Final match rate: 66.1% (1749/2646 transactions). Phase 1 was 45.6%.
+- Match type breakdown: EXACT=603, PROCESSOR_FEE=181 (remaining are tolerance/one-to-many matches)
+- Timing Difference detection required Pattern B: when GL is already matched but Bank/AP with same ref+amount clears on a different date (gap > 0, not gap > tolerance)
+- `spot.db` must be deleted before restarting after any model schema change
+- HIGH materiality count is 0 in demo data — materiality thresholds may need tuning before Phase 5 polish
+
+---
 
 ### [2026-11-23] Phase 1 checkpoint — Working Data Pipeline
 
@@ -247,25 +317,40 @@ Template:
 
 ## Next Steps
 
-> Updated: 2026-11-23 (Phase 1 complete)
+> Updated: 2026-12-03 (Phase 2 complete)
 
-1. **Pre-Phase — Evaluate IBM Granite / watsonx.ai API access**
-   Before Phase 3 begins, determine whether participant credentials exist for IBM watsonx.ai / Granite. Document the outcome in this log. This does not block Phase 2.
+1. **Begin Phase 3 — Spot AI Investigation Layer**
+   - IBM Granite `ibm/granite-4-h-small` via watsonx.ai is confirmed as V1 model
+   - Implement `InvestigationResult` model (linked to `ReconciliationException`)
+   - Implement `AIClient` ABC + `GraniteClient` (LiteLLM) + `MockAIClient`
+   - Implement evidence bundle → prompt builder
+   - Implement post-LLM math validator (deterministic — runs after every AI response)
+   - Implement `POST /exceptions/{id}/investigate` endpoint
+   - Build Investigation Workspace UI: Spot's Finding, Evidence Trail, confidence badge, risk badge, math validation, mock data banner
+   - Auto-escalation: `confidence < 0.5` OR `materiality = HIGH`
+   - `is_mock` flag visible to user on all mock results
+   - **Checkpoint:** All five demo exceptions investigatable (mock and live); math validation works; auto-escalation fires
 
-2. **Begin Phase 2 — Full Reconciliation Engine**
-   - Add tolerance-based matching pass (amount within configurable ±% threshold)
-   - Add date-tolerance matching pass (same reference/amount, date within N days)
-   - Add processor fee matching (GL gross = Bank net + fee from Processor record)
-   - Improve preliminary exception type classification (TIMING_DIFFERENCE, PROCESSOR_FEE, DUPLICATE candidate detection, MISSING_GL)
-   - Target match rate: 70–80% (up from 45.6% at Phase 1)
-   - Add `GET /api/v1/exceptions/{id}/evidence` endpoint returning related transactions across sources
-   - Verify Phase 2 checkpoint: all five planted scenarios correctly classified by type
-
-3. **After Phase 2 checkpoint passes**, complete AI Provider Evaluation (if not already done) before beginning Phase 3.
+2. **Consider materiality threshold tuning before Phase 5**
+   - HIGH materiality count is currently 0 in demo data
+   - Review `materiality.py` thresholds against Meridian Hospitality Group transaction amounts
 
 ---
 
 ## Session Notes
+
+### [2026-12-03] Phase 2 implementation complete
+
+- Implemented 9-pass reconciliation pipeline (`exact` → `date_tolerance` → `amount_tolerance` → `processor_fee` → `one_to_many` → `duplicate` → `missing_side` → `timing` → `residual`).
+- Each pass is a pure function in `backend/core/reconciliation/passes/`; shared `ReconciliationResult` container in `result.py`.
+- All five demo scenarios correctly classified without reading ground truth.
+- Timing Difference required a Pattern B fix: seed S4's GL was matched in the exact pass (GL+AP Nov 29); Bank (Dec 1) is 2 days later — within tolerance but already-matched GL means Pattern A skipped. Added Pattern B to detect bank/AP that is unmatched and whose GL was already consumed, using `gap > 0` instead of `gap > tolerance`.
+- Exception model extended with `related_transaction_ids` and `deterministic_facts` SQLite columns.
+- API: evidence bundle endpoint, analytics endpoint, full filtering/sorting on exceptions list.
+- Frontend: Dashboard rewritten with Recharts analytics chart; Spotlight rewritten with URL-driven filter state; ExceptionDetail rewritten with deterministic evidence panel.
+- IBM watsonx.ai / Granite evaluated — `ibm/granite-4-h-small` verified, Prompt Lab tested, structured JSON tested, reconciliation reasoning tested. Status: **verified intended V1 AI investigation model**.
+- 100 automated tests passing: 77 unit + 23 integration, 0 failures.
+- `AGENTS.md`, `README.md`, `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT_LOG.md` all updated to Phase 2 completion status.
 
 ### [2026-11-23] Phase 1 implementation complete
 

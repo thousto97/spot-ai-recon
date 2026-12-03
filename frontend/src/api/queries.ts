@@ -3,9 +3,10 @@ import type {
   RunSummary,
   ExceptionListItem,
   ExceptionDetail,
+  EvidenceBundle,
+  ExceptionAnalytics,
+  ExceptionFilters,
   IngestionSource,
-  Materiality,
-  ExceptionStatus,
 } from '@/types/api'
 
 const BASE = '/api/v1'
@@ -40,16 +41,25 @@ export function useTriggerRun() {
       void qc.invalidateQueries({ queryKey: ['runs'] })
       void qc.invalidateQueries({ queryKey: ['exceptions'] })
       void qc.invalidateQueries({ queryKey: ['sources'] })
+      void qc.invalidateQueries({ queryKey: ['analytics'] })
     },
   })
 }
 
 // ---- Exceptions (Spotlight) ----
 
-export function useExceptions(filters?: { status?: ExceptionStatus; materiality?: Materiality }) {
+export function useExceptions(filters?: ExceptionFilters) {
   const params = new URLSearchParams()
+  if (filters?.type) params.set('type', filters.type)
   if (filters?.status) params.set('status', filters.status)
   if (filters?.materiality) params.set('materiality', filters.materiality)
+  if (filters?.source) params.set('source', filters.source)
+  if (filters?.search) params.set('search', filters.search)
+  if (filters?.start_date) params.set('start_date', filters.start_date)
+  if (filters?.end_date) params.set('end_date', filters.end_date)
+  if (filters?.min_exposure) params.set('min_exposure', filters.min_exposure)
+  if (filters?.max_exposure) params.set('max_exposure', filters.max_exposure)
+  if (filters?.sort) params.set('sort', filters.sort)
   const qs = params.toString() ? `?${params.toString()}` : ''
 
   return useQuery<ExceptionListItem[]>({
@@ -63,6 +73,24 @@ export function useException(id: string) {
     queryKey: ['exception', id],
     queryFn: () => fetchJson(`${BASE}/exceptions/${id}`),
     enabled: !!id,
+  })
+}
+
+export function useEvidenceBundle(id: string) {
+  return useQuery<EvidenceBundle>({
+    queryKey: ['evidence', id],
+    queryFn: () => fetchJson(`${BASE}/exceptions/${id}/evidence`),
+    enabled: !!id,
+  })
+}
+
+// ---- Analytics ----
+
+export function useExceptionAnalytics() {
+  return useQuery<ExceptionAnalytics>({
+    queryKey: ['analytics', 'exceptions'],
+    queryFn: () => fetchJson(`${BASE}/analytics/exceptions`),
+    retry: false,
   })
 }
 

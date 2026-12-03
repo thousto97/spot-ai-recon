@@ -155,14 +155,18 @@ def test_different_amounts_do_not_match() -> None:
 
 
 def test_different_dates_do_not_match_in_exact_pass() -> None:
-    """GL and Bank with different dates → no match in Phase 1 exact pass."""
+    """GL and Bank with different dates → no EXACT match; Phase 2 may classify as TIMING_DIFFERENCE."""
     txns = [
         make_txn(SourceSystem.GL, Decimal("500.00"), "REF-DATE", date(2026, 11, 10), txn_id="gl-dt"),
         make_txn(SourceSystem.BANK, Decimal("-500.00"), "REF-DATE", date(2026, 12, 1), txn_id="bnk-dt"),
     ]
     result = reconcile(txns, RUN_ID)
-    assert len(result.matches) == 0
-    assert len(result.exceptions) == 2
+    # Exact match pass must not have fired (different dates)
+    exact_matches = [m for m in result.matches if m.match_type.value == "EXACT"]
+    assert len(exact_matches) == 0
+    # Phase 2 timing pass classifies the pair as one TIMING_DIFFERENCE exception
+    assert len(result.exceptions) == 1
+    assert result.exceptions[0].preliminary_type.value == "TIMING_DIFFERENCE"
 
 
 def test_materiality_applied_to_exceptions() -> None:

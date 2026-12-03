@@ -1,5 +1,5 @@
 """
-Exact-match reconciliation pass — Phase 1.
+Exact-match reconciliation pass — Phase 1 (preserved, unmodified logic).
 
 Matches GL transactions to BANK or AP transactions where:
   - reference values are equal (non-empty)
@@ -8,54 +8,27 @@ Matches GL transactions to BANK or AP transactions where:
 
 This is a pure function. No database I/O occurs inside this module.
 Data is passed in; results are returned as plain Python objects.
+
+ReconciliationResult is re-exported here for backward compatibility with
+existing tests that import it from this module.
 """
 from __future__ import annotations
 
-import hashlib
 import json
-import uuid
-from dataclasses import dataclass, field
 from decimal import Decimal
 
+from backend.core.reconciliation.result import (
+    ReconciliationResult,  # re-export for backward compat
+    make_match_id,
+    make_exception_id,
+)
 from backend.models.enums import ExceptionStatus, ExceptionType, MatchType, SourceSystem
 from backend.models.exception import ReconciliationException
 from backend.models.match import Match
 from backend.models.transaction import Transaction
 
-
-@dataclass
-class ReconciliationResult:
-    """
-    Output of the reconciliation engine for one run.
-
-    matches:    list of Match objects (reconciled pairs/groups)
-    exceptions: list of ReconciliationException objects (unresolved)
-    matched_ids: set of Transaction.id values consumed by a match
-    """
-
-    run_id: str
-    matches: list[Match] = field(default_factory=list)
-    exceptions: list[ReconciliationException] = field(default_factory=list)
-    matched_ids: set[str] = field(default_factory=set)
-
-    @property
-    def matched_count(self) -> int:
-        # Count distinct transactions consumed by a match
-        return len(self.matched_ids)
-
-    @property
-    def unresolved_count(self) -> int:
-        return len(self.exceptions)
-
-
-def _make_match_id(transaction_ids: list[str]) -> str:
-    key = "|".join(sorted(transaction_ids))
-    return hashlib.sha256(key.encode()).hexdigest()[:32]
-
-
-def _make_exception_id(transaction_ids: list[str]) -> str:
-    key = "exc|" + "|".join(sorted(transaction_ids))
-    return hashlib.sha256(key.encode()).hexdigest()[:32]
+# Re-export so existing imports still work
+__all__ = ["ReconciliationResult", "run_exact_match"]
 
 
 def run_exact_match(transactions: list[Transaction], run_id: str) -> ReconciliationResult:
@@ -67,14 +40,16 @@ def run_exact_match(transactions: list[Transaction], run_id: str) -> Reconciliat
     same absolute amount, and same date.
 
     A transaction may only be used in one match (greedy, first-found).
-    All transactions that cannot be matched become exceptions.
+    All transactions that cannot be matched become unresolved (exceptions
+    will be classified by later Phase 2 passes).
 
     Args:
         transactions: all normalized transactions for the run
         run_id: the active ReconciliationRun.id
 
     Returns:
-        ReconciliationResult containing matches and exceptions
+        ReconciliationResult with matches; exceptions list is left empty
+        (the engine will add exceptions after all passes complete).
     """
     result = ReconciliationResult(run_id=run_id)
     used: set[str] = set()
@@ -83,10 +58,8 @@ def run_exact_match(transactions: list[Transaction], run_id: str) -> Reconciliat
     gl_txns = [t for t in transactions if t.source == SourceSystem.GL]
     bank_txns = [t for t in transactions if t.source == SourceSystem.BANK]
     ap_txns = [t for t in transactions if t.source == SourceSystem.AP]
-    processor_txns = [t for t in transactions if t.source == SourceSystem.PROCESSOR]
 
     # Index BANK and AP by (reference, abs_amount, date) for O(1) lookup
-    # We only index records with non-empty references.
     bank_index: dict[tuple, list[Transaction]] = {}
     for t in bank_txns:
         if t.reference:
@@ -110,9 +83,8 @@ def run_exact_match(transactions: list[Transaction], run_id: str) -> Reconciliat
         for bank in candidates:
             if bank.id in used:
                 continue
-            # Match found
             match = Match(
-                id=_make_match_id([gl.id, bank.id]),
+                id=make_match_id([gl.id, bank.id]),
                 run_id=run_id,
                 match_type=MatchType.EXACT,
                 confidence=1.0,
@@ -123,7 +95,7 @@ def run_exact_match(transactions: list[Transaction], run_id: str) -> Reconciliat
             used.add(gl.id)
             used.add(bank.id)
             result.matched_ids.update([gl.id, bank.id])
-            break  # one GL → one BANK only in exact match
+            break
 
     # ----------------------------------------------------------------
     # Pass: GL vs AP exact match (for unmatched GL entries)
@@ -137,7 +109,7 @@ def run_exact_match(transactions: list[Transaction], run_id: str) -> Reconciliat
             if ap.id in used:
                 continue
             match = Match(
-                id=_make_match_id([gl.id, ap.id]),
+                id=make_match_id([gl.id, ap.id]),
                 run_id=run_id,
                 match_type=MatchType.EXACT,
                 confidence=1.0,
@@ -150,20 +122,6 @@ def run_exact_match(transactions: list[Transaction], run_id: str) -> Reconciliat
             result.matched_ids.update([gl.id, ap.id])
             break
 
-    # ----------------------------------------------------------------
-    # Exceptions: all transactions not consumed by a match
-    # ----------------------------------------------------------------
-    unmatched = [t for t in transactions if t.id not in used]
-    for t in unmatched:
-        exc = ReconciliationException(
-            id=_make_exception_id([t.id]),
-            run_id=run_id,
-            preliminary_type=ExceptionType.UNCLASSIFIED,
-            transaction_ids=json.dumps([t.id]),
-            total_exposure=abs(t.amount),
-            status=ExceptionStatus.NEW,
-            primary_transaction_id=t.id,
-        )
-        result.exceptions.append(exc)
-
+    # Pass through the used set to the result so the engine can track consumed IDs
+    result.matched_ids = used
     return result

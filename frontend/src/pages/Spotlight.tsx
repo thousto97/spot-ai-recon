@@ -1,11 +1,34 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useEffect, useState, useCallback } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useExceptions } from '@/api/queries'
 import { MaterialityBadge } from '@/components/MaterialityBadge'
 import { StatusBadge } from '@/components/StatusBadge'
 import { formatCurrency, formatDate, SOURCE_LABELS, EXCEPTION_LABELS } from '@/lib/utils'
-import type { ExceptionListItem, Materiality } from '@/types/api'
-import { Search, Loader2, AlertTriangle } from 'lucide-react'
+import type {
+  ExceptionListItem,
+  ExceptionType,
+  ExceptionSort,
+  Materiality,
+  SourceSystem,
+} from '@/types/api'
+import { Search, Loader2, AlertTriangle, ChevronUp, ChevronDown, X } from 'lucide-react'
+
+// Exception-type badge
+function TypeBadge({ value }: { value: ExceptionType }) {
+  const colors: Record<ExceptionType, string> = {
+    PROCESSOR_FEE: 'bg-blue-100 text-blue-800',
+    DUPLICATE: 'bg-spot-navy/10 text-spot-navy',
+    MISSING_GL: 'bg-red-100 text-red-800',
+    TIMING_DIFFERENCE: 'bg-amber-100 text-amber-800',
+    AMBIGUOUS: 'bg-purple-100 text-purple-800',
+    UNCLASSIFIED: 'bg-gray-100 text-gray-600',
+  }
+  return (
+    <span className={`inline-flex items-center rounded px-1.5 py-0.5 text-xs font-medium ${colors[value] ?? colors.UNCLASSIFIED}`}>
+      {EXCEPTION_LABELS[value] ?? value}
+    </span>
+  )
+}
 
 function ExceptionRow({ item }: { item: ExceptionListItem }) {
   const navigate = useNavigate()
@@ -22,7 +45,7 @@ function ExceptionRow({ item }: { item: ExceptionListItem }) {
           {item.source ? SOURCE_LABELS[item.source] : '—'} · {formatDate(item.transaction_date)}
         </div>
       </td>
-      <td className="px-4 py-3 text-sm text-gray-600">
+      <td className="px-4 py-3 text-sm text-gray-600 font-mono text-xs">
         {item.reference ?? <span className="text-gray-300">—</span>}
       </td>
       <td className="px-4 py-3 text-sm font-medium text-right tabular-nums">
@@ -34,30 +57,93 @@ function ExceptionRow({ item }: { item: ExceptionListItem }) {
       <td className="px-4 py-3">
         <StatusBadge value={item.status} />
       </td>
-      <td className="px-4 py-3 text-xs text-gray-500">
-        {EXCEPTION_LABELS[item.preliminary_type] ?? item.preliminary_type}
+      <td className="px-4 py-3">
+        <TypeBadge value={item.preliminary_type} />
       </td>
     </tr>
   )
 }
 
-export function Spotlight() {
-  const [materialityFilter, setMaterialityFilter] = useState<Materiality | ''>('')
-  const [search, setSearch] = useState('')
+const SORT_OPTIONS: { value: ExceptionSort; label: string }[] = [
+  { value: 'exposure_desc', label: 'Exposure: High → Low' },
+  { value: 'exposure_asc', label: 'Exposure: Low → High' },
+  { value: 'materiality_desc', label: 'Materiality: High → Low' },
+  { value: 'date_desc', label: 'Date: Newest first' },
+  { value: 'date_asc', label: 'Date: Oldest first' },
+  { value: 'type', label: 'Exception Type' },
+]
 
-  const { data: exceptions, isLoading, error } = useExceptions(
-    materialityFilter ? { materiality: materialityFilter } : undefined
+const EXCEPTION_TYPE_OPTIONS: { value: ExceptionType; label: string }[] = [
+  { value: 'PROCESSOR_FEE', label: 'Processor Fee' },
+  { value: 'DUPLICATE', label: 'Duplicate' },
+  { value: 'MISSING_GL', label: 'Missing GL' },
+  { value: 'TIMING_DIFFERENCE', label: 'Timing Difference' },
+  { value: 'AMBIGUOUS', label: 'Ambiguous' },
+  { value: 'UNCLASSIFIED', label: 'Unclassified' },
+]
+
+const SOURCE_OPTIONS: { value: SourceSystem; label: string }[] = [
+  { value: 'GL', label: 'General Ledger' },
+  { value: 'BANK', label: 'Bank Transactions' },
+  { value: 'AP', label: 'AP / Payment Register' },
+  { value: 'PROCESSOR', label: 'Processor Settlements' },
+]
+
+export function Spotlight() {
+  const [searchParams, setSearchParams] = useSearchParams()
+
+  // Read initial state from URL params
+  const [search, setSearch] = useState(searchParams.get('search') ?? '')
+  const [typeFilter, setTypeFilter] = useState<ExceptionType | ''>(
+    (searchParams.get('type') as ExceptionType) ?? ''
+  )
+  const [materialityFilter, setMaterialityFilter] = useState<Materiality | ''>(
+    (searchParams.get('materiality') as Materiality) ?? ''
+  )
+  const [sourceFilter, setSourceFilter] = useState<SourceSystem | ''>(
+    (searchParams.get('source') as SourceSystem) ?? ''
+  )
+  const [sort, setSort] = useState<ExceptionSort>(
+    (searchParams.get('sort') as ExceptionSort) ?? 'exposure_desc'
   )
 
-  const filtered = exceptions?.filter((e) => {
-    if (!search) return true
-    const q = search.toLowerCase()
-    return (
-      e.description?.toLowerCase().includes(q) ||
-      e.reference?.toLowerCase().includes(q) ||
-      e.id.toLowerCase().includes(q)
-    )
-  })
+  // Sync filters to URL params
+  const syncUrl = useCallback(() => {
+    const params: Record<string, string> = {}
+    if (search) params.search = search
+    if (typeFilter) params.type = typeFilter
+    if (materialityFilter) params.materiality = materialityFilter
+    if (sourceFilter) params.source = sourceFilter
+    if (sort !== 'exposure_desc') params.sort = sort
+    setSearchParams(params, { replace: true })
+  }, [search, typeFilter, materialityFilter, sourceFilter, sort, setSearchParams])
+
+  useEffect(() => {
+    syncUrl()
+  }, [syncUrl])
+
+  // Build filter object for API
+  const filters = {
+    ...(typeFilter ? { type: typeFilter } : {}),
+    ...(materialityFilter ? { materiality: materialityFilter } : {}),
+    ...(sourceFilter ? { source: sourceFilter } : {}),
+    ...(search ? { search } : {}),
+    sort,
+  }
+
+  const { data: exceptions, isLoading, error } = useExceptions(
+    Object.keys(filters).length > 0 ? filters : { sort }
+  )
+
+  const hasFilters = !!(typeFilter || materialityFilter || sourceFilter || search)
+
+  const clearFilters = () => {
+    setSearch('')
+    setTypeFilter('')
+    setMaterialityFilter('')
+    setSourceFilter('')
+    setSort('exposure_desc')
+  }
 
   return (
     <div className="p-8">
@@ -68,17 +154,32 @@ export function Spotlight() {
       </div>
 
       {/* Filters */}
-      <div className="flex items-center gap-3 mb-5">
-        <div className="relative flex-1 max-w-sm">
+      <div className="flex flex-wrap items-center gap-3 mb-5">
+        {/* Search */}
+        <div className="relative min-w-[200px] flex-1 max-w-sm">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={14} />
           <input
             type="text"
-            placeholder="Search exceptions..."
+            placeholder="Search description, reference, entity..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full rounded-md border border-spot-slate/60 bg-white pl-9 pr-3 py-2 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-spot-blue/50"
           />
         </div>
+
+        {/* Exception type filter */}
+        <select
+          value={typeFilter}
+          onChange={(e) => setTypeFilter(e.target.value as ExceptionType | '')}
+          className="rounded-md border border-spot-slate/60 bg-white px-3 py-2 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-spot-blue/50"
+        >
+          <option value="">All Types</option>
+          {EXCEPTION_TYPE_OPTIONS.map((o) => (
+            <option key={o.value} value={o.value}>{o.label}</option>
+          ))}
+        </select>
+
+        {/* Materiality filter */}
         <select
           value={materialityFilter}
           onChange={(e) => setMaterialityFilter(e.target.value as Materiality | '')}
@@ -89,9 +190,44 @@ export function Spotlight() {
           <option value="MEDIUM">Medium</option>
           <option value="LOW">Low</option>
         </select>
+
+        {/* Source filter */}
+        <select
+          value={sourceFilter}
+          onChange={(e) => setSourceFilter(e.target.value as SourceSystem | '')}
+          className="rounded-md border border-spot-slate/60 bg-white px-3 py-2 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-spot-blue/50"
+        >
+          <option value="">All Sources</option>
+          {SOURCE_OPTIONS.map((o) => (
+            <option key={o.value} value={o.value}>{o.label}</option>
+          ))}
+        </select>
+
+        {/* Sort */}
+        <select
+          value={sort}
+          onChange={(e) => setSort(e.target.value as ExceptionSort)}
+          className="rounded-md border border-spot-slate/60 bg-white px-3 py-2 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-spot-blue/50"
+        >
+          {SORT_OPTIONS.map((o) => (
+            <option key={o.value} value={o.value}>{o.label}</option>
+          ))}
+        </select>
+
+        {/* Clear filters */}
+        {hasFilters && (
+          <button
+            onClick={clearFilters}
+            className="flex items-center gap-1 text-xs text-gray-500 hover:text-spot-navy"
+          >
+            <X size={12} />
+            Clear filters
+          </button>
+        )}
+
         {exceptions && (
-          <span className="text-sm text-gray-500">
-            {filtered?.length ?? 0} of {exceptions.length} exceptions
+          <span className="text-sm text-gray-500 ml-auto">
+            {exceptions.length} exception{exceptions.length !== 1 ? 's' : ''}
           </span>
         )}
       </div>
@@ -106,9 +242,14 @@ export function Spotlight() {
           <AlertTriangle className="mx-auto mb-2 text-red-500" size={20} />
           <p className="text-sm text-red-700">Failed to load exceptions. Is the backend running?</p>
         </div>
-      ) : !filtered || filtered.length === 0 ? (
+      ) : !exceptions || exceptions.length === 0 ? (
         <div className="rounded-lg border border-gray-200 bg-white p-12 text-center">
-          <p className="text-gray-500">No exceptions found.</p>
+          <p className="text-gray-500">No exceptions found matching your filters.</p>
+          {hasFilters && (
+            <button onClick={clearFilters} className="mt-2 text-sm text-spot-blue hover:underline">
+              Clear filters
+            </button>
+          )}
         </div>
       ) : (
         <div className="rounded-lg border border-gray-200 bg-white overflow-hidden">
@@ -124,7 +265,7 @@ export function Spotlight() {
               </tr>
             </thead>
             <tbody>
-              {filtered.map((item) => (
+              {exceptions.map((item) => (
                 <ExceptionRow key={item.id} item={item} />
               ))}
             </tbody>

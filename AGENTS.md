@@ -78,18 +78,18 @@ Key architectural principles (do not violate without documenting a decision):
 
 ---
 
-## Stack (once scaffolded)
+## Stack
 
 | Concern | Choice |
 |---|---|
-| Backend language | Python 3.12 |
+| Backend language | Python 3.11.2 (confirmed) |
 | API framework | FastAPI |
 | ORM / schema | SQLModel |
 | Database | SQLite |
 | Data processing | Pandas |
 | AI provider abstraction | LiteLLM |
-| AI model (target) | IBM Granite / watsonx.ai |
-| AI model (dev fallback) | OpenAI GPT-4o-mini |
+| AI model (V1 target — verified) | IBM Granite `ibm/granite-4-h-small` via watsonx.ai |
+| AI model (optional future fallback) | OpenAI GPT-4o-mini |
 | Frontend | React 18 + Vite + TypeScript |
 | UI components | shadcn/ui + Tailwind CSS |
 | State management | TanStack Query |
@@ -100,16 +100,47 @@ Key architectural principles (do not violate without documenting a decision):
 
 ---
 
+## IBM watsonx.ai / Granite Status
+
+Verified before Phase 3 begins:
+
+| Field | Value |
+|---|---|
+| Provider | IBM watsonx.ai Runtime |
+| Plan | Lite |
+| Region | Dallas / us-south |
+| Model ID | `ibm/granite-4-h-small` |
+| Prompt Lab tested | ✅ Yes |
+| Structured JSON output tested | ✅ Yes |
+| Reconciliation reasoning tested | ✅ Yes |
+| Status | **Verified intended V1 AI investigation model** |
+
+OpenAI GPT-4o-mini is an optional future fallback only. It is NOT the primary model.
+
+---
+
 ## Commands
 
-_To be filled in once the project is scaffolded._
+```bash
+# Delete old database (required when models change)
+Remove-Item spot.db
 
-Anticipated commands:
-- `uv run uvicorn backend.api.main:app --reload` — backend dev server
-- `pnpm dev` (from `frontend/`) — frontend dev server
-- `uv run pytest` — Python tests
-- `pnpm test` (from `frontend/`) — TypeScript tests
-- `uv run python backend/seed/generate_seed_data.py` — regenerate demo data
+# Backend dev server (PowerShell)
+py -m uv run uvicorn backend.api.main:app --reload --port 8000
+
+# Run all tests
+py -m uv run python -m pytest tests/ -q
+
+# Run a reconciliation (after backend starts)
+Invoke-RestMethod -Uri 'http://localhost:8000/api/v1/runs' -Method POST
+
+# Regenerate seed data
+py -m uv run python backend/seed/generate_seed_data.py
+
+# Frontend (run from frontend/)
+pnpm install
+pnpm dev
+```
 
 ---
 
@@ -146,10 +177,9 @@ The application should feel like modern enterprise accounting software powered b
 
 ## Code Style
 
-_To be filled in once source files are scaffolded._
-
-Anticipated conventions:
-- Python: `ruff` for linting + formatting, type hints on all function signatures
-- TypeScript: strict mode, ESLint + Prettier
-- No `any` types in TypeScript without a documented reason
-- All financial arithmetic in Python uses `Decimal`, not `float`
+- Python: type hints on all function signatures; `Decimal` for all financial arithmetic (never `float`)
+- TypeScript: strict mode; no `any` types without documented reason
+- Reconciliation engine passes live under `backend/core/reconciliation/passes/` — one file per pass
+- `ReconciliationResult` is the shared container returned by all passes; imported from `result.py`
+- Evidence bundle endpoint (`GET /exceptions/{id}/evidence`) is fully deterministic — no AI output
+- Phase 2 test count: **100 passed, 0 failed** (23 integration + 77 unit)
