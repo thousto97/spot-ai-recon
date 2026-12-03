@@ -1,7 +1,7 @@
 """
-Analytics routes — Phase 2.
+Analytics routes — Phase 2 / Phase 3.
 
-GET /api/v1/analytics/exceptions — exception type/materiality breakdown for Dashboard
+GET /api/v1/analytics/exceptions — exception type/materiality breakdown + Phase 3 investigation metrics
 """
 from __future__ import annotations
 
@@ -9,12 +9,12 @@ from decimal import Decimal
 from typing import Optional
 
 from fastapi import APIRouter, Depends
-from sqlmodel import Session, func, select
+from sqlmodel import Session, select
 
 from backend.api.schemas import ExceptionAnalyticsSchema, ExceptionTypeBreakdown
 from backend.db import get_session
 from backend.models import ReconciliationException, ReconciliationRun
-from backend.models.enums import ExceptionType, Materiality, RunStatus
+from backend.models.enums import ExceptionStatus, ExceptionType, RunStatus
 
 router = APIRouter(prefix="/analytics", tags=["analytics"])
 
@@ -94,6 +94,15 @@ def get_exception_analytics(
     total_exposure = sum(e.total_exposure for e in all_exceptions)
     high_materiality_count = mat_counts.get("HIGH", 0)
 
+    # Phase 3 — investigation status counts
+    investigated_count = sum(
+        1 for e in all_exceptions
+        if e.status not in (ExceptionStatus.NEW,)
+    )
+    ready_for_review_count = sum(1 for e in all_exceptions if e.status == ExceptionStatus.READY_FOR_REVIEW)
+    requires_review_count = sum(1 for e in all_exceptions if e.status == ExceptionStatus.REQUIRES_REVIEW)
+    escalated_count = sum(1 for e in all_exceptions if e.status == ExceptionStatus.ESCALATED)
+
     return ExceptionAnalyticsSchema(
         run_id=active_run.id,
         period=active_run.period,
@@ -102,4 +111,8 @@ def get_exception_analytics(
         high_materiality_count=high_materiality_count,
         by_type=by_type,
         by_materiality=mat_counts,
+        investigated_count=investigated_count,
+        ready_for_review_count=ready_for_review_count,
+        requires_review_count=requires_review_count,
+        escalated_count=escalated_count,
     )

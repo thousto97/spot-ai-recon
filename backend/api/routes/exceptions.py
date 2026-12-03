@@ -1,9 +1,11 @@
 """
-Exception (Spotlight) routes — Phase 2.
+Exception (Spotlight) routes — Phase 3.
 
-GET /api/v1/exceptions              — list exceptions with full filtering + sorting
-GET /api/v1/exceptions/{id}         — exception detail with related transactions
-GET /api/v1/exceptions/{id}/evidence — deterministic evidence bundle for Phase 3
+GET  /api/v1/exceptions              — list exceptions with full filtering + sorting
+GET  /api/v1/exceptions/{id}         — exception detail with related transactions
+GET  /api/v1/exceptions/{id}/evidence — deterministic evidence bundle
+POST /api/v1/exceptions/{id}/investigate — trigger AI investigation
+GET  /api/v1/exceptions/{id}/investigation — return existing investigation result
 """
 from __future__ import annotations
 
@@ -19,10 +21,11 @@ from backend.api.schemas import (
     EvidenceBundleSchema,
     ExceptionDetailSchema,
     ExceptionListItemSchema,
+    InvestigationResultSchema,
     TransactionSchema,
 )
 from backend.db import get_session
-from backend.models import ReconciliationException, ReconciliationRun, Transaction
+from backend.models import InvestigationResult, ReconciliationException, ReconciliationRun, Transaction
 from backend.models.enums import ExceptionStatus, ExceptionType, Materiality, RunStatus, SourceSystem
 
 router = APIRouter(prefix="/exceptions", tags=["exceptions"])
@@ -257,6 +260,35 @@ def get_exception(
 
     facts_dict = json.loads(exc.deterministic_facts) if exc.deterministic_facts else {}
 
+    # Load investigation if present (Phase 3)
+    from sqlmodel import select as _select
+    investigation_record = session.exec(
+        _select(InvestigationResult).where(InvestigationResult.exception_id == exception_id)
+    ).first()
+
+    investigation_schema: Optional[InvestigationResultSchema] = None
+    if investigation_record is not None:
+        investigation_schema = InvestigationResultSchema(
+            id=investigation_record.id,
+            exception_id=investigation_record.exception_id,
+            provider=investigation_record.provider,
+            model_id=investigation_record.model_id,
+            prompt_version=investigation_record.prompt_version,
+            root_cause=investigation_record.root_cause,
+            confidence=investigation_record.confidence,
+            summary=investigation_record.summary,
+            explanation=investigation_record.explanation,
+            recommended_action=investigation_record.recommended_action,
+            proposed_accounting_treatment=investigation_record.proposed_accounting_treatment,
+            evidence_ids_used=json.loads(investigation_record.evidence_ids_used),
+            insufficient_evidence=investigation_record.insufficient_evidence,
+            requires_human_review=investigation_record.requires_human_review,
+            math_validated=investigation_record.math_validated,
+            math_validation_notes=investigation_record.math_validation_notes,
+            is_mock=investigation_record.is_mock,
+            investigated_at=investigation_record.investigated_at,
+        )
+
     return ExceptionDetailSchema(
         id=exc.id,
         run_id=exc.run_id,
@@ -270,6 +302,68 @@ def get_exception(
         deterministic_facts=facts_dict,
         transactions=[_txn_to_schema(t) for t in primary_txns],
         related_transactions=[_txn_to_schema(t) for t in related_txns],
+        investigation=investigation_schema,
+    )
+
+
+@router.post("/{exception_id}/investigate", response_model=InvestigationResultSchema)
+def investigate_exception(
+    exception_id: str,
+    force: bool = Query(default=False, description="Re-run investigation even if one already exists"),
+    session: Session = Depends(get_session),
+) -> InvestigationResultSchema:
+    """
+    Trigger AI investigation of a reconciliation exception.
+
+    Returns the existing investigation if one is already present, unless force=True.
+    Uses the AI provider configured in SPOT_AI_PROVIDER (default: mock).
+    """
+    from backend.api.services.investigation_service import investigate_exception as _investigate
+    result_dict = _investigate(exception_id=exception_id, session=session, force=force)
+    return InvestigationResultSchema(**result_dict)
+
+
+@router.get("/{exception_id}/investigation", response_model=InvestigationResultSchema)
+def get_investigation(
+    exception_id: str, session: Session = Depends(get_session)
+) -> InvestigationResultSchema:
+    """
+    Return the existing AI investigation result for an exception.
+
+    Returns 404 if no investigation has been run yet.
+    """
+    exc = session.get(ReconciliationException, exception_id)
+    if exc is None:
+        raise HTTPException(status_code=404, detail="Exception not found")
+
+    investigation_record = session.exec(
+        select(InvestigationResult).where(InvestigationResult.exception_id == exception_id)
+    ).first()
+    if investigation_record is None:
+        raise HTTPException(
+            status_code=404,
+            detail="No investigation found for this exception. POST to /investigate first.",
+        )
+
+    return InvestigationResultSchema(
+        id=investigation_record.id,
+        exception_id=investigation_record.exception_id,
+        provider=investigation_record.provider,
+        model_id=investigation_record.model_id,
+        prompt_version=investigation_record.prompt_version,
+        root_cause=investigation_record.root_cause,
+        confidence=investigation_record.confidence,
+        summary=investigation_record.summary,
+        explanation=investigation_record.explanation,
+        recommended_action=investigation_record.recommended_action,
+        proposed_accounting_treatment=investigation_record.proposed_accounting_treatment,
+        evidence_ids_used=json.loads(investigation_record.evidence_ids_used),
+        insufficient_evidence=investigation_record.insufficient_evidence,
+        requires_human_review=investigation_record.requires_human_review,
+        math_validated=investigation_record.math_validated,
+        math_validation_notes=investigation_record.math_validation_notes,
+        is_mock=investigation_record.is_mock,
+        investigated_at=investigation_record.investigated_at,
     )
 
 

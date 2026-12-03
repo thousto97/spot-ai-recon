@@ -13,6 +13,9 @@ from backend.api.routes import analytics, data, exceptions, reconciliation
 from backend.config import settings
 from backend.db import create_db_and_tables
 
+# Import all models so SQLModel.metadata is fully populated before create_all
+import backend.models  # noqa: F401 — registers InvestigationResult and all Phase 1/2 tables
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:

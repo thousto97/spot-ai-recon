@@ -164,14 +164,21 @@ export function Dashboard() {
           sub="Across all unresolved exceptions"
         />
         <MetricCard
-          label="AI Investigations"
-          value="—"
-          sub="Available in Phase 3"
+          label="Investigated by Spot"
+          value={(analytics?.investigated_count ?? 0).toLocaleString()}
+          sub={
+            analytics?.investigated_count
+              ? `${analytics.ready_for_review_count} ready · ${analytics.requires_review_count} needs review · ${analytics.escalated_count} escalated`
+              : 'Open an exception and click Investigate with Spot'
+          }
+          accent={!!analytics?.investigated_count}
+          onClick={analytics?.investigated_count ? () => navigate('/spotlight?status=READY_FOR_REVIEW') : undefined}
         />
         <MetricCard
-          label="Exceptions Resolved"
-          value="0"
-          sub="Pending accountant review"
+          label="Escalated"
+          value={(analytics?.escalated_count ?? 0).toLocaleString()}
+          sub="Low confidence or insufficient evidence"
+          onClick={analytics?.escalated_count ? () => navigate('/spotlight?status=ESCALATED') : undefined}
         />
       </div>
 

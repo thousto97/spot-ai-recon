@@ -11,6 +11,10 @@ dependencies = [
     "python-multipart>=0.0.9",
     "pydantic-settings>=2.4.0",
     "httpx>=0.27.0",
+    # IBM watsonx.ai is called directly via its REST API using httpx.
+    # The ibm-watsonx-ai SDK is NOT added as a dependency because it requires
+    # httpx<0.29 which conflicts with our httpx>=0.27 requirement.
+    # Direct REST approach: IAM token exchange + watsonx /ml/v1/text/chat endpoint.
 ]
 
 [project.optional-dependencies]

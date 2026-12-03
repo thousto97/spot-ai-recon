@@ -1,11 +1,9 @@
 """
-Pydantic response schemas for Phase 2 API.
+Pydantic response schemas for the Spot API.
 
-Extends Phase 1 schemas with:
-  - related_transaction_ids and deterministic_facts on exceptions
-  - EvidenceBundleSchema for GET /exceptions/{id}/evidence
-  - ExceptionAnalyticsSchema for GET /analytics/exceptions
-  - Full filtering/sorting query params (documented here, applied in routes)
+Phase 1: Runs, matches, transactions.
+Phase 2: Exceptions (Spotlight), evidence bundles, analytics.
+Phase 3: InvestigationResult, updated ExceptionDetailSchema.
 """
 from __future__ import annotations
 
@@ -20,6 +18,7 @@ from backend.models.enums import (
     ExceptionType,
     Materiality,
     MatchType,
+    RootCause,
     RunStatus,
     SourceSystem,
 )
@@ -104,6 +103,8 @@ class ExceptionDetailSchema(BaseModel):
     deterministic_facts: dict[str, Any]
     transactions: list[TransactionSchema]            # primary cluster
     related_transactions: list[TransactionSchema]    # supporting evidence
+    # Phase 3 addition
+    investigation: Optional["InvestigationResultSchema"] = None
 
 
 # ---------------------------------------------------------------------------
@@ -148,6 +149,31 @@ class EvidenceBundleSchema(BaseModel):
 
 
 # ---------------------------------------------------------------------------
+# Phase 3 — Investigation
+# ---------------------------------------------------------------------------
+
+class InvestigationResultSchema(BaseModel):
+    id: str
+    exception_id: str
+    provider: str
+    model_id: str
+    prompt_version: str
+    root_cause: RootCause
+    confidence: float
+    summary: str
+    explanation: str
+    recommended_action: str
+    proposed_accounting_treatment: Optional[str]
+    evidence_ids_used: list[str]
+    insufficient_evidence: bool
+    requires_human_review: bool
+    math_validated: bool
+    math_validation_notes: Optional[str]
+    is_mock: bool
+    investigated_at: datetime
+
+
+# ---------------------------------------------------------------------------
 # Analytics — GET /analytics/exceptions
 # ---------------------------------------------------------------------------
 
@@ -167,3 +193,8 @@ class ExceptionAnalyticsSchema(BaseModel):
     high_materiality_count: int
     by_type: list[ExceptionTypeBreakdown]
     by_materiality: dict[str, int]  # LOW/MEDIUM/HIGH → count
+    # Phase 3 investigation metrics (counts from persisted status)
+    investigated_count: int = 0       # exceptions that have been AI-investigated
+    ready_for_review_count: int = 0   # READY_FOR_REVIEW status
+    requires_review_count: int = 0    # REQUIRES_REVIEW status
+    escalated_count: int = 0          # ESCALATED status

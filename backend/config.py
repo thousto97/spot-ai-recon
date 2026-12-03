@@ -4,6 +4,7 @@ Application configuration loaded from environment variables / .env file.
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import Optional
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -32,6 +33,16 @@ class Settings(BaseSettings):
     # Data paths
     data_dir: str = "data/demo"
     ground_truth_path: str = "data/demo/ground_truth.json"
+
+    # Phase 3 — IBM watsonx.ai / AI Investigation
+    watsonx_api_key: Optional[str] = None
+    watsonx_project_id: Optional[str] = None
+    watsonx_url: str = "https://us-south.ml.cloud.ibm.com"
+    spot_ai_provider: str = "mock"  # "watsonx" or "mock"
+    watsonx_model_id: str = "ibm/granite-4-h-small"
+    watsonx_iam_url: str = "https://iam.cloud.ibm.com/identity/token"
+    investigation_max_tokens: int = 800
+    investigation_prompt_version: str = "spot-investigation-v1"
 
 
 settings = Settings()

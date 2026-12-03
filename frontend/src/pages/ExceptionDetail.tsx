@@ -1,7 +1,8 @@
 import { useParams, useNavigate } from 'react-router-dom'
-import { useException, useEvidenceBundle } from '@/api/queries'
+import { useException, useEvidenceBundle, useInvestigate } from '@/api/queries'
 import { MaterialityBadge } from '@/components/MaterialityBadge'
 import { StatusBadge } from '@/components/StatusBadge'
+import { SpotFindingPanel } from '@/components/SpotFinding'
 import {
   formatCurrency,
   formatDate,
@@ -9,7 +10,7 @@ import {
   SOURCE_LABELS,
   EXCEPTION_LABELS,
 } from '@/lib/utils'
-import { ArrowLeft, Loader2, AlertTriangle, CheckCircle2, Sparkles, FileSearch } from 'lucide-react'
+import { ArrowLeft, Loader2, AlertTriangle, CheckCircle2, FileSearch } from 'lucide-react'
 import type { Transaction } from '@/types/api'
 
 // ─── small helpers ────────────────────────────────────────────────────────────
@@ -71,6 +72,9 @@ export function ExceptionDetail() {
   const { data: exc, isLoading, error } = useException(id ?? '')
   const { data: evidence, isLoading: evidenceLoading } = useEvidenceBundle(id ?? '')
 
+  // Investigation mutation — only fires on explicit user click
+  const investigate = useInvestigate(id ?? '')
+
   if (isLoading) {
     return (
       <div className="flex h-full items-center justify-center">
@@ -95,6 +99,10 @@ export function ExceptionDetail() {
 
   const hasEvidence = !evidenceLoading && !!evidence
   const hasRelated = exc.related_transactions.length > 0
+
+  // The investigation result comes either from the detail response (already investigated)
+  // or from the mutation result (just investigated in this session)
+  const investigationResult = investigate.data ?? exc.investigation ?? null
 
   return (
     <div className="p-8 max-w-4xl space-y-6">
@@ -235,21 +243,15 @@ export function ExceptionDetail() {
         )}
       </div>
 
-      {/* ── AI Investigation placeholder ── */}
-      <div className="rounded-lg border border-spot-blue/30 bg-spot-blue/5 p-5">
-        <div className="flex items-center gap-2 mb-2">
-          <Sparkles size={15} className="text-spot-blue" />
-          <h2 className="text-sm font-semibold text-spot-navy">Spot's AI Finding</h2>
-          <span className="ml-auto rounded-full bg-spot-blue/10 px-2 py-0.5 text-xs text-spot-navy font-medium">
-            Phase 3
-          </span>
-        </div>
-        <p className="text-sm text-gray-500">
-          AI investigation is available in Phase 3. Spot's Granite model will analyze
-          the evidence bundle above and produce a probable root cause, confidence score, and
-          recommended accounting action for accountant review.
-        </p>
-      </div>
+      {/* ── Spot's AI Finding (Phase 3) ── */}
+      <SpotFindingPanel
+        exceptionId={exc.id}
+        existingResult={investigationResult}
+        onInvestigate={() => investigate.mutate({ force: !!investigationResult })}
+        isLoading={investigate.isPending}
+        error={investigate.error}
+        allTransactions={[...exc.transactions, ...exc.related_transactions]}
+      />
 
       {/* ── Source Transactions ── */}
       <TransactionTable

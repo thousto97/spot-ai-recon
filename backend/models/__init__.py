@@ -8,11 +8,13 @@ from backend.models.enums import (
     Materiality,
     ResolutionAction,
     RiskLevel,
+    RootCause,
     RunStatus,
     SourceSystem,
 )
 from backend.models.exception import ReconciliationException
 from backend.models.ingestion import IngestionSummary
+from backend.models.investigation import InvestigationResult
 from backend.models.match import Match
 from backend.models.run import ReconciliationRun
 from backend.models.transaction import Transaction
@@ -23,6 +25,7 @@ __all__ = [
     "Match",
     "ReconciliationException",
     "IngestionSummary",
+    "InvestigationResult",
     "SourceSystem",
     "RunStatus",
     "MatchType",
@@ -31,4 +34,5 @@ __all__ = [
     "Materiality",
     "RiskLevel",
     "ResolutionAction",
+    "RootCause",
 ]

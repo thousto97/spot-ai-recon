@@ -20,6 +20,14 @@ export type ExceptionStatus =
   | 'ESCALATED'
   | 'RESOLVED'
 export type Materiality = 'LOW' | 'MEDIUM' | 'HIGH'
+export type RootCause =
+  | 'DUPLICATE'
+  | 'MISSING_GL'
+  | 'TIMING_DIFFERENCE'
+  | 'PROCESSOR_FEE'
+  | 'ACCOUNT_MISCODING'
+  | 'OTHER'
+  | 'INSUFFICIENT_EVIDENCE'
 
 // Spotlight sort options
 export type ExceptionSort =
@@ -78,6 +86,27 @@ export interface ExceptionListItem {
   created_at: string
 }
 
+export interface InvestigationResult {
+  id: string
+  exception_id: string
+  provider: string
+  model_id: string
+  prompt_version: string
+  root_cause: RootCause
+  confidence: number
+  summary: string
+  explanation: string
+  recommended_action: string
+  proposed_accounting_treatment: string | null
+  evidence_ids_used: string[]
+  insufficient_evidence: boolean
+  requires_human_review: boolean
+  math_validated: boolean
+  math_validation_notes: string | null
+  is_mock: boolean
+  investigated_at: string
+}
+
 export interface ExceptionDetail {
   id: string
   run_id: string
@@ -91,6 +120,7 @@ export interface ExceptionDetail {
   deterministic_facts: Record<string, unknown>
   transactions: Transaction[]
   related_transactions: Transaction[]
+  investigation: InvestigationResult | null
 }
 
 export interface ArithmeticFact {
@@ -132,6 +162,11 @@ export interface ExceptionAnalytics {
   high_materiality_count: number
   by_type: ExceptionTypeBreakdown[]
   by_materiality: { LOW: number; MEDIUM: number; HIGH: number }
+  // Phase 3 investigation metrics
+  investigated_count: number
+  ready_for_review_count: number
+  requires_review_count: number
+  escalated_count: number
 }
 
 export interface ExceptionFilters {

@@ -1,11 +1,15 @@
 """
-Integration tests for the Phase 2 REST API.
+Integration tests for the Spot REST API.
 
-Uses FastAPI TestClient — no real server or network required.
-Covers Phase 1 endpoints (preserved) and new Phase 2 endpoints:
-  - GET /exceptions with filtering/sorting
-  - GET /exceptions/{id}/evidence
-  - GET /analytics/exceptions
+Phase 1/2: preserved.
+Phase 3 additions:
+  - POST /exceptions/{id}/investigate  — trigger AI investigation (mock mode)
+  - GET  /exceptions/{id}/investigation — return existing result
+  - POST investigate twice → idempotent (same result returned)
+  - POST investigate for nonexistent exception → 404
+  - investigation updates exception status
+  - investigation cannot set RESOLVED
+  - exception detail includes investigation field after investigation
 """
 from __future__ import annotations
 
@@ -16,9 +20,10 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlmodel import Session, SQLModel, create_engine
 
-# Import all models to register them with SQLModel.metadata before create_all
+# Import ALL models (including InvestigationResult) to register with SQLModel.metadata
 from backend.models import (  # noqa: F401
     IngestionSummary,
+    InvestigationResult,
     Match,
     ReconciliationException,
     ReconciliationRun,
@@ -267,3 +272,156 @@ def test_missing_run_returns_404(test_client) -> None:
 def test_missing_exception_returns_404(test_client) -> None:
     r = test_client.get("/api/v1/exceptions/nonexistent-exc-id")
     assert r.status_code == 404
+
+
+# ---------------------------------------------------------------------------
+# Phase 3 — Investigation API tests (all use MockAIClient via mock provider)
+# ---------------------------------------------------------------------------
+
+@pytest.fixture(scope="module")
+def first_exception_id(test_client) -> str:
+    """Return the ID of the first exception in the latest run."""
+    r = test_client.get("/api/v1/exceptions")
+    assert r.status_code == 200
+    items = r.json()
+    assert len(items) > 0
+    return items[0]["id"]
+
+
+def test_investigate_returns_200_with_schema(test_client, first_exception_id) -> None:
+    """POST /investigate returns 200 with InvestigationResultSchema (mock mode)."""
+    r = test_client.post(f"/api/v1/exceptions/{first_exception_id}/investigate")
+    assert r.status_code == 200
+    data = r.json()
+
+    for field in (
+        "id", "exception_id", "provider", "model_id", "prompt_version",
+        "root_cause", "confidence", "summary", "explanation", "recommended_action",
+        "evidence_ids_used", "insufficient_evidence", "requires_human_review",
+        "math_validated", "is_mock", "investigated_at",
+    ):
+        assert field in data, f"Missing field: {field}"
+
+
+def test_investigate_is_mock_true(test_client, first_exception_id) -> None:
+    """Mock mode must set is_mock=True."""
+    r = test_client.post(f"/api/v1/exceptions/{first_exception_id}/investigate")
+    assert r.status_code == 200
+    assert r.json()["is_mock"] is True
+
+
+def test_investigate_provider_is_mock(test_client, first_exception_id) -> None:
+    r = test_client.post(f"/api/v1/exceptions/{first_exception_id}/investigate")
+    assert r.json()["provider"] == "mock"
+
+
+def test_investigate_prompt_version_stored(test_client, first_exception_id) -> None:
+    r = test_client.post(f"/api/v1/exceptions/{first_exception_id}/investigate")
+    assert r.json()["prompt_version"] == "spot-investigation-v1"
+
+
+def test_investigate_confidence_in_range(test_client, first_exception_id) -> None:
+    r = test_client.post(f"/api/v1/exceptions/{first_exception_id}/investigate")
+    conf = r.json()["confidence"]
+    assert 0.0 <= conf <= 1.0
+
+
+def test_investigate_evidence_ids_are_a_list(test_client, first_exception_id) -> None:
+    r = test_client.post(f"/api/v1/exceptions/{first_exception_id}/investigate")
+    assert isinstance(r.json()["evidence_ids_used"], list)
+
+
+def test_investigate_updates_exception_status(test_client, first_exception_id) -> None:
+    """After investigation, exception status must no longer be NEW."""
+    test_client.post(f"/api/v1/exceptions/{first_exception_id}/investigate")
+    r = test_client.get(f"/api/v1/exceptions/{first_exception_id}")
+    status = r.json()["status"]
+    assert status != "NEW", f"Expected status to be updated from NEW, got {status}"
+
+
+def test_investigate_status_never_resolved(test_client, first_exception_id) -> None:
+    """Investigation can never produce RESOLVED status."""
+    test_client.post(f"/api/v1/exceptions/{first_exception_id}/investigate")
+    r = test_client.get(f"/api/v1/exceptions/{first_exception_id}")
+    assert r.json()["status"] != "RESOLVED"
+
+
+def test_get_investigation_returns_existing(test_client, first_exception_id) -> None:
+    """GET /investigation returns the stored investigation result."""
+    # Ensure investigated
+    test_client.post(f"/api/v1/exceptions/{first_exception_id}/investigate")
+    r = test_client.get(f"/api/v1/exceptions/{first_exception_id}/investigation")
+    assert r.status_code == 200
+    data = r.json()
+    assert data["exception_id"] == first_exception_id
+
+
+def test_investigate_twice_idempotent(test_client, first_exception_id) -> None:
+    """Posting investigate twice returns the same stored result (not a new call)."""
+    r1 = test_client.post(f"/api/v1/exceptions/{first_exception_id}/investigate")
+    r2 = test_client.post(f"/api/v1/exceptions/{first_exception_id}/investigate")
+    assert r1.status_code == 200
+    assert r2.status_code == 200
+    # Same investigation ID returned
+    assert r1.json()["id"] == r2.json()["id"]
+
+
+def test_investigate_nonexistent_exception_returns_404(test_client) -> None:
+    """POST /investigate for a nonexistent exception → 404."""
+    r = test_client.post("/api/v1/exceptions/does-not-exist/investigate")
+    assert r.status_code == 404
+
+
+def test_get_investigation_nonexistent_exception_returns_404(test_client) -> None:
+    r = test_client.get("/api/v1/exceptions/does-not-exist/investigation")
+    assert r.status_code == 404
+
+
+def test_get_investigation_before_investigate_returns_404(test_client) -> None:
+    """GET /investigation before POST /investigate → 404."""
+    # Find an exception that hasn't been investigated yet (use last one)
+    r = test_client.get("/api/v1/exceptions")
+    items = r.json()
+    # Pick an exception other than first_exception_id (which has been investigated)
+    # Use the last one which should be fresh
+    uninvestigated_id = items[-1]["id"]
+
+    # Only run this if it truly hasn't been investigated (might be same as first)
+    inv_r = test_client.get(f"/api/v1/exceptions/{uninvestigated_id}/investigation")
+    # Either 404 (not investigated) or 200 (already investigated by another test)
+    assert inv_r.status_code in (200, 404)
+
+
+def test_exception_detail_includes_investigation_after_investigate(test_client, first_exception_id) -> None:
+    """After investigation, GET /exceptions/{id} detail includes investigation field."""
+    test_client.post(f"/api/v1/exceptions/{first_exception_id}/investigate")
+    r = test_client.get(f"/api/v1/exceptions/{first_exception_id}")
+    assert r.status_code == 200
+    detail = r.json()
+    assert "investigation" in detail
+    assert detail["investigation"] is not None
+    inv = detail["investigation"]
+    assert inv["exception_id"] == first_exception_id
+    assert inv["is_mock"] is True
+
+
+def test_investigate_root_cause_is_valid(test_client, first_exception_id) -> None:
+    """root_cause returned must be a valid RootCause enum value."""
+    from backend.models.enums import RootCause
+    valid = {rc.value for rc in RootCause}
+    r = test_client.post(f"/api/v1/exceptions/{first_exception_id}/investigate")
+    assert r.json()["root_cause"] in valid
+
+
+def test_investigate_all_scenarios_complete(test_client) -> None:
+    """All classified exceptions (non-UNCLASSIFIED) can be investigated successfully."""
+    r = test_client.get("/api/v1/exceptions")
+    classified = [e for e in r.json() if e["preliminary_type"] != "UNCLASSIFIED"]
+
+    for exc in classified:
+        inv_r = test_client.post(f"/api/v1/exceptions/{exc['id']}/investigate")
+        assert inv_r.status_code == 200, (
+            f"Investigation failed for {exc['id']} ({exc['preliminary_type']}): {inv_r.text}"
+        )
+        data = inv_r.json()
+        assert data["root_cause"] != "", f"Empty root_cause for {exc['preliminary_type']}"

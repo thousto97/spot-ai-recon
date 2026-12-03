@@ -7,6 +7,7 @@ import type {
   ExceptionAnalytics,
   ExceptionFilters,
   IngestionSource,
+  InvestigationResult,
 } from '@/types/api'
 
 const BASE = '/api/v1'
@@ -81,6 +82,23 @@ export function useEvidenceBundle(id: string) {
     queryKey: ['evidence', id],
     queryFn: () => fetchJson(`${BASE}/exceptions/${id}/evidence`),
     enabled: !!id,
+  })
+}
+
+// ---- Investigation ----
+
+export function useInvestigate(exceptionId: string) {
+  const qc = useQueryClient()
+  return useMutation<InvestigationResult, Error, { force?: boolean } | undefined>({
+    mutationFn: (vars) => {
+      const qs = vars?.force ? '?force=true' : ''
+      return postJson(`${BASE}/exceptions/${exceptionId}/investigate${qs}`)
+    },
+    onSuccess: () => {
+      // Refresh the exception detail (which now includes investigation) and status badge in list
+      void qc.invalidateQueries({ queryKey: ['exception', exceptionId] })
+      void qc.invalidateQueries({ queryKey: ['exceptions'] })
+    },
   })
 }
 

@@ -41,7 +41,7 @@ Seed data is generated deterministically (random seed 42) and stored in `data/de
 |---|---|---|
 | Phase 1 | Working Data Pipeline | ✅ Complete |
 | Phase 2 | Full Reconciliation Engine | ✅ Complete |
-| Phase 3 | Spot AI Investigation Layer | Not started |
+| Phase 3 | Spot AI Investigation Layer | ✅ Complete |
 | Phase 4 | Human-in-the-Loop + Audit Trail | Not started |
 | Phase 5 | Demo Polish | Not started |
 
@@ -89,9 +89,11 @@ The API is now available at `http://localhost:8000`.
 | `POST` | `/api/v1/runs` | Ingest data and run full reconciliation |
 | `GET` | `/api/v1/runs/latest` | Latest run summary |
 | `GET` | `/api/v1/exceptions` | Exception list — full filtering/sorting support |
-| `GET` | `/api/v1/exceptions/{id}` | Exception detail with related evidence |
+| `GET` | `/api/v1/exceptions/{id}` | Exception detail with related evidence + investigation |
 | `GET` | `/api/v1/exceptions/{id}/evidence` | Deterministic evidence bundle for AI investigation |
-| `GET` | `/api/v1/analytics/exceptions` | Exception type/materiality breakdown |
+| `POST` | `/api/v1/exceptions/{id}/investigate` | Trigger Spot AI investigation (user-triggered only) |
+| `GET` | `/api/v1/exceptions/{id}/investigation` | Return existing investigation result |
+| `GET` | `/api/v1/analytics/exceptions` | Exception type/materiality/investigation breakdown |
 | `GET` | `/api/v1/data/sources` | Source system ingestion summary |
 
 **Interactive docs:** `http://localhost:8000/docs`
@@ -124,7 +126,7 @@ The frontend will be available at `http://localhost:5173`. It connects to the ba
 py -m uv run python -m pytest tests/ -q
 ```
 
-Expected: **100 passed, 0 failed** across unit and integration tests.
+Expected: **211 passed, 0 failed** across unit and integration tests.
 
 **Test coverage:**
 - `tests/unit/test_seed_data.py` — 7 tests: seed generation correctness and determinism
@@ -132,8 +134,13 @@ Expected: **100 passed, 0 failed** across unit and integration tests.
 - `tests/unit/test_materiality.py` — 10 tests: materiality threshold classification
 - `tests/unit/test_reconciliation_passes.py` — 11 tests: exact-match engine + planted scenario verification
 - `tests/unit/test_phase2_passes.py` — 24 tests: individual pass unit tests (tolerance, fee, duplicate, missing, timing, residual)
-- `tests/unit/test_phase2_scenarios.py` — 15 tests: all five scenario acceptance tests + false-positive guards
-- `tests/integration/test_api.py` — 23 tests: full API round-trip including Phase 2 filtering, evidence bundle, analytics
+- `tests/unit/test_phase2_scenarios.py` — 20 tests: all five scenario acceptance tests + AMBIGUOUS/UNCLASSIFIED semantics
+- `tests/unit/test_phase3_evidence_builder.py` — 17 tests: evidence builder (ground truth exclusion, truncation, field presence)
+- `tests/unit/test_phase3_validator.py` — 29 tests: schema validation, evidence ID validation, math validation
+- `tests/unit/test_phase3_workflow.py` — 12 tests: confidence/materiality/escalation rules
+- `tests/unit/test_phase3_mock_client.py` — 8 tests: mock client determinism, is_mock flag, per-type responses
+- `tests/unit/test_phase3_persistence.py` — 12 tests: model/prompt/timestamp/mock persistence
+- `tests/integration/test_api.py` — 41 tests: full API round-trip including Phase 3 investigate endpoint
 
 ---
 
@@ -195,7 +202,7 @@ recon-ai/
 - All decisions create an append-only audit trail
 - Spot never auto-posts journal entries
 
-**AI model (Phase 3):** IBM Granite `ibm/granite-4-h-small` via watsonx.ai — verified and ready. Fallback: OpenAI GPT-4o-mini (optional only). Provider abstraction via LiteLLM.
+**AI model (Phase 3 — live):** IBM Granite `ibm/granite-4-h-small` via watsonx.ai REST API (direct httpx — no SDK dependency conflict). `SPOT_AI_PROVIDER=watsonx` to enable; `mock` for development.
 
 For the full architecture, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
