@@ -4,6 +4,13 @@ and persistence for a single run.
 
 This module contains the I/O that the reconciliation engine itself
 deliberately excludes.
+
+Phase 4 correction: appends SYSTEM audit events for exception creation so that
+the per-exception audit trail can represent the full lifecycle:
+
+  SYSTEM → exception detected / classified
+  SPOT_AI → investigation completed  (via investigation_service.py)
+  HUMAN → decision made              (via resolution_service.py)
 """
 from __future__ import annotations
 
@@ -14,6 +21,7 @@ from datetime import datetime
 from sqlmodel import Session, select
 
 from backend.config import settings
+from backend.core.audit import ACTOR_SYSTEM, append_event
 from backend.core.ingestion import APIngester, BankIngester, GLIngester, ProcessorIngester
 from backend.core.reconciliation import reconcile
 from backend.models import (
@@ -25,6 +33,7 @@ from backend.models import (
     SourceSystem,
     Transaction,
 )
+from backend.models.enums import AuditEventType, ExceptionType
 
 
 SOURCE_FILES = {
@@ -125,12 +134,38 @@ def run_full_pipeline(session: Session, period: str = "2026-11") -> Reconciliati
             session.add(match)
 
     # ------------------------------------------------------------------
-    # Step 4: Persist exceptions
+    # Step 4: Persist exceptions + append SYSTEM audit events
     # ------------------------------------------------------------------
+    _type_labels = {
+        ExceptionType.PROCESSOR_FEE: "Processor Fee",
+        ExceptionType.DUPLICATE: "Duplicate Transaction",
+        ExceptionType.MISSING_GL: "Missing GL Entry",
+        ExceptionType.TIMING_DIFFERENCE: "Timing Difference",
+        ExceptionType.AMBIGUOUS: "Ambiguous / Miscoded",
+        ExceptionType.UNCLASSIFIED: "Unclassified",
+    }
+    new_exceptions: list[ReconciliationException] = []
     for exc in recon_result.exceptions:
         existing = session.get(ReconciliationException, exc.id)
         if existing is None:
             session.add(exc)
+            new_exceptions.append(exc)
+
+    # Flush so IDs are available, then append per-exception SYSTEM events
+    session.flush()
+    for exc in new_exceptions:
+        label = _type_labels.get(exc.preliminary_type, exc.preliminary_type.value)
+        append_event(
+            session=session,
+            event_type=AuditEventType.EXCEPTION_CREATED,
+            actor=ACTOR_SYSTEM,
+            summary=(
+                f"Exception detected and classified by deterministic reconciliation engine: "
+                f"{label} · exposure ${float(exc.total_exposure):,.2f} · {exc.materiality.value} materiality."
+            ),
+            exception_id=exc.id,
+            new_status=exc.status,
+        )
 
     # ------------------------------------------------------------------
     # Step 5: Update run summary
@@ -141,6 +176,33 @@ def run_full_pipeline(session: Session, period: str = "2026-11") -> Reconciliati
     run.status = RunStatus.COMPLETE
     run.completed_at = datetime.utcnow()
     session.add(run)
+    session.flush()
+
+    # Append a single SYSTEM RUN_COMPLETED audit event (not per-exception noise)
+    recon_pct = (
+        round(recon_result.matched_count / len(all_transactions) * 100, 1)
+        if all_transactions else 0.0
+    )
+    append_event(
+        session=session,
+        event_type=AuditEventType.RUN_COMPLETED,
+        actor=ACTOR_SYSTEM,
+        summary=(
+            f"{period} reconciliation completed: "
+            f"{recon_result.matched_count:,} of {len(all_transactions):,} transactions "
+            f"auto-reconciled ({recon_pct}%). "
+            f"{recon_result.unresolved_count:,} exceptions require review."
+        ),
+        metadata={
+            "period": period,
+            "total_transactions": len(all_transactions),
+            "matched_count": recon_result.matched_count,
+            "unresolved_count": recon_result.unresolved_count,
+            "reconciliation_pct": recon_pct,
+            "new_exceptions": len(new_exceptions),
+        },
+    )
+
     session.commit()
     session.refresh(run)
 

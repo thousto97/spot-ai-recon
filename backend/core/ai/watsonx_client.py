@@ -18,7 +18,7 @@ from typing import Optional
 import httpx
 
 from backend.core.ai.client import AIClientError, AIInvestigationClient
-from backend.core.ai.prompts import SPOT_INVESTIGATION_V1
+from backend.core.ai.prompts import ACTIVE_INVESTIGATION_PROMPT
 
 logger = logging.getLogger(__name__)
 
@@ -135,7 +135,7 @@ class WatsonxGraniteClient(AIInvestigationClient):
             "model_id": self._model_id,
             "project_id": self._project_id,
             "messages": [
-                {"role": "system", "content": SPOT_INVESTIGATION_V1},
+                {"role": "system", "content": ACTIVE_INVESTIGATION_PROMPT},
                 {"role": "user", "content": user_content},
             ],
             "parameters": {

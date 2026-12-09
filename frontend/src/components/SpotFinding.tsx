@@ -381,6 +381,12 @@ interface SpotFindingPanelProps {
   error: Error | null
   /** All transactions available for the evidence trail lookup */
   allTransactions?: Transaction[]
+  /**
+   * When false (default), the standalone "Investigate with Spot" placeholder
+   * button is suppressed. The ExceptionDetail Next Step panel replaces it.
+   * Set to true only where no external CTA exists.
+   */
+  showPlaceholder?: boolean
 }
 
 export function SpotFindingPanel({
@@ -389,6 +395,7 @@ export function SpotFindingPanel({
   isLoading,
   error,
   allTransactions = [],
+  showPlaceholder = false,
 }: SpotFindingPanelProps) {
   if (isLoading) {
     return <InvestigatingState />
@@ -423,6 +430,12 @@ export function SpotFindingPanel({
         </div>
       </div>
     )
+  }
+
+  // No investigation result, no loading, no error.
+  // Only render the standalone placeholder if explicitly requested.
+  if (!showPlaceholder) {
+    return null
   }
 
   return (

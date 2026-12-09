@@ -14,6 +14,23 @@ export function formatCurrency(value: string | number): string {
   }).format(num)
 }
 
+/**
+ * Professional compact currency formatting for KPI summaries and work-queue metrics.
+ * Never use $2879k — use $2.9M, $842K, $8.4K, $975.
+ *   >= $1M   → $X.XM
+ *   >= $10K  → $XXXK  (no decimal)
+ *   >= $1K   → $X.XK
+ *   < $1K    → $XXX
+ */
+export function formatCompact(value: string | number): string {
+  const num = typeof value === 'string' ? parseFloat(value) : value
+  if (isNaN(num)) return '$0'
+  if (num >= 1_000_000) return `$${(num / 1_000_000).toFixed(1)}M`
+  if (num >= 10_000) return `$${Math.round(num / 1_000)}K`
+  if (num >= 1_000) return `$${(num / 1_000).toFixed(1)}K`
+  return `$${Math.round(num).toLocaleString('en-US')}`
+}
+
 export function formatDate(dateStr: string | null | undefined): string {
   if (!dateStr) return '—'
   return new Date(dateStr + 'T00:00:00').toLocaleDateString('en-US', {
@@ -51,7 +68,7 @@ export const EXCEPTION_LABELS: Record<string, string> = {
 }
 
 export const STATUS_LABELS: Record<string, string> = {
-  NEW: 'New',
+  NEW: 'Unreviewed',
   INVESTIGATED: 'Investigated',
   READY_FOR_REVIEW: 'Ready for Review',
   REQUIRES_REVIEW: 'Requires Review',

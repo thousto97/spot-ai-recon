@@ -1,11 +1,16 @@
 """
-Exception (Spotlight) routes — Phase 3.
+Exception (Spotlight) routes — Phase 3 / Phase 4 corrections.
 
 GET  /api/v1/exceptions              — list exceptions with full filtering + sorting
 GET  /api/v1/exceptions/{id}         — exception detail with related transactions
 GET  /api/v1/exceptions/{id}/evidence — deterministic evidence bundle
 POST /api/v1/exceptions/{id}/investigate — trigger AI investigation
 GET  /api/v1/exceptions/{id}/investigation — return existing investigation result
+
+Phase 4 correction: added `investigated` boolean filter.
+  investigated=true  → exceptions that have a persisted InvestigationResult
+  investigated=false → exceptions that do NOT have an InvestigationResult
+  (omitted)          → no filter on investigation presence
 """
 from __future__ import annotations
 
@@ -13,7 +18,7 @@ import json
 from decimal import Decimal
 from typing import Literal, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from sqlmodel import Session, col, select
 
 from backend.api.schemas import (
@@ -146,6 +151,10 @@ def list_exceptions(
     status: Optional[ExceptionStatus] = None,
     materiality: Optional[Materiality] = None,
     source: Optional[SourceSystem] = None,
+    investigated: Optional[bool] = Query(
+        default=None,
+        description="Filter by investigation presence: true=has investigation, false=no investigation",
+    ),
     search: Optional[str] = Query(default=None, description="Text search on description, reference, entity_id"),
     start_date: Optional[str] = Query(default=None, description="Filter by primary transaction date (YYYY-MM-DD)"),
     end_date: Optional[str] = Query(default=None, description="Filter by primary transaction date (YYYY-MM-DD)"),
@@ -155,6 +164,9 @@ def list_exceptions(
         default="exposure_desc",
         description="Sort order. Default: exposure high→low",
     ),
+    page: int = Query(default=1, description="Page number (1-based)"),
+    page_size: int = Query(default=50, description="Items per page (max 200)"),
+    response: Response = Response(),
     session: Session = Depends(get_session),
 ) -> list[ExceptionListItemSchema]:
     """
@@ -185,22 +197,30 @@ def list_exceptions(
     if max_exposure is not None:
         query = query.where(ReconciliationException.total_exposure <= max_exposure)
 
-    # Apply DB-level sorting
+    # Apply DB-level sorting before execution
     if sort == "exposure_desc":
         query = query.order_by(ReconciliationException.total_exposure.desc())  # type: ignore[attr-defined]
     elif sort == "exposure_asc":
         query = query.order_by(ReconciliationException.total_exposure.asc())  # type: ignore[attr-defined]
     elif sort in ("date_desc", "date_asc"):
         query = query.order_by(ReconciliationException.created_at.desc() if sort == "date_desc" else ReconciliationException.created_at.asc())  # type: ignore[attr-defined]
-    elif sort == "materiality_desc":
-        # Sort by materiality: HIGH > MEDIUM > LOW using CASE-like ordering
-        # We use the string values in reverse alphabetical order approximation;
-        # a simple approach is to do it in Python after fetch
-        pass  # handled post-fetch
     elif sort == "type":
         query = query.order_by(ReconciliationException.preliminary_type)  # type: ignore[attr-defined]
+    # materiality_desc handled post-fetch
 
-    exceptions = session.exec(query).all()
+    # `investigated` filter: post-fetch because InvestigationResult is a separate table.
+    # Collect the IDs of exceptions that have been investigated, then filter.
+    if investigated is not None:
+        investigated_ids = set(
+            session.exec(select(InvestigationResult.exception_id)).all()
+        )
+        exceptions_pre = session.exec(query).all()
+        if investigated:
+            exceptions = [e for e in exceptions_pre if e.id in investigated_ids]
+        else:
+            exceptions = [e for e in exceptions_pre if e.id not in investigated_ids]
+    else:
+        exceptions = session.exec(query).all()
 
     # Post-fetch filtering and sorting that requires transaction data
     if search or source or start_date or end_date:
@@ -236,6 +256,14 @@ def list_exceptions(
         _mat_order = {"HIGH": 0, "MEDIUM": 1, "LOW": 2}
         exceptions = sorted(exceptions, key=lambda e: _mat_order.get(e.materiality.value, 3))
 
+    # Pagination — set X-Total-Count before slicing so callers know the full result size
+    total = len(exceptions)
+    response.headers["X-Total-Count"] = str(total)
+    page = max(1, page)
+    page_size = max(1, min(page_size, 5000))
+    start = (page - 1) * page_size
+    exceptions = exceptions[start: start + page_size]
+
     return [_enrich_list_item(exc, session) for exc in exceptions]
 
 
@@ -262,6 +290,9 @@ def get_exception(
 
     # Load investigation if present (Phase 3)
     from sqlmodel import select as _select
+    from backend.models.resolution import HumanResolution
+    from backend.api.schemas import HumanResolutionSchema
+
     investigation_record = session.exec(
         _select(InvestigationResult).where(InvestigationResult.exception_id == exception_id)
     ).first()
@@ -289,6 +320,31 @@ def get_exception(
             investigated_at=investigation_record.investigated_at,
         )
 
+    # Load resolution if present (Phase 4)
+    resolution_record = session.exec(
+        _select(HumanResolution).where(HumanResolution.exception_id == exception_id)
+    ).first()
+
+    resolution_schema: Optional[HumanResolutionSchema] = None
+    if resolution_record is not None:
+        resolution_schema = HumanResolutionSchema(
+            id=resolution_record.id,
+            exception_id=resolution_record.exception_id,
+            investigation_id=resolution_record.investigation_id,
+            actor=resolution_record.actor,
+            action=resolution_record.action,
+            rationale=resolution_record.rationale,
+            final_resolution_summary=resolution_record.final_resolution_summary,
+            final_accounting_treatment=resolution_record.final_accounting_treatment,
+            je_validated=resolution_record.je_validated,
+            je_validation_notes=resolution_record.je_validation_notes,
+            ai_root_cause_snapshot=resolution_record.ai_root_cause_snapshot,
+            ai_confidence_snapshot=resolution_record.ai_confidence_snapshot,
+            previous_status=resolution_record.previous_status,
+            resulting_status=resolution_record.resulting_status,
+            resolved_at=resolution_record.resolved_at,
+        )
+
     return ExceptionDetailSchema(
         id=exc.id,
         run_id=exc.run_id,
@@ -303,6 +359,7 @@ def get_exception(
         transactions=[_txn_to_schema(t) for t in primary_txns],
         related_transactions=[_txn_to_schema(t) for t in related_txns],
         investigation=investigation_schema,
+        resolution=resolution_schema,
     )
 
 

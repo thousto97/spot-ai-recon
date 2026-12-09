@@ -33,7 +33,8 @@ from backend.core.ai.evidence_builder import build_evidence_package
 from backend.core.ai.mock_client import MockAIClient
 from backend.core.ai.validator import validate_response
 from backend.core.ai.workflow import determine_status
-from backend.models.enums import ExceptionStatus, Materiality, RootCause
+from backend.core.audit import ACTOR_SPOT_AI, append_event
+from backend.models.enums import AuditEventType, ExceptionStatus, Materiality, RootCause
 from backend.models.exception import ReconciliationException
 from backend.models.investigation import InvestigationResult
 from backend.models.run import ReconciliationRun
@@ -227,6 +228,7 @@ def investigate_exception(
     )
 
     # 11. Update exception status
+    prev_status = exc.status
     exc.status = new_status
 
     # If force re-investigation, delete existing record first
@@ -238,8 +240,33 @@ def investigate_exception(
 
     session.add(result)
     session.add(exc)
+
+    # 12. Append audit event for this investigation
+    audit_type = AuditEventType.INVESTIGATION_REFRESHED if force else AuditEventType.INVESTIGATION_COMPLETED
+    conf_pct = int(float(raw_response["confidence"]) * 100)
+    append_event(
+        session=session,
+        event_type=audit_type,
+        actor=ACTOR_SPOT_AI,
+        summary=(
+            f"Spot AI investigation completed using {model_id}. "
+            f"Root cause: {raw_response['root_cause']} (confidence: {conf_pct}%)."
+        ),
+        exception_id=exception_id,
+        investigation_id=result.id,
+        previous_status=prev_status,
+        new_status=new_status,
+        metadata={
+            "model_id": model_id,
+            "prompt_version": settings.investigation_prompt_version,
+            "root_cause": raw_response["root_cause"],
+            "confidence": float(raw_response["confidence"]),
+            "is_mock": is_mock,
+        },
+    )
+
     session.commit()
     session.refresh(result)
 
-    # 12. Return schema dict
+    # 13. Return schema dict
     return _build_result_schema(result)

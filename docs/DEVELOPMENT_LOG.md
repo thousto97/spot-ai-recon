@@ -27,12 +27,181 @@ Entries are recorded newest-first within each section.
 | Phase 1 | Working Data Pipeline | ✅ Complete | 2026-11-23 |
 | Phase 2 | Full Reconciliation Engine | ✅ Complete | 2026-12-03 |
 | Phase 3 | Spot AI Investigation Layer | ✅ Complete | 2026-12-03 |
-| Phase 4 | Human-in-the-Loop + Audit Trail | Not started | — |
+| Phase 4 | Human-in-the-Loop + Audit Trail | ✅ Complete | 2026-11-23 |
 | Phase 5 | Demo Polish | Not started | — |
 
 ---
 
 ## Milestones
+
+### [2026-12-09] Acceptance Cleanup & Structured Accounting Treatment
+
+**What was completed:**
+
+This pass closed all acceptance testing findings and added a structured accounting treatment capability to human resolution. No new phases or features added.
+
+**Bug fixes / UI corrections:**
+
+1. **Dashboard 896 vs 897 terminology** — `CloseProgress` now labels `(total - matched)` as "Unreconciled Transactions"; `ReconciliationCompleteCard` now shows `analytics.total_exceptions` (exception records) labeled "exception records to review". The user no longer sees two differently-sized "Exceptions" values.
+
+2. **Duplicate AI CTA removed** — `SpotFindingPanel` now accepts a `showPlaceholder` prop (default `false`). When no investigation exists, the standalone "Investigate with Spot" placeholder button is suppressed. The Next Step panel in `ExceptionDetail` is the sole pre-investigation CTA. After investigation, the Next Step panel hides and the existing Spot's Finding / Human Review flow renders.
+
+3. **Spot GIF for reconciliation running state** — Dashboard running state now shows `spot_loading_chase_second.gif` (with graceful `onError` fallback) and explicitly deterministic copy: "Spot is reconciling November 2026… Applying deterministic matching and accounting rules · No AI involved — deterministic reconciliation only". Zero Granite calls.
+
+4. **Audit Trail card-per-event layout** — Each audit event now renders as a distinct `rounded-md border` card. Actor-based card shading: Spot AI = light blue tint, System = light gray, Accountant = white. Status transitions use `STATUS_LABELS` (human-readable) rather than raw enum values. Event type filter includes `MANUAL_RESOLUTION`.
+
+5. **STATUS_LABELS: NEW → "Unreviewed"** — Display label only. Backend enum unchanged.
+
+6. **EXCEPTION_RESOLVED audit summary** — Backend now generates human-readable summary: "Exception closed — Demo Accountant approved Spot's recommendation." (etc.) rather than raw enum wording.
+
+**Structured Accounting Treatment:**
+
+7. **`ResolutionType` enum** — Added to `backend/models/enums.py`: `NO_ADJUSTMENT_REQUIRED`, `RECLASSIFICATION`, `TIMING_ITEM`, `DUPLICATE_CORRECTION`, `MISSING_ENTRY`, `OTHER`.
+
+8. **`HumanResolution` model** — Added `resolution_type`, `from_account_code`, `to_account_code`, `treatment_amount`, `treatment_memo`. All optional. Source transactions are never modified.
+
+9. **`GET /api/v1/data/accounts`** — Returns distinct account codes + descriptions from loaded `Transaction` records. Sorted GL-first. No invented accounts. Read-only. Used by reclassification selectors.
+
+10. **`ResolutionForm` rewrite** — Adds Resolution Type dropdown. For `RECLASSIFICATION`: exposes From Account / To Account selectors (populated from `useAccounts` hook), Amount, and Memo. Derives a balanced proposed JE `Dr [toAccount] $X / Cr [fromAccount] $X` automatically. `canSubmit` requires all reclassification fields when that type is selected. Same-account selection is blocked in-form before submit.
+
+11. **Reclassification validation (backend)** — `resolve_exception()` rejects same `from_account_code == to_account_code`. Derived JE goes through existing deterministic JE validator. If unbalanced → HTTP 422.
+
+12. **Post-resolution display** — `ExceptionDetail` now shows Resolution Type and a teal "Reclassification Treatment" card with From/To Account, Amount, Memo when applicable. Text: "Approved for downstream posting. Source transactions are unchanged — this treatment is for export only."
+
+13. **Resolutions page** — Resolution type shown as secondary line under resolution summary in `ResolutionRow`.
+
+14. **8 new tests** (`TestResolutionType`) — All passing.
+
+**DB migration note:**
+`HumanResolution` table gained new columns. Delete `spot.db` before running the app after this update (or run a migration). Tests use in-memory SQLite and are unaffected.
+
+**Test baseline after Acceptance Cleanup: 306 passed, 0 failed**
+
+---
+
+### [2026-12-09] Final Workflow Completion — Run Reconciliation + Manual Resolution
+
+**What was completed:**
+
+This work closes the last two product workflow gaps without adding new features. No backend functionality was rebuilt.
+
+**Backend (pre-existing — 298 tests passing):**
+- `RESOLVED_MANUALLY` added to `ResolutionAction` enum
+- `MANUAL_RESOLUTION` added to `AuditEventType` enum
+- `resolution_service.py`: `RESOLVED_MANUALLY` allowed without `InvestigationResult`; `_JE_BLOCKING_ACTIONS` includes `RESOLVED_MANUALLY`; `action_label` mapping updated
+- `reconciliation_service.py`: `RUN_COMPLETED` SYSTEM audit event appended at end of `run_full_pipeline` with match/exception/exposure summary
+- `GET /api/v1/data/status` endpoint returns `DataReadinessSchema` — per-source file availability and row counts (no run required)
+- `run_full_pipeline` made idempotent — returns existing COMPLETE run without re-processing
+- 14 new backend tests (10 `TestManualResolution`, 4 `TestRunCompletedAuditEvent`) — all passing
+
+**Frontend:**
+- `api.ts`: `RESOLVED_MANUALLY` and `MANUAL_RESOLUTION` added to union types; `DataSourceStatus` and `DataReadiness` interfaces added
+- `queries.ts`: `useDataStatus` hook added; `useTriggerRun` now invalidates `audit` and `data-status` caches on success
+- `Dashboard.tsx`: Full pre-run / running / complete flow — pre-reconciliation state shows source file availability from `/data/status`; "Run Reconciliation" CTA; running spinner; `ReconciliationCompleteCard` banner after trigger success; "Re-run Reconciliation" secondary button
+- `ExceptionDetail.tsx`: **Next Step panel** — shown when no investigation exists and exception is unresolved; two-path card layout: "Already know how to resolve this?" → Resolve Manually button (`RESOLVED_MANUALLY` action); "Need help investigating?" → Investigate with Spot button; Human Review panel now filters to AI-review actions only (`AI_REVIEW_ACTIONS`) when investigation exists
+- `AuditTrail.tsx`: `MANUAL_RESOLUTION` added to `EVENT_LABELS` and `EVENT_COLOR` maps (teal dot)
+- `Resolutions.tsx`: `RESOLVED_MANUALLY` added to `ACTION_DISPLAY` map (teal badge); "Not investigated" label shown for items with no `investigation_id`; page description updated
+
+**Final product workflow:**
+
+```
+Load CSV data
+  → Run Reconciliation (POST /api/v1/runs)
+    → Auto-reconciled transactions (deterministic matching)
+    → Spotlight exceptions (deterministic classification)
+      → Path A: Resolve Manually (accountant knows the answer)
+          → ResolutionForm (rationale + summary required, JE optional)
+          → RESOLVED_MANUALLY action → MANUAL_RESOLUTION audit event → RESOLVED status
+      → Path B: Investigate with Spot (accountant wants AI assistance)
+          → IBM Granite investigation (user-triggered only)
+          → Spot's Finding (root cause, confidence, evidence, recommendation)
+          → Human Review (Approve / Modify / Reject / Escalate)
+          → Resolution record → audit event → RESOLVED / ESCALATED status
+  → Resolutions page (all human decisions)
+  → Audit Trail (append-only event log)
+```
+
+**Responsibilities by component:**
+
+| Responsibility | Owner |
+|---|---|
+| Arithmetic matching, duplicate detection, date/amount tolerances | Deterministic engine |
+| Exception classification (PROCESSOR_FEE, DUPLICATE, MISSING_GL, TIMING_DIFFERENCE, AMBIGUOUS) | Deterministic engine |
+| Materiality thresholds | Deterministic engine |
+| JE balance validation | Deterministic engine (`je_validator.py`) |
+| Root cause interpretation, evidence synthesis, recommendation | IBM Granite (optional) |
+| Manual resolution without AI | Accountant (no Granite call) |
+| Final approval/rejection/escalation | Accountant (always required) |
+| Automatic ERP posting | ❌ Never |
+
+**Checkpoint criteria met:**
+- [x] Run Reconciliation exposed through Dashboard UI — not just backend API
+- [x] Pre-run state shows data source availability before triggering run
+- [x] Post-run state shows reconciliation summary and links to Spotlight
+- [x] Accountant can resolve an exception without AI investigation
+- [x] RESOLVED_MANUALLY action requires rationale + summary; JE optional
+- [x] If JE supplied for RESOLVED_MANUALLY, deterministic balance check applies
+- [x] RESOLVED_MANUALLY creates HumanResolution record + MANUAL_RESOLUTION audit event
+- [x] RESOLVED_MANUALLY requires zero Granite calls
+- [x] APPROVED/MODIFIED/REJECTED still require InvestigationResult
+- [x] ESCALATED_BY_HUMAN still available without investigation
+- [x] Resolutions page shows "Resolved Manually" badge and "Not investigated" label
+- [x] AuditTrail renders MANUAL_RESOLUTION events with teal dot
+- [x] TypeScript: 0 errors
+- [x] 298 backend tests, 0 failures — all existing tests preserved
+
+**Notes:**
+- No new features added beyond the two workflow gaps. No existing pages redesigned.
+- `SPOT_AI_PROVIDER=mock` (default) — no live Granite calls during development or testing.
+- `spot.db` does not need to be deleted for this update (no new tables; only enum values added).
+
+---
+
+### [2026-11-23] Phase 4 checkpoint — Human-in-the-Loop + Audit Trail
+
+**What was completed:**
+
+- **Backend models:** `HumanResolution` SQLModel table (resolution record per exception), `AuditLog` SQLModel table (append-only event log).
+- **Enums:** `ResolutionAction` (`APPROVED | MODIFIED | REJECTED | ESCALATED_BY_HUMAN`), `AuditEventType` (10 event types covering run, exception, investigation, and resolution lifecycle).
+- **JE validator:** `backend/core/je_validator.py` — deterministic journal entry balance check; requires `$` prefix in amount strings to avoid matching account code numbers; validates that sum(debits) = sum(credits) using `Decimal`.
+- **Audit helper:** `backend/core/audit.py` — `append_event()` helper; named constants `ACTOR_SYSTEM`, `ACTOR_SPOT_AI`, `DEFAULT_HUMAN_ACTOR` = "Demo Accountant".
+- **Resolution service:** `backend/api/services/resolution_service.py` — creates `HumanResolution`, updates exception status, appends `AuditLog` event in one transaction; only `APPROVED` / `MODIFIED` produce `RESOLVED` status; `SPOT_AI` actor is blocked from resolving at service level.
+- **Investigation service amended:** now appends `INVESTIGATION_COMPLETED` / `INVESTIGATION_REFRESHED` audit events on completion.
+- **New routes:** `POST /exceptions/{id}/resolve`, `GET /resolutions`, `GET /resolutions/{id}`, `GET /audit`, `GET /audit/exception/{id}` — all registered in `main.py`.
+- **Schemas:** `ResolveRequestSchema`, `HumanResolutionSchema`, `AuditLogEntrySchema`; `ExceptionDetailSchema.resolution` field; `ExceptionAnalyticsSchema.resolved_count`.
+- **Frontend — ExceptionDetail:** Human Review panel (Approve / Modify & Approve / Reject / Escalate buttons); `ResolutionForm` modal pre-filled with Spot's recommendation; post-resolution summary with JE balance badge; per-exception `AuditLog` activity timeline.
+- **Frontend — Resolutions:** Summary bar (total resolved, total exposure, action breakdown chips); resolution table with exception type, action badge, resolution text, exposure, outcome, reviewer — all rows click through to Exception Detail.
+- **Frontend — AuditTrail:** Timeline view with color-coded event dots; actor icons (Spot AI 🤖 / System 🖥 / Accountant 👤); filterable by actor and event type; exception deep-links.
+- **Frontend — Dashboard:** Metric cards row 2 expanded from 3 → 4 cards (Investigated by Spot, Ready for Review, Requires Review, Escalated); new row 3 (Escalated, Resolved); all deep-link correctly to Spotlight with matching status filter or Resolutions page.
+- **Frontend — Spotlight:** Status filter added (All Statuses / New / Investigated / Ready for Review / Requires Review / Escalated / Resolved); URL param `?status=READY_FOR_REVIEW` now works (used by Dashboard deep-links).
+- **Frontend — DataPage:** Demo Environment disclosure box with synthetic data notice, scenario coverage, amounts, AI provider info, production use warning.
+- **Frontend — Settings:** Removed unused icon import; corrected HIGH materiality display from $10,000 → $5,000.
+- **Materiality HIGH threshold:** Changed from $10,000 → $5,000. Seed AP payments range $150–$8,500; $10,000 threshold produced zero HIGH exceptions. $5,000 creates meaningful exception stratification across demo data.
+- **Prompt version:** Upgraded to `spot-investigation-v2` — tighter recommendation language, clearer JE format, reinforced human control language.
+- **248 automated tests:** All 248 pass, 0 failures. 37 new Phase 4 unit tests: JE validation (balanced, unbalanced, insufficient lines, missing `$`, single-entry), resolution service (each action, immutability of InvestigationResult, AI-cannot-resolve guard), audit log (append-only, multi-event sequence).
+
+**Checkpoint criteria met:**
+- [x] Human Review panel visible on investigated exceptions — Approve / Modify & Approve / Reject / Escalate
+- [x] Resolution form pre-fills from Spot's recommendation; accountant can override
+- [x] Only `APPROVED` and `MODIFIED` produce `RESOLVED` status — all other actions stop short
+- [x] `SPOT_AI` actor cannot produce `RESOLVED` — enforced at service layer, verified by unit test
+- [x] Original `InvestigationResult` remains unchanged after human decision (immutable)
+- [x] JE balance validation runs deterministically before persisting any accounting treatment
+- [x] `AuditLog` is append-only — no updates to existing events
+- [x] `Resolutions` page shows all human decisions with action breakdown and exposure totals
+- [x] `Audit Trail` page shows chronological event log with actor icons, filters, exception deep-links
+- [x] Dashboard metric cards deep-link to correctly filtered Spotlight or Resolutions
+- [x] Spotlight status filter correctly routes from Dashboard deep-links
+- [x] DataPage has Demo Environment synthetic data disclosure
+- [x] 248 tests passing, 0 failures — all Phase 1/2/3 tests preserved
+
+**Notes:**
+- `spot.db` must be deleted when upgrading from Phase 3 to Phase 4 (`humanresolution` and `auditlog` tables are new).
+- After deleting `spot.db`, restart backend and re-run `POST /api/v1/runs` to seed a fresh run.
+- Investigation must exist before Human Review panel appears (resolve endpoint validates `investigation_id`).
+- `ESCALATED_BY_HUMAN` action changes status to `ESCALATED` (same status value as AI-escalated); resolution record distinguishes cause via `action` field.
+
+---
 
 ### [2026-12-03] Phase 3 checkpoint — Spot AI Investigation Layer
 
@@ -370,28 +539,38 @@ Template:
 
 ## Next Steps
 
-> Updated: 2026-12-03 (Phase 3 complete)
+> Updated: 2026-11-23 (Phase 4 complete)
 
-1. **Begin Phase 4 — Human-in-the-Loop Approval + Audit Trail**
-   - Implement `ResolutionRecord` model with `ResolutionAction` (APPROVED / MODIFIED / REJECTED / ESCALATED)
-   - Implement `AuditLog` model (append-only)
-   - Add `POST /exceptions/{id}/resolve` endpoint
-   - Add `GET /audit` endpoint
-   - Build Resolutions page (approved actions, export)
-   - Build Audit Trail page (append-only record view)
-   - **Checkpoint:** All investigation results can be approved/rejected; audit log captures every Spot and human decision
+1. **Begin Phase 5 — Demo Polish**
+   - Full end-to-end demo walkthrough (45-second value proposition)
+   - Responsive layout improvements for presentation screen
+   - Loading state polish (Spot animation, skeleton loaders)
+   - Demo script and guided scenario walkthrough
+   - Competition submission preparation
 
-2. **Consider materiality threshold tuning before Phase 5**
-   - HIGH materiality count is currently 0 in demo data
-   - Review `materiality.py` thresholds against Meridian Hospitality Group transaction amounts
-
-3. **Consider requires_human_review prompt amendment**
-   - AMBIGUOUS exceptions currently get `requires_human_review=False` if confidence ≥ 0.80
-   - Consider adding exception_type to the prompt to enforce human review for AMBIGUOUS/ACCOUNT_MISCODING regardless of confidence
+2. **Demo scenario review**
+   - Confirm all five exception scenarios have clear, compelling investigation stories in mock mode
+   - Consider adding a brief "Before Spot / After Spot" comparison to dashboard
+   - Ensure all five exception types appear in Spotlight and are ready to investigate
 
 ---
 
 ## Session Notes
+
+### [2026-11-23] Phase 4 implementation complete
+
+- All backend Phase 4 work was completed in a prior session: `HumanResolution`, `AuditLog` models, `JEValidator`, `audit.py` helper, `resolution_service.py`, resolution and audit routes, 37 new unit tests, Phase 4 integration tests, TypeScript types (`api.ts`), TanStack Query hooks (`queries.ts`).
+- This session completed all Phase 4 frontend pages:
+  - `ExceptionDetail.tsx` — Human Review panel + resolution form modal + resolution summary panel + per-exception activity log
+  - `Resolutions.tsx` — replaced placeholder; full resolution table with summary bar
+  - `AuditTrail.tsx` — replaced placeholder; timeline with actor icons, filters, deep-links
+  - `Dashboard.tsx` — metric cards expanded (5 investigation-state cards + Resolved card); all deep-link correctly
+  - `Spotlight.tsx` — Status filter added; URL sync for `?status=` works correctly
+  - `DataPage.tsx` — Demo Environment synthetic data disclosure added
+  - `Settings.tsx` — removed unused `SettingsIcon` import; corrected HIGH threshold display to $5,000
+- TypeScript compiled with 0 errors after import cleanup.
+- 248 backend tests: all pass, 0 failures. Frontend TypeScript: 0 errors.
+- `spot.db` must be deleted before restarting (new tables: `humanresolution`, `auditlog`).
 
 ### [2026-12-03] Phase 3 implementation complete
 

@@ -19,6 +19,26 @@ export type ExceptionStatus =
   | 'REQUIRES_REVIEW'
   | 'ESCALATED'
   | 'RESOLVED'
+export type ResolutionAction = 'APPROVED' | 'MODIFIED' | 'REJECTED' | 'ESCALATED_BY_HUMAN' | 'RESOLVED_MANUALLY'
+export type ResolutionType =
+  | 'NO_ADJUSTMENT_REQUIRED'
+  | 'RECLASSIFICATION'
+  | 'TIMING_ITEM'
+  | 'DUPLICATE_CORRECTION'
+  | 'MISSING_ENTRY'
+  | 'OTHER'
+export type AuditEventType =
+  | 'RUN_COMPLETED'
+  | 'EXCEPTION_CREATED'
+  | 'INVESTIGATION_COMPLETED'
+  | 'INVESTIGATION_REFRESHED'
+  | 'STATUS_CHANGED'
+  | 'RESOLUTION_APPROVED'
+  | 'RESOLUTION_MODIFIED'
+  | 'FINDING_REJECTED'
+  | 'HUMAN_ESCALATED'
+  | 'MANUAL_RESOLUTION'
+  | 'EXCEPTION_RESOLVED'
 export type Materiality = 'LOW' | 'MEDIUM' | 'HIGH'
 export type RootCause =
   | 'DUPLICATE'
@@ -107,6 +127,70 @@ export interface InvestigationResult {
   investigated_at: string
 }
 
+export interface HumanResolution {
+  id: string
+  exception_id: string
+  investigation_id: string | null
+  actor: string
+  action: ResolutionAction
+  resolution_type: ResolutionType | null
+  rationale: string
+  final_resolution_summary: string
+  final_accounting_treatment: string | null
+  from_account_code: string | null
+  to_account_code: string | null
+  treatment_amount: string | null
+  treatment_memo: string | null
+  je_validated: boolean
+  je_validation_notes: string | null
+  ai_root_cause_snapshot: RootCause | null
+  ai_confidence_snapshot: number | null
+  previous_status: ExceptionStatus
+  resulting_status: ExceptionStatus
+  resolved_at: string
+  // Denormalized
+  exception_type?: ExceptionType | null
+  reference?: string | null
+  entity_id?: string | null
+  total_exposure?: string | null
+}
+
+export interface AccountOption {
+  code: string
+  description: string | null
+  label: string
+  source: string
+}
+
+export interface AuditLogEntry {
+  id: string
+  event_type: AuditEventType
+  actor: string
+  exception_id: string | null
+  investigation_id: string | null
+  resolution_id: string | null
+  previous_status: ExceptionStatus | null
+  new_status: ExceptionStatus | null
+  summary: string
+  occurred_at: string
+  reference: string | null
+  exception_type: ExceptionType | null
+}
+
+export interface ResolveRequest {
+  action: ResolutionAction
+  rationale: string
+  final_resolution_summary: string
+  final_accounting_treatment?: string | null
+  actor?: string
+  // Structured accounting treatment
+  resolution_type?: ResolutionType | null
+  from_account_code?: string | null
+  to_account_code?: string | null
+  treatment_amount?: string | null
+  treatment_memo?: string | null
+}
+
 export interface ExceptionDetail {
   id: string
   run_id: string
@@ -121,6 +205,7 @@ export interface ExceptionDetail {
   transactions: Transaction[]
   related_transactions: Transaction[]
   investigation: InvestigationResult | null
+  resolution: HumanResolution | null
 }
 
 export interface ArithmeticFact {
@@ -167,6 +252,28 @@ export interface ExceptionAnalytics {
   ready_for_review_count: number
   requires_review_count: number
   escalated_count: number
+  // Phase 4
+  resolved_count: number
+  // Polish — work-queue counts + exposures
+  needs_investigation_count: number
+  needs_investigation_exposure: string
+  ready_for_review_exposure: string
+  requires_review_exposure: string
+  escalated_exposure: string
+}
+
+export interface DataSourceStatus {
+  source: string
+  label: string
+  filename: string
+  available: boolean
+  row_estimate: number
+}
+
+export interface DataReadiness {
+  period: string
+  all_sources_ready: boolean
+  sources: DataSourceStatus[]
 }
 
 export interface ExceptionFilters {
@@ -174,10 +281,13 @@ export interface ExceptionFilters {
   status?: ExceptionStatus
   materiality?: Materiality
   source?: SourceSystem
+  investigated?: boolean
   search?: string
   start_date?: string
   end_date?: string
   min_exposure?: string
   max_exposure?: string
   sort?: ExceptionSort
+  page?: number
+  page_size?: number
 }

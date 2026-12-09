@@ -1,7 +1,8 @@
 """
-Analytics routes — Phase 2 / Phase 3.
+Analytics routes — Phase 2 / Phase 3 / Polish.
 
-GET /api/v1/analytics/exceptions — exception type/materiality breakdown + Phase 3 investigation metrics
+GET /api/v1/analytics/exceptions — exception type/materiality breakdown, investigation metrics,
+                                    and work-queue counts + exposures for the Dashboard.
 """
 from __future__ import annotations
 
@@ -94,7 +95,8 @@ def get_exception_analytics(
     total_exposure = sum(e.total_exposure for e in all_exceptions)
     high_materiality_count = mat_counts.get("HIGH", 0)
 
-    # Phase 3 — investigation status counts
+    # Phase 3/4 — investigation and resolution status counts
+    # "investigated" = any status beyond NEW (status was set by investigation_service)
     investigated_count = sum(
         1 for e in all_exceptions
         if e.status not in (ExceptionStatus.NEW,)
@@ -102,6 +104,31 @@ def get_exception_analytics(
     ready_for_review_count = sum(1 for e in all_exceptions if e.status == ExceptionStatus.READY_FOR_REVIEW)
     requires_review_count = sum(1 for e in all_exceptions if e.status == ExceptionStatus.REQUIRES_REVIEW)
     escalated_count = sum(1 for e in all_exceptions if e.status == ExceptionStatus.ESCALATED)
+    resolved_count = sum(1 for e in all_exceptions if e.status == ExceptionStatus.RESOLVED)
+
+    # Polish — work-queue: needs_investigation = active (not RESOLVED) exceptions still in NEW status
+    # (These have never had an AI investigation and require accountant attention)
+    from backend.models.investigation import InvestigationResult
+    investigated_ids = set(
+        session.exec(
+            select(InvestigationResult.exception_id).where(
+                InvestigationResult.exception_id.in_(  # type: ignore[attr-defined]
+                    [e.id for e in all_exceptions]
+                )
+            )
+        ).all()
+    )
+
+    needs_investigation = [
+        e for e in all_exceptions
+        if e.id not in investigated_ids and e.status != ExceptionStatus.RESOLVED
+    ]
+    needs_investigation_count = len(needs_investigation)
+    needs_investigation_exposure = sum(e.total_exposure for e in needs_investigation)
+
+    rfr_exc = [e for e in all_exceptions if e.status == ExceptionStatus.READY_FOR_REVIEW]
+    rqr_exc = [e for e in all_exceptions if e.status == ExceptionStatus.REQUIRES_REVIEW]
+    esc_exc = [e for e in all_exceptions if e.status == ExceptionStatus.ESCALATED]
 
     return ExceptionAnalyticsSchema(
         run_id=active_run.id,
@@ -115,4 +142,10 @@ def get_exception_analytics(
         ready_for_review_count=ready_for_review_count,
         requires_review_count=requires_review_count,
         escalated_count=escalated_count,
+        resolved_count=resolved_count,
+        needs_investigation_count=needs_investigation_count,
+        needs_investigation_exposure=needs_investigation_exposure,
+        ready_for_review_exposure=sum(e.total_exposure for e in rfr_exc),
+        requires_review_exposure=sum(e.total_exposure for e in rqr_exc),
+        escalated_exposure=sum(e.total_exposure for e in esc_exc),
     )

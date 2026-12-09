@@ -24,7 +24,10 @@ class Settings(BaseSettings):
     date_tolerance_days: int = 3
 
     # Materiality thresholds
-    materiality_high: Decimal = Decimal("10000.00")
+    # Illustrative configurable thresholds appropriate to the scale of the synthetic
+    # transaction environment used in this prototype. Production thresholds must be
+    # established by organizational accounting policy, not derived from demo data ranges.
+    materiality_high: Decimal = Decimal("5000.00")
     materiality_medium: Decimal = Decimal("1000.00")
 
     # AI escalation threshold (Phase 3)
@@ -42,7 +45,7 @@ class Settings(BaseSettings):
     watsonx_model_id: str = "ibm/granite-4-h-small"
     watsonx_iam_url: str = "https://iam.cloud.ibm.com/identity/token"
     investigation_max_tokens: int = 800
-    investigation_prompt_version: str = "spot-investigation-v1"
+    investigation_prompt_version: str = "spot-investigation-v3"
 
 
 settings = Settings()

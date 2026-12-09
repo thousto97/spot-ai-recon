@@ -14,10 +14,13 @@ from typing import Any, Optional
 from pydantic import BaseModel, NaiveDatetime
 
 from backend.models.enums import (
+    AuditEventType,
     ExceptionStatus,
     ExceptionType,
     Materiality,
     MatchType,
+    ResolutionAction,
+    ResolutionType,
     RootCause,
     RunStatus,
     SourceSystem,
@@ -105,6 +108,8 @@ class ExceptionDetailSchema(BaseModel):
     related_transactions: list[TransactionSchema]    # supporting evidence
     # Phase 3 addition
     investigation: Optional["InvestigationResultSchema"] = None
+    # Phase 4 addition
+    resolution: Optional["HumanResolutionSchema"] = None
 
 
 # ---------------------------------------------------------------------------
@@ -185,7 +190,7 @@ class ExceptionTypeBreakdown(BaseModel):
 
 
 class ExceptionAnalyticsSchema(BaseModel):
-    """Summary analytics for the Dashboard exception chart."""
+    """Summary analytics for the Dashboard and work-queue summary."""
     run_id: str
     period: str
     total_exceptions: int
@@ -198,3 +203,95 @@ class ExceptionAnalyticsSchema(BaseModel):
     ready_for_review_count: int = 0   # READY_FOR_REVIEW status
     requires_review_count: int = 0    # REQUIRES_REVIEW status
     escalated_count: int = 0          # ESCALATED status
+    # Phase 4
+    resolved_count: int = 0           # RESOLVED status
+    # Polish — work-queue counts + exposures
+    needs_investigation_count: int = 0    # active exceptions without an InvestigationResult
+    needs_investigation_exposure: Decimal = Decimal("0.00")
+    ready_for_review_exposure: Decimal = Decimal("0.00")
+    requires_review_exposure: Decimal = Decimal("0.00")
+    escalated_exposure: Decimal = Decimal("0.00")
+
+
+# ---------------------------------------------------------------------------
+# Phase 4 — Resolution
+# ---------------------------------------------------------------------------
+
+class ResolveRequestSchema(BaseModel):
+    """Request body for POST /exceptions/{id}/resolve."""
+    action: ResolutionAction
+    rationale: str
+    final_resolution_summary: str
+    final_accounting_treatment: Optional[str] = None
+    actor: str = "Demo Accountant"
+    # Structured accounting treatment fields
+    resolution_type: Optional[ResolutionType] = None
+    from_account_code: Optional[str] = None
+    to_account_code: Optional[str] = None
+    treatment_amount: Optional[Decimal] = None
+    treatment_memo: Optional[str] = None
+
+
+class HumanResolutionSchema(BaseModel):
+    """Human resolution decision — returned by resolve endpoint and Resolutions page."""
+    id: str
+    exception_id: str
+    investigation_id: Optional[str]
+    actor: str
+    action: ResolutionAction
+    resolution_type: Optional[ResolutionType] = None
+    rationale: str
+    final_resolution_summary: str
+    final_accounting_treatment: Optional[str]
+    # Structured reclassification fields
+    from_account_code: Optional[str] = None
+    to_account_code: Optional[str] = None
+    treatment_amount: Optional[Decimal] = None
+    treatment_memo: Optional[str] = None
+    je_validated: bool
+    je_validation_notes: Optional[str]
+    ai_root_cause_snapshot: Optional[RootCause]
+    ai_confidence_snapshot: Optional[float]
+    previous_status: ExceptionStatus
+    resulting_status: ExceptionStatus
+    resolved_at: datetime
+
+    # Denormalized fields for Resolutions page display (populated from join)
+    exception_type: Optional[ExceptionType] = None
+    reference: Optional[str] = None
+    entity_id: Optional[str] = None
+    total_exposure: Optional[Decimal] = None
+
+
+# ---------------------------------------------------------------------------
+# Accounts — GET /api/v1/accounts
+# ---------------------------------------------------------------------------
+
+class AccountOptionSchema(BaseModel):
+    """An account code available from loaded financial data."""
+    code: str
+    description: Optional[str] = None
+    label: str  # "{code} — {description}" or just "{code}"
+    source: str  # "GL" / "AP" / etc.
+
+
+# ---------------------------------------------------------------------------
+# Phase 4 — Audit Log
+# ---------------------------------------------------------------------------
+
+class AuditLogEntrySchema(BaseModel):
+    """Single audit log entry — returned by GET /audit endpoint."""
+    id: str
+    event_type: AuditEventType
+    actor: str
+    exception_id: Optional[str]
+    investigation_id: Optional[str]
+    resolution_id: Optional[str]
+    previous_status: Optional[ExceptionStatus]
+    new_status: Optional[ExceptionStatus]
+    summary: str
+    occurred_at: datetime
+
+    # Denormalized for display
+    reference: Optional[str] = None
+    exception_type: Optional[ExceptionType] = None

@@ -1,5 +1,3 @@
-import { Settings as SettingsIcon } from 'lucide-react'
-
 export function Settings() {
   return (
     <div className="p-8">
@@ -32,7 +30,7 @@ export function Settings() {
         </div>
         <div className="divide-y divide-gray-100">
           {[
-            { label: 'High materiality threshold', value: '$10,000.00' },
+            { label: 'High materiality threshold', value: '$5,000.00' },
             { label: 'Medium materiality threshold', value: '$1,000.00' },
             { label: 'AI escalation confidence threshold', value: '50%' },
           ].map(({ label, value }) => (
